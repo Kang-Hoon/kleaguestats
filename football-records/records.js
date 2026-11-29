@@ -15,7 +15,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const LEAGUE_ORDER = ['K리그1', 'K리그2', '승강 플레이오프', 'K3리그', 'K4리그', 'WK리그'];
+  const LEAGUE_ORDER = ['K리그1', 'K리그2', '승격 플레이오프', '승강 플레이오프', 'K3리그', 'K4리그', 'WK리그'];
   const TOP_N = 5;
 
   // ---------- CSV ----------

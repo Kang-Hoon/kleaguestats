@@ -3,7 +3,7 @@
   const R = window.Records;
   const app = document.getElementById('app');
   const LEAGUES = R.LEAGUE_ORDER;
-  const LEAGUE_COLOR = { 'K리그1': '#E4572E', 'K리그2': '#4C956C', '승강 플레이오프': '#8E6BBF', 'K3리그': '#4D80E4', 'K4리그': '#B98CCB', 'WK리그': '#E0B354' };
+  const LEAGUE_COLOR = { 'K리그1': '#E4572E', 'K리그2': '#4C956C', '승강 플레이오프': '#8E6BBF', '승격 플레이오프': '#B07BD0', 'K3리그': '#4D80E4', 'K4리그': '#B98CCB', 'WK리그': '#E0B354' };
   const TAB_GROUPS = [['unusual', '특이 기록'], ['player', '선수 통산'], ['match', '경기 기록']];
   const SHOW_ROWS = 8;
   // 리그별 정규 경기 수(팀당). 아는 리그만 적고, 모르면 데이터에 있는 경기 수를 그대로 씀
@@ -234,7 +234,7 @@
     return rows.sort((a, b) => (b.ready - a.ready) || a.name.localeCompare(b.name, 'ko'));
   }
   function viewTeams(p) {
-    const all = LEAGUES.filter(l => l !== '승강 플레이오프' && teamsOf(l).length);   // 승강 플레이오프는 팀 목록 없이 각 팀 기록실의 칩으로만 보임
+    const all = LEAGUES.filter(l => !/플레이오프$/.test(l) && teamsOf(l).length);   // 승강 플레이오프는 팀 목록 없이 각 팀 기록실의 칩으로만 보임
     if (!all.length) return '<h1>구단</h1><p class="empty">경기 데이터가 아직 없어요</p>';
     const want = p.get('league');
     const cur = all.indexOf(want) >= 0 ? want : (all.find(l => (model.meta.leagues.indexOf(l) >= 0)) || all[0]);

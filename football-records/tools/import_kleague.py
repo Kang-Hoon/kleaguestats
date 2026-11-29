@@ -120,6 +120,11 @@ def main():
     games = json.load(open(os.path.join(a.raw, 'games_index.json'), encoding='utf-8'))
     mine = games if a.team == 'all' else [g for g in games if a.team in (g['homeTeamName'], g['awayTeamName'])]
     YR = a.year; YY = YR[2:]; TIER = 'PO' if a.meet == '3' else 'K' + a.meet; LEAGUE = '승강 플레이오프' if a.meet == '3' else 'K리그' + a.meet
+    # K리그2: 정규 라운드(경기 3개 이상) 뒤에 붙는 1~2경기짜리 라운드는 승격 플레이오프(준PO/PO) → 별도 리그로 분리
+    po_rounds = set()
+    if a.meet == '2':
+        cnt = Counter(g['_round'] for g in games); last_full = max((r for r, c in cnt.items() if c >= 3), default=None)
+        po_rounds = {r for r in cnt if last_full is not None and r > last_full}
     allrows_all = {}   # (선수번호, 팀) 별 목록: 시즌 중 이적한 선수 대응
     allrows = {}   # 같은 시즌 다른 경기 선수 목록 (그 경기 목록에 빠진 선수의 팀·배번 보충용)
     for gg in games:
@@ -167,6 +172,7 @@ def main():
         rows, starters, pitch = load_lineup(d)
         hc, ac = SHORT[g['homeTeamName']], SHORT[g['awayTeamName']]
         hid, aid = g['homeTeam'], g['awayTeam']; tid2code = {hid: hc, aid: ac}; tid2name = {hid: tname[hc], aid: tname[ac]}
+        is_po = g['_round'] in po_rounds; TIER = 'PO' if (a.meet == '3' or is_po) else 'K' + a.meet; LEAGUE = '승강 플레이오프' if a.meet == '3' else ('승격 플레이오프' if is_po else 'K리그' + a.meet)
         mid = f"{TIER}-{YR}-{g['gameDate'][5:7]}{g['gameDate'][8:10]}-{hc}-{ac}"
         if mid in have: skipped.append(mid + ' (이미 있음)'); continue
         if mid in a.exclude.split(','): skipped.append(mid + ' (원본에서 출전 선수를 확정할 수 없어 제외)'); continue
@@ -243,21 +249,26 @@ def main():
                 rrows.append(r); byk[key] = r; log.append(f'새 선수 {r["team"]} {n}번 {nm} ({pid})')
             pidmap[pid] = r['player_id']; posvote[r['player_id']][POS.get(applist[pid]['playerPos'], applist[pid]['playerPos'])] += 1
         ev = []
-        def add(m, typ, pid, rel=None, team=None, half=1):
+        def add(m, typ, pid, rel=None, team=None, half=1, note=''):
             for q in (pid, rel):
                 if q and q not in pidmap:
                     errs.append(f"{mid}: 이벤트 선수 {q} ({rows.get(q)}) 가 출전 명단에 없음 (선발 {len(start)}, 교체투입 {len(subin)})"); return
             ev.append(dict(_h=half, minute=m[0], extra_minute=m[1] or '', type=typ, player_id=pidmap[pid], team=team or tid2name[rows[pid][0]],
-                           related_player_id=pidmap[rel] if rel else '', note=''))
+                           related_player_id=pidmap[rel] if rel else '', note=note))
         for pid in applist:
             if pid in start: add((0, 0), 'START', pid)
         tl = []
         for half, k in ((1, 'firstHalf'), (2, 'secondHalf'), (3, 'EfirstHalf'), (4, 'EsecondHalf')):
             for e in info.get(k) or []:
-                if e['eventName'] in ('득점', '도움', '자책골', '경고', '퇴장', '교체'): tl.append((half, e))
+                if e['eventName'] in ('득점', '도움', '자책골', '경고', '퇴장', '교체', '경고누적'): tl.append((half, e))
         used_assist = set()
         for half, e in tl:
             m = minute(half, e['timeMin'])
+            if e['eventName'] == '경고누적':   # 같은 경기 두 번째 경고로 인한 퇴장: 앞서 '경고'가 있을 때만 퇴장으로 봄 (없으면 사이트가 끼워 넣은 잡음)
+                t_ = lambda x_: (x_[0], x_[1]['timeMin'], x_[1]['timeSec'])
+                if e['playerId'] in pidmap and any(x[1]['playerId'] == e['playerId'] and x[1]['eventName'] == '경고' and t_(x) < t_((half, e)) for x in tl):
+                    if not any(y['type'] == 'RED' and y['player_id'] == pidmap[e['playerId']] for y in ev): add(m, 'RED', e['playerId'], half=half, note='경고 누적 퇴장')
+                continue
             if e['eventName'] in ('경고', '퇴장') and e['playerId'] not in pidmap:
                 log.append(f"{mid}: 출전하지 않은 벤치 선수 {e['eventName']} {e['timeMin']}분 {e['playerName']}({e['backNo']}) — 출전 기록이 없어 반영 안 함"); continue
             if e['eventName'] in ('경고', '퇴장'):
