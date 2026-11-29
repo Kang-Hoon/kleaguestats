@@ -33,8 +33,8 @@ def rd(n):
 
 
 def minute(half, t):
-    m = t if half == 1 else 45 + t
-    cap = 45 if half == 1 else 90
+    m = {1: t, 2: 45 + t, 3: 90 + t, 4: 105 + t}[half]
+    cap = {1: 45, 2: 90, 3: 105, 4: 120}[half]
     return (cap, m - cap) if m > cap else (m, 0)
 
 
@@ -70,7 +70,7 @@ def load_lineup(d):
 def fix_ids(info, det, rows, mid, log):
     """같은 사람인데 경기 페이지의 선수 번호(playerId)와 이벤트·통계의 번호가 다른 경우를 같은 팀·배번(또는 이름)으로 이어 붙임.
     경기 페이지 쪽 번호를 기준으로 삼고, 페이지에 이름이 비어 있으면 이벤트·통계의 이름을 채움."""
-    evs = [e for k in ('firstHalf', 'secondHalf') for e in info.get(k) or []]
+    evs = [e for k in ('firstHalf', 'secondHalf', 'EfirstHalf', 'EsecondHalf') for e in info.get(k) or []]
     alias, names = {}, {}
     for e in evs:
         q = e.get('playerId')
@@ -109,7 +109,7 @@ def fix_ids(info, det, rows, mid, log):
 
 def main():
     global D
-    ap = argparse.ArgumentParser(); ap.add_argument('raw'); ap.add_argument('--team', default='all'); ap.add_argument('--year', default='2026'); ap.add_argument('--meet', default='1', help='1=K리그1, 2=K리그2'); ap.add_argument('--exclude', default='', help='반영하지 않을 match_id (쉼표 구분). 원본에서 선수를 확정할 수 없는 경기')
+    ap = argparse.ArgumentParser(); ap.add_argument('raw'); ap.add_argument('--team', default='all'); ap.add_argument('--year', default='2026'); ap.add_argument('--meet', default='1', help='1=K리그1, 2=K리그2, 3=승강 플레이오프'); ap.add_argument('--exclude', default='', help='반영하지 않을 match_id (쉼표 구분). 원본에서 선수를 확정할 수 없는 경기')
     ap.add_argument('--dry-run', action='store_true'); ap.add_argument('--data', default=D); a = ap.parse_args()
     D = a.data
     th, trows = rd('teams'); tname = {t['team_code']: t['name'] for t in trows}
@@ -119,7 +119,7 @@ def main():
     for r in rrows: r.setdefault('kleague_id', '')
     games = json.load(open(os.path.join(a.raw, 'games_index.json'), encoding='utf-8'))
     mine = games if a.team == 'all' else [g for g in games if a.team in (g['homeTeamName'], g['awayTeamName'])]
-    YR = a.year; YY = YR[2:]; TIER = 'K' + a.meet; LEAGUE = 'K리그' + a.meet
+    YR = a.year; YY = YR[2:]; TIER = 'PO' if a.meet == '3' else 'K' + a.meet; LEAGUE = '승강 플레이오프' if a.meet == '3' else 'K리그' + a.meet
     allrows_all = {}   # (선수번호, 팀) 별 목록: 시즌 중 이적한 선수 대응
     allrows = {}   # 같은 시즌 다른 경기 선수 목록 (그 경기 목록에 빠진 선수의 팀·배번 보충용)
     for gg in games:
@@ -136,18 +136,34 @@ def main():
     for gg in games:
         ip = os.path.join(a.raw, 'games', str(gg['gameId']), 'matchInfo.json')
         if os.path.exists(ip):
-            for k3 in ('firstHalf', 'secondHalf'):
+            for k3 in ('firstHalf', 'secondHalf', 'EfirstHalf', 'EsecondHalf'):
                 for e3 in (json.load(open(ip, encoding='utf-8'))['data'].get(k3) or []):
                     if e3.get('playerId') and e3.get('backNo') and e3.get('teamId'): ebn.setdefault((e3['playerId'], e3['teamId']), e3['backNo'])
     have = {m['match_id'] for m in mrows}; n0 = max(int(re.sub(r'\D', '', e['event_id']) or 0) for e in erows)
     byk = {(r['kleague_id'], r['team'], re.search(r'-(\d{2})-', r['player_id']).group(1), int(r['shirt_no'])): r for r in rrows if r['kleague_id']}
     used = {r['player_id'] for r in rrows}
+    by3 = defaultdict(list)   # (선수번호, 팀, 시즌) -> 기존 행들: 배번이 달라도 같은 시즌·팀의 같은 사람이면 그 행을 씀
+    for r_ in rrows:
+        if r_['kleague_id']: by3[(r_['kleague_id'], r_['team'], re.search(r'-(\d{2})-', r_['player_id']).group(1))].append(r_)
     posvote = defaultdict(Counter); log = []; errs = []; newm = []; newe = []; mindiff = []; skipped = []
     for g in sorted(mine, key=lambda x: (x['gameDate'], x['gameId'])):
         gid = str(g['gameId']); d = os.path.join(a.raw, 'games', gid)
         info = json.load(open(f'{d}/matchInfo.json', encoding='utf-8'))['data']
+        if a.meet == '3':   # 승강 플레이오프 응답은 모든 이벤트가 두 번씩 들어 있음 (같은 시각·같은 선수·같은 종류) → 중복 제거
+            for k_ in ('firstHalf', 'secondHalf', 'EfirstHalf', 'EsecondHalf'):
+                seen_, out_ = set(), []
+                for e_ in info.get(k_) or []:
+                    kk = (e_.get('timeMin'), e_.get('timeSec'), e_.get('eventName'), e_.get('teamName'), e_.get('playerId'), e_.get('playerId2'))
+                    if kk not in seen_: seen_.add(kk); out_.append(e_)
+                info[k_] = out_
         if info.get('gameStatus') != 'FE': skipped.append(f"{g['gameDate']} {g['homeTeamName']}-{g['awayTeamName']} (경기 전/미종료)"); continue
         det = json.load(open(f'{d}/allDetail.json', encoding='utf-8'))['data']
+        if a.meet == '3':
+            for k_ in ('listH', 'listA'):
+                seen_, out_ = set(), []
+                for p_ in det.get(k_) or []:
+                    if p_.get('playerId') not in seen_: seen_.add(p_.get('playerId')); out_.append(p_)
+                det[k_] = out_
         rows, starters, pitch = load_lineup(d)
         hc, ac = SHORT[g['homeTeamName']], SHORT[g['awayTeamName']]
         hid, aid = g['homeTeam'], g['awayTeam']; tid2code = {hid: hc, aid: ac}; tid2name = {hid: tname[hc], aid: tname[ac]}
@@ -156,7 +172,7 @@ def main():
         if mid in a.exclude.split(','): skipped.append(mid + ' (원본에서 출전 선수를 확정할 수 없어 제외)'); continue
         fix_ids(info, det, rows, mid, log)
         # 선수 목록이 부족한 경기(예: 개막전은 목록이 비어 있음): 이벤트에 나오는 선수 중 목록에 없는 선수를 같은 시즌 다른 경기의 팀·배번으로 보충
-        for e in [e for k in ('firstHalf', 'secondHalf') for e in info.get(k) or []]:
+        for e in [e for k in ('firstHalf', 'secondHalf', 'EfirstHalf', 'EsecondHalf') for e in info.get(k) or []]:
             for k2 in ('playerId', 'playerId2'):
                 q = e.get(k2)
                 tt2 = [t for t in (hid, aid) if (q, t) in allrows_all]
@@ -183,7 +199,7 @@ def main():
         name2id = {(t, nm): pid for pid, (t, n, p, nm) in rows.items()}
         subin = set()
         dstat = {p['playerId']: p for p in det['listH'] + det['listA'] if p.get('minutePlay')}
-        for half, k in ((1, 'firstHalf'), (2, 'secondHalf')):
+        for half, k in ((1, 'firstHalf'), (2, 'secondHalf'), (3, 'EfirstHalf'), (4, 'EsecondHalf')):
             for e in info.get(k) or []:
                 if e['eventName'] == '교체':
                     pin = (e.get('playerId2') if e.get('playerId2') in rows else name2id.get((e['teamId'], e['playerName2'].strip())))
@@ -217,6 +233,7 @@ def main():
         pidmap = {}
         for pid, (t, n, p, nm) in info_p.items():
             key = (pid, tid2name[t], YY, n); r = byk.get(key)
+            if not r and len(by3.get((pid, tid2name[t], YY), [])) == 1: r = by3[(pid, tid2name[t], YY)][0]; byk[key] = r
             if not r:
                 code = tid2code[t]; base = f'{code}-{YY}-{n:02d}'; i = base; suf = iter('bcdefghij')
                 while i in used: i = base + next(suf)
@@ -235,7 +252,7 @@ def main():
         for pid in applist:
             if pid in start: add((0, 0), 'START', pid)
         tl = []
-        for half, k in ((1, 'firstHalf'), (2, 'secondHalf')):
+        for half, k in ((1, 'firstHalf'), (2, 'secondHalf'), (3, 'EfirstHalf'), (4, 'EsecondHalf')):
             for e in info.get(k) or []:
                 if e['eventName'] in ('득점', '도움', '자책골', '경고', '퇴장', '교체'): tl.append((half, e))
         used_assist = set()
@@ -265,10 +282,12 @@ def main():
             n = sum(1 for x in ev if x['team'] == tid2name[t] and x['type'] in ('GOAL', 'OWN_GOAL'))
             if n != sc: errs.append(f'{mid}: {tid2name[t]} 득점 이벤트 {n} ≠ 점수 {sc}')
         fh = max((e['timeMin'] for e in info.get('firstHalf') or [] if e['eventName'] == '전반종료'), default=None)
-        sh = max((e['timeMin'] for e in info.get('secondHalf') or [] if e['eventName'] == '경기종료'), default=None)
+        sh = max((e['timeMin'] for e in info.get('secondHalf') or [] if e['eventName'] in ('경기종료', '후반종료')), default=None)
+        has_et = bool(info.get('EfirstHalf') or info.get('EsecondHalf'))
         # 출전시간 대조 (이벤트로 계산 vs 사이트 minutePlay)
-        fhl, total = fh or 45, (fh or 45) + (sh or 45)
-        el = lambda x: (x['minute'] + (x['extra_minute'] or 0)) if x['_h'] == 1 else fhl + x['minute'] + (x['extra_minute'] or 0) - 45
+        fhl, total = fh or 45, (fh or 45) + (sh or 45) + (30 if has_et else 0)
+        shx_ = (sh or 45) - 45
+        el = lambda x: (x['minute'] + (x['extra_minute'] or 0)) if x['_h'] == 1 else (fhl + x['minute'] + (x['extra_minute'] or 0) - 45 if x['_h'] == 2 else x['minute'] + (x['extra_minute'] or 0) + (fhl - 45) + shx_)
         for pid, p in applist.items():
             me = [x for x in ev if x['player_id'] == pidmap[pid]]
             t_in = 0 if pid in start else next((el(x) for x in me if x['type'] == 'SUB_IN'), None)
@@ -278,7 +297,7 @@ def main():
             if mp is not None and abs((t_out - t_in) - mp) > 1: mindiff.append(f"{mid} {p['playerName']}: 계산 {t_out - t_in} / 사이트 {mp}")
         newm.append(dict(match_id=mid, season=YR, league=LEAGUE, round=str(g['_round']), date=g['gameDate'].replace('/', '-'),
                          venue=g.get('fieldNameFull', ''), home_team=tid2name[hid], away_team=tid2name[aid],
-                         home_score=str(cor[0] if cor else info['homeGoal']), away_score=str(cor[1] if cor else info['awayGoal']), note=cor[4] if cor else '', attendance='', source=URL % (YR, a.meet, gid, a.meet),
+                         home_score=str(cor[0] if cor else info['homeGoal']), away_score=str(cor[1] if cor else info['awayGoal']), note=cor[4] if cor else ('연장전 포함' if has_et else ''), attendance='', source=URL % (YR, a.meet, gid, a.meet),
                          first_half_extra=str(fh - 45) if fh and fh > 45 else '', second_half_extra=str(sh - 45) if sh and sh > 45 else ''))
         for x in ev:
             n0 += 1; x.update(event_id=f'E{n0:05d}', match_id=mid, source=URL % (YR, a.meet, gid, a.meet)); newe.append(x)

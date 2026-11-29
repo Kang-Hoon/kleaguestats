@@ -7,7 +7,7 @@
  * 원칙
  *  - 값이 없으면 추정하지 않는다. 생년월일이 없는 선수는 나이 기록에서 제외하고 제외 인원을 알려준다.
  *  - 모든 기록 행에 source(출처)를 그대로 달고 나간다.
- *  - 경기 시간은 90분 기준이다. 연장·추가시간은 반영하지 않는다.
+ *  - 경기 시간은 90분 기준이다. 추가시간은 matches.csv의 값, 연장전은 note가 '연장전'으로 시작하는 경기에 한해 30분을 더한다.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -15,7 +15,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const LEAGUE_ORDER = ['K리그1', 'K리그2', 'K3리그', 'K4리그', 'WK리그'];
+  const LEAGUE_ORDER = ['K리그1', 'K리그2', '승강 플레이오프', 'K3리그', 'K4리그', 'WK리그'];
   const TOP_N = 5;
 
   // ---------- CSV ----------
@@ -127,7 +127,8 @@
       const fh = toInt(m.first_half_extra), sh = toInt(m.second_half_extra);
       m.fhx = fh !== null ? fh : obs(45);
       m.shx = sh !== null ? sh : obs(90);
-      m.length = 90 + m.fhx + m.shx;
+      m.et = /^연장/.test(m.note || '');   // 연장전까지 간 경기(note가 '연장전'으로 시작): 120분 기준
+      m.length = 90 + m.fhx + m.shx + (m.et ? 30 : 0);
       m.extraKnown = fh !== null && sh !== null;
       if (evs.length && !m.extraKnown)
         addIssue('info', 'extra_estimated', m.match_id + ': 추가시간을 matches.csv에 적지 않아, 이벤트에 적힌 값(전반 +' + m.fhx + ' · 후반 +' + m.shx +
@@ -227,6 +228,7 @@
     if (e.minute === null) return null;
     const x = e.extra || 0;
     if (e.minute <= 45) return e.minute + (e.minute === 45 ? x : 0);
+    if (e.minute > 90) return e.minute + (m.fhx || 0) + (m.shx || 0) + (e.minute === 105 || e.minute === 120 ? x : 0);   // 연장전
     return e.minute + (m.fhx || 0) + (e.minute === 90 ? x : 0);
   }
 
