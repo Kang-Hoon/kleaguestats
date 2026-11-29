@@ -1,0 +1,18 @@
+name: kleague-po
+on:
+  push:
+    branches: [collector-kleague]
+    paths: ['tools/probe/kleague_po.py', '.github/workflows/kleague-po.yml']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 tools/probe/kleague_po.py
+          cd out; git init -q -b raw; git config user.name Kang-Hoon; git config user.email khlee3179@gmail.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A; git commit -q -m po; git push -f origin raw:kleague-raw-po
