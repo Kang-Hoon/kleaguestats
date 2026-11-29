@@ -16,7 +16,7 @@ def call(req, tries=4):
             err = repr(e); time.sleep(2 * (i + 1))
     raise RuntimeError(err)
 def post(ep, **kw): return json.loads(call(urllib.request.Request(B + ep, data=urllib.parse.urlencode(kw).encode(), headers=UA)))
-def html(gid): return call(urllib.request.Request(f'{B}/match.do?year={YEAR}&meetSeq={MEET}&gameId={gid}&leagueId={MEET}&startTabNum=1', headers={'User-Agent': UA['User-Agent']}))
+def html(gid, lid=None): return call(urllib.request.Request(f'{B}/match.do?year={YEAR}&meetSeq={MEET}&gameId={gid}&leagueId={lid or MEET}&startTabNum=1', headers={'User-Agent': UA['User-Agent']}))
 def lineup(h):
     rows = {}
     for tid, pid, no, pos, name in re.findall(r"playerDetailPop\('(K\d+)', '(\d+)'\)\"[^>]*>\s*<td>(\d+)</td>\s*<td>(\w+)</td>\s*<td>\s*([^<]+?)</td>", h):
@@ -52,6 +52,6 @@ for i, g in enumerate(games):
                homeTeam=g['homeTeam'], awayTeam=g['awayTeam'], roundId=str(g['_round'])); time.sleep(0.15)
     keep = lambda L: [{k: p.get(k) for k in ('playerId', 'playerName', 'playerPos', 'minutePlay', 'backNo', 'teamName')} for p in (L or [])]
     json.dump({'data': {'listH': keep(det['data'].get('listH')), 'listA': keep(det['data'].get('listA'))}}, open(f'{d}/allDetail.json', 'w', encoding='utf-8'), ensure_ascii=False)
-    json.dump(lineup(html(gid)), open(f'{d}/lineup.json', 'w', encoding='utf-8'), ensure_ascii=False); time.sleep(0.15)
+    json.dump(lineup(html(gid, g.get('leagueId') if int(MEET) >= 3 else None)), open(f'{d}/lineup.json', 'w', encoding='utf-8'), ensure_ascii=False); time.sleep(0.15)
     if i % 20 == 0: print(i, gid, flush=True)
 print('done')
