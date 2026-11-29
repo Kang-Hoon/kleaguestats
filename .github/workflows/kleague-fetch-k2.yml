@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        year: [2013, 2014, 2015]
+        year: [2026]
     steps:
       - uses: actions/checkout@v4
       - run: pip install beautifulsoup4 >/dev/null
