@@ -16,7 +16,7 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 SHORT = {'강원': 'GAN', '광주': 'GWA', '김천': 'GIM', '대전': 'DAE', '부천': 'BUC', '서울': 'SEO',
          '안양': 'ANY', '대구': 'DAG', '수원FC': 'SFC', '수원': 'SSB', '성남': 'SNG', '부산': 'BUS', '상주': 'SJS',
          '서울E': 'SEL', '충남아산': 'ASA', '안산': 'ANS', '경남': 'GYE', '전남': 'JNM', '김포': 'GMP', '천안': 'CHE', '충북청주': 'CBC', '화성': 'HWA',
-         '고양': 'GOY', '충주': 'CJU', '안산무': 'ANM', '아산': 'ASM',
+         '고양': 'GOY', '충주': 'CJU', '김해': 'GIH', '용인': 'YON', '파주': 'PAJ', '안산무': 'ANM', '아산': 'ASM',
          '울산': 'ULS', '인천': 'INC', '전북': 'JEO', '제주': 'JEJ', '포항': 'POH'}
 POS = {'GK': 'GK', 'LB': 'DF', 'RB': 'DF', 'CB': 'DF', 'LWB': 'DF', 'RWB': 'DF', 'SW': 'DF', 'DF': 'DF',
        'DM': 'MF', 'CM': 'MF', 'CAM': 'MF', 'AM': 'MF', 'LM': 'MF', 'RM': 'MF', 'MF': 'MF',
