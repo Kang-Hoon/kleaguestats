@@ -9,10 +9,12 @@ def post(ep, **kw):
         except Exception as e: err = repr(e); time.sleep(1)
     return {'error': err}
 os.makedirs('out', exist_ok=True); res = []
-for y in range(2012, 1982, -1):
+for y in [2013, 2012, 2011, 2010, 2005, 2000, 1995, 1990, 1985, 1983]:
     for ms in range(1, 13):
+        time.sleep(0.2)
         rl = post('/api/ddf/match/getRoundList.do', year=str(y), meetSeq=str(ms))
         rounds = ((rl.get('data') or {}).get('roundList')) if isinstance(rl, dict) else None
+        if y in (2013, 2012) and ms <= 3: res.append({'year': y, 'meet': ms, 'raw': str(rl)[:200]})
         if not rounds: continue
         gs = []
         for r in rounds:
