@@ -233,6 +233,11 @@
   }
 
   // ---------- 조회 ----------
+  // 시즌 필터: 'all' 전체 · 'modern' 승강제 이후(2013~) · 숫자 한 시즌
+  const MODERN_FROM = 2013;
+  function seasonIn(filter, season) {
+    return filter === 'all' || (filter === 'modern' ? season >= MODERN_FROM : season === filter);
+  }
   function query(model, filter) {
     const f = Object.assign({ league: 'all', season: 'all', team: null }, filter || {});
     const P = pid => model.players.get(pid);
@@ -241,7 +246,7 @@
     const ms = model.matches
       .filter(m =>
         (f.league === 'all' || m.league === f.league) &&
-        (f.season === 'all' || m.season === f.season) &&
+        seasonIn(f.season, m.season) &&
         (!f.team || m.home_team === f.team || m.away_team === f.team))
       .slice()
       .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.match_id < b.match_id ? -1 : 1));
@@ -480,5 +485,5 @@
     };
   }
 
-  return { parseCSV, buildModel, query, ageAt, ageText, parseYMD, LEAGUE_ORDER };
+  return { parseCSV, buildModel, query, seasonIn, MODERN_FROM, ageAt, ageText, parseYMD, LEAGUE_ORDER };
 });

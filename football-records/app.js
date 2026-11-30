@@ -105,8 +105,10 @@
     return '<div class="chips">' + s + '</div>';
   }
   function seasonSelect(current, list) {
+    const ss = list || model.meta.seasons;
     const opts = ['<option value="all">통산 (전체 시즌)</option>']
-      .concat((list || model.meta.seasons).map(s => '<option value="' + s + '"' + (String(s) === String(current) ? ' selected' : '') + '>' + s + ' 시즌</option>'));
+      .concat(ss.some(s => s < R.MODERN_FROM) && ss.some(s => s >= R.MODERN_FROM) ? ['<option value="modern"' + (current === 'modern' ? ' selected' : '') + '>승강제 이후 (' + R.MODERN_FROM + '~)</option>'] : [])
+      .concat(ss.map(s => '<option value="' + s + '"' + (String(s) === String(current) ? ' selected' : '') + '>' + s + ' 시즌' + (s < R.MODERN_FROM ? ' (승강제 이전)' : '') + '</option>'));
     return '<div class="filters"><label class="sel">시즌 <select data-param="season">' + opts.join('') + '</select></label></div>';
   }
   function srcHTML(s) {
@@ -142,12 +144,12 @@
   }
   function seasonOf(p) {
     const s = p.get('season');
-    return s && s !== 'all' ? Number(s) : 'all';
+    return s === 'modern' ? 'modern' : s && s !== 'all' ? Number(s) : 'all';
   }
   function wdl(team, season, lg) {
     let w = 0, d = 0, l = 0, gf = 0, ga = 0, n = 0;
     model.matches.forEach(m => {
-      if ((m.home_team !== team && m.away_team !== team) || (season !== 'all' && m.season !== season) || (lg && lg !== 'all' && m.league !== lg)) return;
+      if ((m.home_team !== team && m.away_team !== team) || !R.seasonIn(season, m.season) || (lg && lg !== 'all' && m.league !== lg)) return;
       if (m.home_score === null || m.away_score === null) return;
       const mine = m.home_team === team ? m.home_score : m.away_score;
       const their = m.home_team === team ? m.away_score : m.home_score;
@@ -278,7 +280,7 @@
     // 리그·시즌별로 "그 시즌 정규 경기 수"를 더해서 기대 경기 수를 계산 (뛰지 않은 시즌은 세지 않음)
     const seen = {}; let total = 0, withEv = 0, unknown = false;
     model.matches.forEach(m => {
-      if ((m.home_team !== team && m.away_team !== team) || (season !== 'all' && m.season !== season) || (lg !== 'all' && m.league !== lg)) return;
+      if ((m.home_team !== team && m.away_team !== team) || !R.seasonIn(season, m.season) || (lg !== 'all' && m.league !== lg)) return;
       total++; seen[m.league + ':' + m.season] = (seen[m.league + ':' + m.season] || 0) + 1;
       if ((model.eventsByMatch.get(m.match_id) || []).length) withEv++;
     });
@@ -299,7 +301,7 @@
     const want = p.get('league');
     const lg = tl.some(x => x.league === want) ? want : 'all';          // 리그별 보기 (기본: 전체 리그 통산)
     const mySeasons = Array.from(new Set([].concat(...tl.filter(x => lg === 'all' || x.league === lg).map(x => x.seasons)))).sort((a, b) => a - b);
-    let season = seasonOf(p); if (season !== 'all' && mySeasons.indexOf(season) < 0) season = 'all';
+    let season = seasonOf(p); if (season !== 'all' && season !== 'modern' && mySeasons.indexOf(season) < 0) season = 'all';
     const tab = currentTab(p);
     const q = R.query(model, { team, season, league: lg });
     const r = wdl(team, season, lg);
