@@ -34,7 +34,7 @@ for n, pid in enumerate(ids):
     except Exception as e: out[pid] = {'error': str(e)}; continue
     if p is None: empty += 1; out[pid] = None
     else: out[pid] = p
-    if n % 100 == 0: print(n, pid, 'empty', empty, flush=True)
-    time.sleep(0.25)
+    if n % 25 == 0: print(n, pid, 'empty', empty, flush=True)
+    time.sleep(0.1)
 json.dump(out, open(sys.argv[2], 'w', encoding='utf-8'), ensure_ascii=False)
 print('done', len(out), 'empty', empty)
