@@ -192,3 +192,11 @@ a.tbtn:hover,a.tbtn:focus-visible{border-color:var(--chalk)}
 .ptable .nm{text-align:left;position:sticky;left:0;background:var(--bg);padding-left:0;min-width:96px;font-family:'Noto Sans KR',sans-serif;color:var(--chalk)}
 .ptable .nm b{display:block;font-weight:500;font-size:14px}
 .ptable .nm small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+
+/* 로딩 화면 트리비아 */
+.loading-box{padding:40px 0}
+.loading-box .loading{padding:0 0 22px}
+.trivia{border-left:3px solid var(--beacon);padding:2px 0 2px 14px;max-width:34em}
+.trivia-label{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--beacon);margin-bottom:6px}
+.trivia-text{margin:0;font-size:15px;line-height:1.65;color:var(--chalk);word-break:keep-all}
+.trivia-basis{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}

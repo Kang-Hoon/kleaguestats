@@ -17,7 +17,14 @@
     <a class="brand" href="#/">축구 기록실</a>
   </header>
   <main id="app" aria-live="polite">
-    <p class="loading">기록을 불러오고 있어요…</p>
+    <div class="loading-box">
+      <p class="loading">기록을 불러오고 있어요…</p>
+      <div class="trivia" id="trivia" hidden>
+        <span class="trivia-label">알고 계셨나요?</span>
+        <p class="trivia-text" id="trivia-text"></p>
+        <p class="trivia-basis" id="trivia-basis"></p>
+      </div>
+    </div>
   </main>
 </div>
 <nav class="tabs" id="tabs" aria-label="주요 메뉴">
@@ -27,6 +34,21 @@
   <a href="#/teams" data-nav="teams">구단</a>
   <a href="#/data" data-nav="data">데이터</a>
 </nav>
+<script src="trivia.js"></script>
+<script>
+  // 로딩 중 보여줄 트리비아: 매번 무작위, 직전에 본 문구는 피함(저장소를 못 쓰면 그냥 무작위)
+  (function () {
+    try {
+      var T = window.TRIVIA || []; if (!T.length) return;
+      var last = -1; try { last = Number(localStorage.getItem("triviaLast")); } catch (e) {}
+      var i = Math.floor(Math.random() * T.length); if (T.length > 1 && i === last) i = (i + 1) % T.length;
+      try { localStorage.setItem("triviaLast", String(i)); } catch (e) {}
+      document.getElementById('trivia-text').textContent = T[i].t;
+      document.getElementById('trivia-basis').textContent = T[i].s;
+      document.getElementById('trivia').hidden = false;
+    } catch (e) {}
+  })();
+</script>
 <script src="records.js"></script>
 <script src="app.js"></script>
 </body>
