@@ -1,0 +1,674 @@
+<!-- 차트 js -->
+<!-- <script src="/resources/chart/Chart.bundle.js"></script>
+<script src="/resources/chart/Chart.bundle.min.js"></script>
+<script src="/resources/chart/Chart.js"></script>
+<script src="/resources/chart/Chart.min.js"></script>
+<script src="/js/chart.js"></script> -->
+<!-- 탭 js -->     
+<script src="/js/tab.js"></script>       
+<!-- 로우스펜 js -->
+<script src="/resources/jquery.rowspanizer.js"></script>
+<link rel="shortcut icon" href="/images/portal/favicon.ico">
+<link href="/css/portal/reset.css" rel="stylesheet" type="text/css">
+<link href="/css/portal/font.css" rel="stylesheet" type="text/css">
+<link href="/css/portal/common.css" rel="stylesheet" type="text/css">
+<script type="text/javascript">
+
+
+	
+	$(document).ready(function(){
+		/* 탭 */
+		tabStart();
+		/* 차트 */
+		/* var jsonResultData = [[{"Player_id":"20190197","Name":"김지훈","Chin_Name":"金志勳","Eng_Name_F":"Jihoon KIM","Back_No":6,"Position_Code":2,"Position_Name":"DF","Birth_Date":"2000/06/26","Height":"175","Weight":"60","Blood_Type":"2","Blood_Name":"B","Run_Time":"","country_cd":1,"National_Name":"한국","Team_S_Name":"수원FC"}],[{"Start_Date":"2016/03/01","":3,"Group_Type_Name":"고등학교","Group_Name":"충남기계공고","End_Date":"2019/02/15","Graduate_Type_Name":"졸업","Position_Name":"DF"}],[{"K1_Work_Qty":"5","K1_Goal_Qty":"0","K1_Assist_Qty":"1","K2_Work_Qty":"76","K2_Goal_Qty":"1","K2_Assist_Qty":"5","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"81","Total_Goal_Qty":"1","Total_Assist_Qty":"6","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"}],[{"Meet_Year":"2019","team_s_name":"대전","Team_id":"K10","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"1","K2_Goal_Qty":"0","K2_Assist_Qty":"0","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"1","Total_Goal_Qty":"0","Total_Assist_Qty":"0","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2020","team_s_name":"대전","Team_id":"K10","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"9","K2_Goal_Qty":"0","K2_Assist_Qty":"2","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"9","Total_Goal_Qty":"0","Total_Assist_Qty":"2","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2021","team_s_name":"대전","Team_id":"K10","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"1","K2_Goal_Qty":"0","K2_Assist_Qty":"0","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"1","Total_Goal_Qty":"0","Total_Assist_Qty":"0","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2022","team_s_name":"대전","Team_id":"K10","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"2","K2_Goal_Qty":"0","K2_Assist_Qty":"0","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"2","Total_Goal_Qty":"0","Total_Assist_Qty":"0","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2023","team_s_name":"대전","Team_id":"K10","K1_Work_Qty":"5","K1_Goal_Qty":"0","K1_Assist_Qty":"1","K2_Work_Qty":"-","K2_Goal_Qty":"-","K2_Assist_Qty":"-","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"5","Total_Goal_Qty":"0","Total_Assist_Qty":"1","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2024","team_s_name":"충북청주","Team_id":"K37","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"23","K2_Goal_Qty":"0","K2_Assist_Qty":"1","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"23","Total_Goal_Qty":"0","Total_Assist_Qty":"1","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2025","team_s_name":"김포","Team_id":"K36","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"26","K2_Goal_Qty":"1","K2_Assist_Qty":"2","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"26","Total_Goal_Qty":"1","Total_Assist_Qty":"2","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2026","team_s_name":"수원FC","Team_id":"K29","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"14","K2_Goal_Qty":"0","K2_Assist_Qty":"0","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"14","Total_Goal_Qty":"0","Total_Assist_Qty":"0","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"TOT","team_s_name":"","Team_id":"","K1_Work_Qty":"5","K1_Goal_Qty":"0","K1_Assist_Qty":"1","K2_Work_Qty":"76","K2_Goal_Qty":"1","K2_Assist_Qty":"5","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"81","Total_Goal_Qty":"1","Total_Assist_Qty":"6","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"}],[{"TEAM_S_NAME":"대전","K1_Work_Qty":"5","K1_Goal_Qty":"0","K1_Assist_Qty":"1","K2_Work_Qty":"13","K2_Goal_Qty":"0","K2_Assist_Qty":"2","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"18","Total_Goal_Qty":"0","Total_Assist_Qty":"3","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"TEAM_S_NAME":"충북청주","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"23","K2_Goal_Qty":"0","K2_Assist_Qty":"1","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"23","Total_Goal_Qty":"0","Total_Assist_Qty":"1","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"TEAM_S_NAME":"김포","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"26","K2_Goal_Qty":"1","K2_Assist_Qty":"2","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"26","Total_Goal_Qty":"1","Total_Assist_Qty":"2","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"TEAM_S_NAME":"수원FC","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"14","K2_Goal_Qty":"0","K2_Assist_Qty":"0","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"14","Total_Goal_Qty":"0","Total_Assist_Qty":"0","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"TEAM_S_NAME":"TOT","K1_Work_Qty":"5","K1_Goal_Qty":"0","K1_Assist_Qty":"1","K2_Work_Qty":"76","K2_Goal_Qty":"1","K2_Assist_Qty":"5","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"81","Total_Goal_Qty":"1","Total_Assist_Qty":"6","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"}]];
+		chartStart(jsonResultData); */
+	})
+	
+	//인쇄 Function
+	function fn_print() {
+		var jsonResultData = [[{"Player_id":"20190197","Name":"김지훈","Chin_Name":"金志勳","Eng_Name_F":"Jihoon KIM","Back_No":6,"Position_Code":2,"Position_Name":"DF","Birth_Date":"2000/06/26","Height":"175","Weight":"60","Blood_Type":"2","Blood_Name":"B","Run_Time":"","country_cd":1,"National_Name":"한국","Team_S_Name":"수원FC"}],[{"Start_Date":"2016/03/01","":3,"Group_Type_Name":"고등학교","Group_Name":"충남기계공고","End_Date":"2019/02/15","Graduate_Type_Name":"졸업","Position_Name":"DF"}],[{"K1_Work_Qty":"5","K1_Goal_Qty":"0","K1_Assist_Qty":"1","K2_Work_Qty":"76","K2_Goal_Qty":"1","K2_Assist_Qty":"5","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"81","Total_Goal_Qty":"1","Total_Assist_Qty":"6","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"}],[{"Meet_Year":"2019","team_s_name":"대전","Team_id":"K10","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"1","K2_Goal_Qty":"0","K2_Assist_Qty":"0","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"1","Total_Goal_Qty":"0","Total_Assist_Qty":"0","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2020","team_s_name":"대전","Team_id":"K10","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"9","K2_Goal_Qty":"0","K2_Assist_Qty":"2","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"9","Total_Goal_Qty":"0","Total_Assist_Qty":"2","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2021","team_s_name":"대전","Team_id":"K10","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"1","K2_Goal_Qty":"0","K2_Assist_Qty":"0","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"1","Total_Goal_Qty":"0","Total_Assist_Qty":"0","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2022","team_s_name":"대전","Team_id":"K10","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"2","K2_Goal_Qty":"0","K2_Assist_Qty":"0","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"2","Total_Goal_Qty":"0","Total_Assist_Qty":"0","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2023","team_s_name":"대전","Team_id":"K10","K1_Work_Qty":"5","K1_Goal_Qty":"0","K1_Assist_Qty":"1","K2_Work_Qty":"-","K2_Goal_Qty":"-","K2_Assist_Qty":"-","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"5","Total_Goal_Qty":"0","Total_Assist_Qty":"1","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2024","team_s_name":"충북청주","Team_id":"K37","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"23","K2_Goal_Qty":"0","K2_Assist_Qty":"1","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"23","Total_Goal_Qty":"0","Total_Assist_Qty":"1","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2025","team_s_name":"김포","Team_id":"K36","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"26","K2_Goal_Qty":"1","K2_Assist_Qty":"2","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"26","Total_Goal_Qty":"1","Total_Assist_Qty":"2","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"2026","team_s_name":"수원FC","Team_id":"K29","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"14","K2_Goal_Qty":"0","K2_Assist_Qty":"0","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"14","Total_Goal_Qty":"0","Total_Assist_Qty":"0","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"Meet_Year":"TOT","team_s_name":"","Team_id":"","K1_Work_Qty":"5","K1_Goal_Qty":"0","K1_Assist_Qty":"1","K2_Work_Qty":"76","K2_Goal_Qty":"1","K2_Assist_Qty":"5","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"81","Total_Goal_Qty":"1","Total_Assist_Qty":"6","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"}],[{"TEAM_S_NAME":"대전","K1_Work_Qty":"5","K1_Goal_Qty":"0","K1_Assist_Qty":"1","K2_Work_Qty":"13","K2_Goal_Qty":"0","K2_Assist_Qty":"2","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"18","Total_Goal_Qty":"0","Total_Assist_Qty":"3","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"TEAM_S_NAME":"충북청주","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"23","K2_Goal_Qty":"0","K2_Assist_Qty":"1","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"23","Total_Goal_Qty":"0","Total_Assist_Qty":"1","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"TEAM_S_NAME":"김포","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"26","K2_Goal_Qty":"1","K2_Assist_Qty":"2","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"26","Total_Goal_Qty":"1","Total_Assist_Qty":"2","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"TEAM_S_NAME":"수원FC","K1_Work_Qty":"-","K1_Goal_Qty":"-","K1_Assist_Qty":"-","K2_Work_Qty":"14","K2_Goal_Qty":"0","K2_Assist_Qty":"0","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"14","Total_Goal_Qty":"0","Total_Assist_Qty":"0","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"},{"TEAM_S_NAME":"TOT","K1_Work_Qty":"5","K1_Goal_Qty":"0","K1_Assist_Qty":"1","K2_Work_Qty":"76","K2_Goal_Qty":"1","K2_Assist_Qty":"5","Playoff_Work_Qty":"-","Playoff_Goal_Qty":"-","Playoff_Assist_Qty":"-","League_Work_Qty":"-","League_Goal_Qty":"-","League_Assist_Qty":"-","Total_Work_Qty":"81","Total_Goal_Qty":"1","Total_Assist_Qty":"6","SCup_Work_Qty":"-","SCup_Goal_Qty":"-","SCup_Assist_Qty":"-"}]];
+		var commonViewData = 20190197;
+		
+// 		console.log(jsonResultData);
+/*		console.log(commonViewData);	 */	
+		
+		
+		var d = new Date();
+		
+		var ds = {
+				"MENU_NM" : commonViewData.menuVo.menuNm,
+				"MEET_YEAR" : commonViewData.searchVo.selectMeetYear,
+				//"GAME_TYPE" : commonViewData.searchVo.selectGameTypeStr,
+				//"MEET_NAME" : commonViewData.searchVo.selectMeetNameStr,
+				
+				"IMG_NAME" : homeUrl + "/common/playerPhotoById.do?playerId=" + jsonResultData[0][0].Player_id,  /*2018.06.25 기준으로는 사진이 없음*/
+				"Name"		     : jsonResultData[0][0].Name,
+				"Chin_Name"      : jsonResultData[0][0].Chin_Name,
+				"Eng_Name_F"     : jsonResultData[0][0].Eng_Name_F,
+				"Team_S_Name"    : jsonResultData[0][0].Team_S_Name,
+				"Position_Name"  : jsonResultData[0][0].Position_Name,
+				"Back_No"		 : jsonResultData[0][0].Back_No,
+				"National_Name"  : jsonResultData[0][0].National_Name,
+				"Height"		 : jsonResultData[0][0].Height,
+				"Weight"		 : jsonResultData[0][0].Weight,
+				"Birth_Date"     : jsonResultData[0][0].Birth_Date,
+				"SEARCH_DATE"    : commonViewData.searchVo.selectSearchDate,
+				"PRINT_COMPANY"  : ymName,
+				"PRINT_DATETIME" : d.toLocaleString()
+		};
+		
+		var ds_0 = JSON.stringify([ds]);
+		var ds_1 = JSON.stringify(jsonResultData[10]);   //소속경력
+		var ds_2 = JSON.stringify(jsonResultData[1]);   //학력
+		var ds_3 = JSON.stringify(jsonResultData[5]);   //시근
+		var ds_4 = JSON.stringify(jsonResultData[6]);   //통산
+		var ds_5 = JSON.stringify(jsonResultData[3]);   //정규리그
+		var ds_6 = JSON.stringify(jsonResultData[4]);   //리그컵		
+		var ds_7 = JSON.stringify(jsonResultData[7]);   //승강 PO
+		var ds_8 = JSON.stringify(jsonResultData[8]);   //R 리그	
+		
+/*  		console.log("인쇄데이터");
+		console.log(ds_0); 
+		console.log(ds_1); */
+		
+		var _params_ = {
+						 projectName:"kleague"
+  		      			,formName:"result0031"  
+						,dataset_0:encodeURIComponent(ds_0)
+						,dataset_1:encodeURIComponent(ds_1)
+ 						,dataset_2:encodeURIComponent(ds_2)
+						,dataset_3:encodeURIComponent(ds_3)		 	
+						,dataset_4:encodeURIComponent(ds_4)
+						,dataset_5:encodeURIComponent(ds_5)
+						,dataset_6:encodeURIComponent(ds_6)		
+						,dataset_7:encodeURIComponent(ds_7)
+						,dataset_8:encodeURIComponent(ds_8)								
+		};
+		
+		gfn_openViewer(_params_);
+	}
+</script>
+	<title>K LEAGUE PORTAL</title>
+		<!-- 검색 결과 탭 영역 -->
+		<!-- // SEARCH 데이터(표) 결과 // -->
+		
+		<div class="searchDataset sub-team-table">
+						<div class="board-table">
+							<table class="table mb20">
+							<tbody>
+									<tr>
+										<td width="15%" class="bar_bottm_right_01">
+										이름
+										</td>
+										<td width="30%" class="bar_bottm_right bar_bottm_top taL pl10">
+										김지훈金志勳</td>
+										<td width="15%" class="bar_bottm_right_01">
+										영문명
+										</td>
+										<td width="30%" class="bar_bottm_right bar_bottm_top taL pl10">
+										Jihoon KIM</td>
+										<td width="148px" rowspan="5" class="bar_bottm_top bar_bottm_right pl10">
+											<span class="imgbox-picture"><!-- 샤진 -->
+												<img src="/common/playerPhotoById.do?playerId=20190197" onerror="this.src='/images/portal/img-nonepicture-userprofil.png'"> 
+											</span>
+										</td>
+									</tr>
+									<tr>
+										<td class="bar_bottm_right_01">
+										소속구단
+										</td>
+										<td class="bar_bottm_right taL pl10">
+										수원FC</td>
+										<td class="bar_bottm_right_01">
+										포지션
+										</td>
+										<td class="bar_bottm_right taL pl10">
+										DF</td>
+									</tr>
+									<tr>
+										<td class="bar_bottm_right_01">
+										배번
+										</td>
+										<td class="bar_bottm_right taL pl10">
+										6</td>
+										<td class="bar_bottm_right_01">
+										국적
+										</td>
+										<td class="bar_bottm_right taL pl10">
+										한국</td>
+									</tr>
+									
+									<tr>
+										<td class="bar_bottm_right_01">
+										키
+										</td>
+										<td class="bar_bottm_right taL pl10">
+										175</td>
+										<td class="bar_bottm_right_01">
+										몸무게
+										</td>
+										<td class="bar_bottm_right taL pl10">
+										60</td>
+									</tr>
+									
+									<tr>
+										<td class="bar_bottm_right_01">
+										생년월일
+										</td>
+										<td class="bar_bottm_right taL pl10">
+										2000/06/26</td>
+									</tr>
+								</tbody>
+							</table>
+							<!-- // 소속경력 // -->
+										
+							<div class="third-title-left">
+								<img src="/images/portal/img-belit-sub.gif">
+								<h3>소속경력</h3>
+							</div>
+							<table class="table mb20">
+								<thead>
+									<tr>
+										<th width="5%" class="bar_bottm_right_01">번호</th>
+										<th width="10%" class="bar_bottm_right_01">구분</th>
+										<th width="auto" class="bar_bottm_right_01">팀명</th>
+										<th width="15%" class="bar_bottm_right_01">일자</th>
+									</tr>
+								</thead>
+								<tbody>
+ 								</tbody>
+							</table>
+							<!-- // 학력 // -->
+							<div class="third-title-left">
+								<img src="/images/portal/img-belit-sub.gif">
+								<h3>학력</h3>
+							</div>
+							<table class="table mb20">
+								<thead>
+									<tr>
+										<th width="5%" class="bar_bottm_right_01">입학일자</th>
+										<th width="10%" class="bar_bottm_right_01">학제구분</th>
+										<th width="auto" class="bar_bottm_right_01">기관명</th>
+										<th width="15%" class="bar_bottm_right_01">졸업일자</th>
+										<th width="15%" class="bar_bottm_right_01">위치</th>
+									</tr>
+								</thead>
+								<tbody>
+								<tr>
+										<td class="bar_bottm_right">2016</td>
+										<td class="bar_bottm_right">고등학교</td>
+										<td class="bar_bottm_right">충남기계공고</td>
+										<td class="bar_bottm_right">2019</td>
+										<td class="bar_bottm_right">DF</td>
+									</tr>
+								</tbody>
+							</table>
+							
+	<!-- // 요약 // -->
+							<div class="third-title-left">
+								<img src="/images/portal/img-belit-sub.gif">
+								<h3>요약</h3>
+							</div>
+							<table class="table mb20">
+								<thead>
+									<tr>
+										<th colspan="15" height="15" class="bar_bottm_right_01">대회</th>
+										<th colspan="3" rowspan="2" class="bar_bottm_right_01" style="vertical-align: middle;">통산</th>
+									</tr>
+									<tr>
+										<th colspan="3" height="15" class="bar_bottm_right_01">K리그1</th>
+										<th colspan="3" class="bar_bottm_right_01">K리그2</th>
+										<th colspan="3" class="bar_bottm_right_01">플레이오프</th>
+										<th colspan="3" class="bar_bottm_right_01">리그컵</th>
+										<th colspan="3" class="bar_bottm_right_01">슈퍼컵</th>
+									</tr>
+									<tr>
+										<th width="5%"  height="15" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+									</tr>
+								</thead>
+								<tbody>
+
+								<tr>
+										<td class="bar_bottm_right">5</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">76</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">5</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>										
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>										
+										<td class="bar_bottm_right">81</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">6</td>
+									</tr>
+										</tbody>
+							</table>
+							
+							
+							<!-- // 시즌 // -->
+							<div class="third-title-left">
+								<img src="/images/portal/img-belit-sub.gif">
+								<h3>시즌별</h3>
+							</div>
+							<table class="table mb20">
+								<thead>
+									<tr>
+										<th rowspan="3" class="bar_bottm_right_01" style="vertical-align: middle;">시즌</th>
+										<th rowspan="3" class="bar_bottm_right_01" style="vertical-align: middle;">팀</th>
+										<th colspan="15" height="15" class="bar_bottm_right_01">대회</th>
+										<th colspan="3" rowspan="2" class="bar_bottm_right_01" style="vertical-align: middle;">통산</th>
+									</tr>
+									<tr>
+										<th colspan="3" height="15" class="bar_bottm_right_01">K리그1</th>
+										<th colspan="3" class="bar_bottm_right_01">K리그2</th>
+										<th colspan="3" class="bar_bottm_right_01">플레이오프</th>
+										<th colspan="3" class="bar_bottm_right_01">리그컵</th>
+										<th colspan="3" class="bar_bottm_right_01">슈퍼컵</th>
+									</tr>
+									<tr>
+										<th width="5%"  height="15" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+									</tr>
+								</thead>
+								<tbody>
+
+								<tr>
+									<td class="bar_bottm_right">2019</td>
+										<td class="bar_bottm_right">대전</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">0</td>
+									</tr>
+										<tr>
+									<td class="bar_bottm_right">2020</td>
+										<td class="bar_bottm_right">대전</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">9</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">2</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">9</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">2</td>
+									</tr>
+										<tr>
+									<td class="bar_bottm_right">2021</td>
+										<td class="bar_bottm_right">대전</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">0</td>
+									</tr>
+										<tr>
+									<td class="bar_bottm_right">2022</td>
+										<td class="bar_bottm_right">대전</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">2</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">2</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">0</td>
+									</tr>
+										<tr>
+									<td class="bar_bottm_right">2023</td>
+										<td class="bar_bottm_right">대전</td>
+										<td class="bar_bottm_right">5</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">5</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">1</td>
+									</tr>
+										<tr>
+									<td class="bar_bottm_right">2024</td>
+										<td class="bar_bottm_right">충북청주</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">23</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">23</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">1</td>
+									</tr>
+										<tr>
+									<td class="bar_bottm_right">2025</td>
+										<td class="bar_bottm_right">김포</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">26</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">2</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">26</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">2</td>
+									</tr>
+										<tr>
+									<td class="bar_bottm_right">2026</td>
+										<td class="bar_bottm_right">수원FC</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">14</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">14</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">0</td>
+									</tr>
+										<tr>
+									<td class="bar_bottm_right" colspan="2">합계</td>
+										<td class="bar_bottm_right">5</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">76</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">5</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">81</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">6</td>
+									</tr>
+										</tbody>
+							</table>
+							
+							
+							<!-- // 팀별 // -->
+							<div class="third-title-left">
+								<img src="/images/portal/img-belit-sub.gif">
+								<h3>팀별</h3>
+							</div>
+							<table class="table mb20">
+								<thead>
+									<tr>
+										<th rowspan="3" class="bar_bottm_right_01" style="vertical-align: middle;">팀</th>
+										<th colspan="15" height="15" class="bar_bottm_right_01">대회</th>
+										<th colspan="3" rowspan="2" class="bar_bottm_right_01" style="vertical-align: middle;">통산</th>
+									</tr>
+									<tr>
+										<th colspan="3" height="15" class="bar_bottm_right_01">K리그1</th>
+										<th colspan="3" class="bar_bottm_right_01">K리그2</th>
+										<th colspan="3" class="bar_bottm_right_01">플레이오프</th>
+										<th colspan="3" class="bar_bottm_right_01">리그컵</th>
+										<th colspan="3" class="bar_bottm_right_01">슈퍼컵</th>
+									</tr>
+									<tr>
+										<th width="5%" height="15" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+										<th width="5%" class="bar_bottm_right_01">출장</th>
+										<th width="5%" class="bar_bottm_right_01">득점</th>
+										<th width="5%" class="bar_bottm_right_01">도움</th>
+									</tr>
+								</thead>
+								<tbody>
+
+								<tr>
+									<td class="bar_bottm_right">대전</td>
+										<td class="bar_bottm_right">5</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">13</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">2</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>										
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>		
+										<td class="bar_bottm_right">18</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">3</td>
+									</tr>
+										<tr>
+									<td class="bar_bottm_right">충북청주</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">23</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>										
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>		
+										<td class="bar_bottm_right">23</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">1</td>
+									</tr>
+										<tr>
+									<td class="bar_bottm_right">김포</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">26</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">2</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>										
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>		
+										<td class="bar_bottm_right">26</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">2</td>
+									</tr>
+										<tr>
+									<td class="bar_bottm_right">수원FC</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">14</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>										
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>		
+										<td class="bar_bottm_right">14</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">0</td>
+									</tr>
+										<tr>
+									<td class="bar_bottm_right">합계</td>
+										<td class="bar_bottm_right">5</td>
+										<td class="bar_bottm_right">0</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">76</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">5</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>										
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>
+										<td class="bar_bottm_right">-</td>		
+										<td class="bar_bottm_right">81</td>
+										<td class="bar_bottm_right">1</td>
+										<td class="bar_bottm_right">6</td>
+									</tr>
+										</tbody>
+							</table>
+							
+							
+							
+							
+						</div>
+					</div>
+					<div id="imsi" class="graph-style01" style="display: none">
+				<canvas id="myChart" width="800" height="600"></canvas>
+			</div>
+		
