@@ -4,7 +4,7 @@
 사이트는 이 퇴장을 '퇴장'이 아니라 '경고누적' 하나로만 적어 둔다(첫 경고는 '경고'로 따로 있음).
 규칙: 같은 선수가 같은 경기에서 먼저 '경고'를 받은 뒤 '경고누적'이 나오면 그 시각의 RED 로 본다.
 (첫 경고 없이 나오는 '경고누적'은 사이트가 끼워 넣은 잡음이라 무시.)  이미 같은 선수·분의 RED 가 있으면 건너뜀.
-사용: python3 tools/fix_red_cards.py [--apply] LEAGUE:SEASON=RAW_DIR ...   (LEAGUE: K리그1 | K리그2 | 승강 플레이오프)
+사용: python3 tools/fix_red_cards.py [--apply] LEAGUE:SEASON=RAW_DIR ...   (LEAGUE: K리그1 | K리그2 | 승강 플레이오프 — 원본 종류 이름. 데이터의 플레이오프 경기는 모두 league '플레이오프')
 """
 import csv, json, os, re, sys
 from collections import defaultdict
@@ -34,7 +34,7 @@ for spec in [a for a in sys.argv[1:] if not a.startswith('--')]:
         if info.get('gameStatus') != 'FE': continue
         hn, an = tname.get(SHORT.get(g['homeTeamName'])), tname.get(SHORT.get(g['awayTeamName']))
         m = mkey.get((yr, g['gameDate'].replace('/', '-'), hn, an))
-        if not m or (lg != '*' and m['league'] != lg and not (lg == 'K리그2' and m['league'] == '승격 플레이오프')): continue
+        if not m or (lg != '*' and m['league'] != lg and not (lg in ('K리그2', '승강 플레이오프') and m['league'] == '플레이오프')): continue
         tl = [(h, k, e) for h, k in enumerate(('firstHalf', 'secondHalf', 'EfirstHalf', 'EsecondHalf'), 1) for e in info.get(k) or []]
         seen = set()
         for h, k, e in tl:

@@ -119,8 +119,8 @@ def main():
     for r in rrows: r.setdefault('kleague_id', '')
     games = json.load(open(os.path.join(a.raw, 'games_index.json'), encoding='utf-8'))
     mine = games if a.team == 'all' else [g for g in games if a.team in (g['homeTeamName'], g['awayTeamName'])]
-    YR = a.year; YY = YR[2:]; TIER = 'PO' if a.meet == '3' else 'K' + a.meet; LEAGUE = '승강 플레이오프' if a.meet == '3' else 'K리그' + a.meet
-    # K리그2: 정규 라운드(경기 3개 이상) 뒤에 붙는 1~2경기짜리 라운드는 승격 플레이오프(준PO/PO) → 별도 리그로 분리
+    YR = a.year; YY = YR[2:]; TIER = 'PO' if a.meet == '3' else 'K' + a.meet; LEAGUE = '플레이오프' if a.meet == '3' else 'K리그' + a.meet
+    # K리그2: 정규 라운드(경기 3개 이상) 뒤에 붙는 1~2경기짜리 라운드는 플레이오프(준PO/PO) 리그로 분리
     po_rounds = set()
     if a.meet == '2':
         cnt = Counter(g['_round'] for g in games); last_full = max((r for r, c in cnt.items() if c >= 3), default=None)
@@ -172,7 +172,7 @@ def main():
         rows, starters, pitch = load_lineup(d)
         hc, ac = SHORT[g['homeTeamName']], SHORT[g['awayTeamName']]
         hid, aid = g['homeTeam'], g['awayTeam']; tid2code = {hid: hc, aid: ac}; tid2name = {hid: tname[hc], aid: tname[ac]}
-        is_po = g['_round'] in po_rounds; TIER = 'PO' if (a.meet == '3' or is_po) else 'K' + a.meet; LEAGUE = '승강 플레이오프' if a.meet == '3' else ('승격 플레이오프' if is_po else 'K리그' + a.meet)
+        is_po = g['_round'] in po_rounds; TIER = 'PO' if (a.meet == '3' or is_po) else 'K' + a.meet; LEAGUE = '플레이오프' if (a.meet == '3' or is_po) else 'K리그' + a.meet
         mid = f"{TIER}-{YR}-{g['gameDate'][5:7]}{g['gameDate'][8:10]}-{hc}-{ac}"
         if mid in have: skipped.append(mid + ' (이미 있음)'); continue
         if mid in a.exclude.split(','): skipped.append(mid + ' (원본에서 출전 선수를 확정할 수 없어 제외)'); continue
