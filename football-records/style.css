@@ -191,6 +191,11 @@ a.tbtn:hover,a.tbtn:focus-visible{border-color:var(--chalk)}
 .ptable td.on{font-weight:700}
 .ptable .nm{text-align:left;position:sticky;left:0;background:var(--bg);padding-left:0;min-width:96px;font-family:'Noto Sans KR',sans-serif;color:var(--chalk)}
 .ptable .nm b{display:block;font-weight:500;font-size:14px}
+/* 모바일: 고정된 이름 열이 화면을 덮지 않게 좁히고, 긴 구단명은 두 줄까지만 */
+.ptable .nm{width:84px;max-width:84px;min-width:84px;white-space:normal;padding-right:6px}
+.ptable .nm b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ptable .nm small{font-size:10.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all}
+.ptable td.nm{box-shadow:6px 0 6px -5px rgba(0,0,0,.55)}
 .ptable .nm small{display:block;font-size:11px;color:var(--muted);font-weight:400}
 
 /* 로딩 화면 트리비아 */
@@ -200,3 +205,5 @@ a.tbtn:hover,a.tbtn:focus-visible{border-color:var(--chalk)}
 .trivia-label{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--beacon);margin-bottom:6px}
 .trivia-text{margin:0;font-size:15px;line-height:1.65;color:var(--chalk);word-break:keep-all}
 .trivia-basis{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+
+@media(max-width:480px){.ptable{font-size:13px;min-width:0}.ptable th,.ptable td{padding:9px 4px}.ptable .nm{width:76px;max-width:76px;min-width:76px}}
