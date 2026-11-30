@@ -1,0 +1,20 @@
+name: kleague-portal-players
+on:
+  push:
+    branches: [collector-kleague]
+    paths: ['tools/probe/kleague_portal_players.py', '.github/workflows/kleague-portal-players.yml', 'tools/probe/portal_ids.txt']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4 >/dev/null
+      - run: |
+          mkdir out
+          python3 tools/probe/kleague_portal_players.py tools/probe/portal_ids.txt out/portal_players.json
+          cd out; git init -q -b raw; git config user.name Kang-Hoon; git config user.email khlee3179@gmail.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A; git commit -q -m portal-players; git push -f origin raw:kleague-raw-portal-players
