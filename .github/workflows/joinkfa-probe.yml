@@ -1,0 +1,19 @@
+name: joinkfa-probe
+on:
+  push:
+    branches: [collector-kleague]
+    paths: ['tools/probe/joinkfa_probe.py', '.github/workflows/joinkfa-probe.yml']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install playwright >/dev/null && playwright install --with-deps chromium >/dev/null 2>&1
+      - run: |
+          python3 tools/probe/joinkfa_probe.py
+          cd raw; git init -q -b raw; git config user.name Kang-Hoon; git config user.email khlee3179@gmail.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A; git commit -q -m joinkfa-probe; git push -f origin raw:joinkfa-raw
