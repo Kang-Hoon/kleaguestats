@@ -193,9 +193,11 @@
       const body = o.sides.map(sd => '<h4>' + esc(sd.team) + '</h4>' + (sd.items.length
         ? '<ul>' + sd.items.map(it => '<li>' + say(it) + '</li>').join('') + '</ul>'
         : '<p class="none">나이 기록에 도전할 선수가 없어요</p>')).join('');
-      return '<div class="chcard"><p class="when">' + (d.getMonth() + 1) + '/' + d.getDate() + '(' + WD[d.getDay()] + ') ' + esc(fx.time) + ' · ' + esc(fx.round) + '</p>' +
-        '<p class="vs">' + esc(fx.home_team) + ' <em>vs</em> ' + esc(fx.away_team) + '</p>' + body +
-        (fx.source ? '<p class="meta">일정 ' + srcHTML(fx.source) + '</p>' : '') + '</div>';
+      const n = o.sides.reduce((t, sd) => t + sd.items.length, 0);
+      return '<details class="chcard"><summary><span class="when">' + (d.getMonth() + 1) + '/' + d.getDate() + '(' + WD[d.getDay()] + ') ' + esc(fx.time) + ' · ' + esc(fx.round) + '</span>' +
+        '<span class="vs">' + esc(fx.home_team) + ' <em>vs</em> ' + esc(fx.away_team) + '</span>' +
+        '<span class="cnt">' + (n ? '기록 도전 ' + n + '건' : '도전 가능한 기록 없음') + '</span></summary>' + body +
+        (fx.source ? '<p class="meta">일정 ' + srcHTML(fx.source) + '</p>' : '') + '</details>';
     }).join('');
     return '<h2 class="chtitle">다가오는 경기 · 기록 도전</h2>' + cards +
       '<p class="chnote">후보는 각 팀이 직전 5경기에서 출전한 선수예요. 라인업·부상은 반영하지 않으니 "~하면"으로만 읽어 주세요. ' +
