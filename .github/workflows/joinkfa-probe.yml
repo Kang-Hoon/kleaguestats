@@ -11,7 +11,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: pip install playwright >/dev/null && playwright install --with-deps chromium >/dev/null 2>&1
+      - run: true
       - run: |
           python3 tools/probe/joinkfa_probe.py
           cd raw; git init -q -b raw; git config user.name Kang-Hoon; git config user.email khlee3179@gmail.com
