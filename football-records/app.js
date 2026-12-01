@@ -253,7 +253,8 @@
   }
   // 팀 기록실 맨 위 요약: 항목별 1위 한 줄씩 (공동 1위는 "외 n명")
   const TEAM_CARDS = [['goals', '최다 득점'], ['assists', '최다 도움'], ['apps', '최다 출장'], ['yellow', '최다 경고'], ['red', '최다 퇴장'],
-    ['young_app', '최연소 출장'], ['old_app', '최고령 출장'], ['young_goal', '최연소 득점'], ['old_goal', '최고령 득점']];
+    ['young_app', '최연소 출장'], ['old_app', '최고령 출장'], ['young_goal', '최연소 득점'], ['old_goal', '최고령 득점'],
+    ['young_assist', '최연소 도움'], ['old_assist', '최고령 도움']];
   function teamSummary(q) {
     return '<div class="sumgrid">' + TEAM_CARDS.map(([id, label]) => {
       const l = q.lists.find(x => x.id === id);

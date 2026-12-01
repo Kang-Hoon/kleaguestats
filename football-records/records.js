@@ -338,6 +338,10 @@
 
     const gA = ageList(goalEvents, x => x.e.player_id, x => x.m.date, x => x.e.team, x => x.m, x => x.e.source || x.m.source, 'asc');
     const gO = ageList(goalEvents, x => x.e.player_id, x => x.m.date, x => x.e.team, x => x.m, x => x.e.source || x.m.source, 'desc');
+    // 도움 나이 기록: 도움이 기록된 득점 이벤트(related_player_id)를 도움 준 선수 기준으로 계산
+    const assistEvents = goalEvents.filter(x => x.e.related_player_id);
+    const sA = ageList(assistEvents, x => x.e.related_player_id, x => x.m.date, x => x.e.team, x => x.m, x => x.e.source || x.m.source, 'asc');
+    const sO = ageList(assistEvents, x => x.e.related_player_id, x => x.m.date, x => x.e.team, x => x.m, x => x.e.source || x.m.source, 'desc');
     const aA = ageList(apps, x => x.pid, x => x.m.date, x => x.team, x => x.m, x => x.source || x.m.source, 'asc');
     const aO = ageList(apps, x => x.pid, x => x.m.date, x => x.team, x => x.m, x => x.source || x.m.source, 'desc');
 
@@ -450,6 +454,8 @@
 
       { id: 'young_goal', group: 'unusual', title: '최연소 득점', rows: gA.rows, excluded: gA.excluded, empty: '생년월일이 입력된 득점자가 없어요' },
       { id: 'old_goal', group: 'unusual', title: '최고령 득점', rows: gO.rows, excluded: gO.excluded, empty: '생년월일이 입력된 득점자가 없어요' },
+      { id: 'young_assist', group: 'unusual', title: '최연소 도움', rows: sA.rows, excluded: sA.excluded, empty: '생년월일이 입력된 도움 기록 선수가 없어요' },
+      { id: 'old_assist', group: 'unusual', title: '최고령 도움', rows: sO.rows, excluded: sO.excluded, empty: '생년월일이 입력된 도움 기록 선수가 없어요' },
       { id: 'young_app', group: 'unusual', title: '최연소 출장', rows: aA.rows, excluded: aA.excluded, empty: '생년월일이 입력된 출장 선수가 없어요' },
       { id: 'old_app', group: 'unusual', title: '최고령 출장', rows: aO.rows, excluded: aO.excluded, empty: '생년월일이 입력된 출장 선수가 없어요' },
       { id: 'fast', group: 'unusual', title: '가장 빠른 득점', rows: fastest, empty: '득점 시간이 입력된 기록이 없어요' },
