@@ -1,9 +1,9 @@
-import json, os, re, time, urllib.request
+import json, os, re, urllib.request
 os.makedirs("raw", exist_ok=True)
 UA={"User-Agent":"Mozilla/5.0 (compatible; football-records)"}
-for f in ["MAT/MAT_04_01.xfdl.js","MAT/MAT_10_002.xfdl.js","MAT/MAT_10_003.xfdl.js","MAT/MAT_10_004.xfdl.js","frame/MAIN_Mat.xfdl.js"]:
+for f in ["lib/libCommon.xjs.js","lib/libApplication.xjs.js","lib/libLibrary.xjs.js","lib/libConstraint.xjs.js","App_Desktop.xadl.js","frame/frame_Work_New.xfdl.js"]:
     try:
         t=urllib.request.urlopen(urllib.request.Request("https://www.joinkfa.com/"+f,headers=UA),timeout=40).read().decode("utf-8","replace")
         open("raw/"+f.replace("/","_"),"w",encoding="utf-8").write(t)
-        eps=sorted(set(re.findall(r"[\w/]*portal/[\w/]*\.do|[\w]+\.do",t))); print(f,len(t),eps,flush=True)
+        for m in re.finditer(r"matchSingle|matchResult|matchView|MAT_04",t): print(f,t[max(0,m.start()-150):m.start()+250].replace("\n"," "),flush=True); 
     except Exception as e: print(f,"err",repr(e)[:120])
