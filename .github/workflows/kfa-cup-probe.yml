@@ -1,0 +1,18 @@
+name: kfa-cup-probe
+on:
+  push:
+    branches: [collector-kleague]
+    paths: ['tools/probe/kfa_cup_probe.py', '.github/workflows/kfa-cup-probe.yml']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 tools/probe/kfa_cup_probe.py
+          cd raw; git init -q -b raw; git config user.name Kang-Hoon; git config user.email khlee3179@gmail.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A; git commit -q -m kfa-cup-probe; git push -f origin raw:kfa-cup-raw
