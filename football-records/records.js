@@ -486,10 +486,61 @@
         withEvents: ms.filter(m => (model.eventsByMatch.get(m.match_id) || []).length > 0).length,
       },
       lists,
+      ageItems: { goalA: ageRows(goalEvents, x => x.e.player_id, x => x.m.date, 'asc').items, goalO: ageRows(goalEvents, x => x.e.player_id, x => x.m.date, 'desc').items,
+        assistA: ageRows(assistEvents, x => x.e.related_player_id, x => x.m.date, 'asc').items, assistO: ageRows(assistEvents, x => x.e.related_player_id, x => x.m.date, 'desc').items,
+        appA: ageRows(apps, x => x.pid, x => x.m.date, 'asc').items, appO: ageRows(apps, x => x.pid, x => x.m.date, 'desc').items },
       table: Array.from(stats.values()).map(s => Object.assign({ name: nameOf(s.pid) }, s))
         .filter(s => s.apps || s.goals || s.assists || s.yellow || s.red),
     };
   }
 
-  return { parseCSV, buildModel, query, seasonIn, MODERN_FROM, ageAt, ageText, parseYMD, LEAGUE_ORDER };
+  // ---------- 기록 도전: 다가오는 경기에서 나이 기록을 바꿀 수 있는 선수 ----------
+  // 후보: 그 팀이 직전 RECENT 경기에서 출전한 선수. 실제 출전·득점 여부는 경기 전에 알 수 없으므로 모두 "~하면"으로만 표시한다.
+  const CH_TOP = 10, RECENT = 5;
+  const KINDS = [
+    ['goalA', '득점', '최연소'], ['goalO', '득점', '최고령'], ['assistA', '도움', '최연소'], ['assistO', '도움', '최고령'],
+    ['appA', '출장', '최연소'], ['appO', '출장', '최고령'],
+  ];
+  function challenges(model, fixtures, today) {
+    const base = query(model, { league: 'all' });
+    const P = pid => model.players.get(pid);
+    const keyOf = pid => { const p = P(pid); return p && p.kleague_id ? 'k' + p.kleague_id : pid; };
+    const played = new Set(model.matches.map(m => m.date + '|' + m.home_team + '|' + m.away_team));
+    const out = [];
+    fixtures.filter(fx => fx.date >= today && !played.has(fx.date + '|' + fx.home_team + '|' + fx.away_team))
+      .sort((a, b) => (a.date + a.time < b.date + b.time ? -1 : 1)).forEach(fx => {
+        const sides = [fx.home_team, fx.away_team].map(team => {
+          // 직전 RECENT 경기(그 팀, 경기일 이전)에서 출전한 선수
+          const prev = model.matches.filter(m => (m.home_team === team || m.away_team === team) && m.date < fx.date && m.home_score !== null)
+            .sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, RECENT);
+          const pids = new Map();
+          prev.forEach(m => (model.eventsByMatch.get(m.match_id) || []).forEach(e => {
+            if (e.team === team && (e.type === 'START' || e.type === 'SUB_IN')) pids.set(keyOf(e.player_id), e.player_id);
+          }));
+          const items = [];
+          pids.forEach((pid, key) => {
+            const p = P(pid); if (!p || !p.birth_date) return;
+            const age = ageAt(p.birth_date, fx.date); if (!age) return;
+            KINDS.forEach(([kind, what, dir]) => {
+              const list = base.ageItems[kind], asc = dir === '최연소';
+              const mine = list.find(it => (P(it.pid) && P(it.pid).kleague_id ? 'k' + P(it.pid).kleague_id : it.pid) === key);
+              if (mine && (asc ? mine.a.total <= age.total : mine.a.total >= age.total)) return;   // 이미 더 좋은 기록이 있음
+              const others = list.filter(it => it !== mine);
+              const better = others.filter(it => asc ? it.a.total < age.total : it.a.total > age.total).length;
+              const rank = better + 1;
+              if (rank > CH_TOP) return;
+              const cur = others[rank - 1];
+              items.push({ kind, what, dir, rank, pid, name: p.name, team, age: ageText(age),
+                holder: cur ? { name: P(cur.pid) ? P(cur.pid).name : cur.pid, value: ageText(cur.a) } : null });
+            });
+          });
+          items.sort((a, b) => a.rank - b.rank || a.what.localeCompare(b.what, 'ko') || a.name.localeCompare(b.name, 'ko'));
+          return { team, items, pool: pids.size };
+        });
+        out.push({ fixture: fx, sides });
+      });
+    return out;
+  }
+
+  return { parseCSV, buildModel, query, challenges, seasonIn, MODERN_FROM, ageAt, ageText, parseYMD, LEAGUE_ORDER };
 });

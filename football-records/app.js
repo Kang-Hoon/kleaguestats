@@ -11,6 +11,7 @@
   const SEASON_GAMES = { 'K리그1:2020': 27 };   // 시즌마다 경기 수가 다른 경우(2020은 코로나로 27경기)
   const gamesOf = (lg, season) => SEASON_GAMES[lg + ':' + season] || LEAGUE_GAMES[lg] || 0;
   let model = null;
+  let fixtures = [];   // data/fixtures.csv: 앞으로 열릴 경기(기록 도전 계산용)
   let teamList = [];   // data/teams.csv (없으면 경기 데이터의 팀만 사용)
   let mode = 'real';
 
@@ -34,6 +35,7 @@
       if (force === 'sample' || (force !== 'real' && raw.matches.length === 0)) { raw = await loadSet('data/sample/'); mode = 'sample'; }
       model = R.buildModel(raw);
       try { teamList = mode === 'real' ? await fetchCSV('data/teams.csv') : []; } catch (e) { teamList = []; }
+      try { fixtures = mode === 'real' ? await fetchCSV('data/fixtures.csv') : []; } catch (e) { fixtures = []; }
     } catch (err) {
       app.innerHTML = '<div class="fatal"><b>데이터 파일을 읽지 못했어요.</b><br>' +
         'index.html을 더블클릭해서 열면 브라우저가 파일 읽기를 막아요. 이 폴더에서 <code>python3 -m http.server 8000</code> 을 실행하고 ' +
@@ -173,15 +175,42 @@
       '<p class="meta">' + esc(r.team) + ' · ' + esc(r.sub) + '</p>' +
       (r.source !== undefined ? '<p class="meta">' + srcHTML(r.source) + '</p>' : '') + '</div>';
   }
+  // ---------- 기록 도전 (다가오는 경기) ----------
+  const WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function challengeHTML() {
+    if (mode !== 'real' || !fixtures.length) return '';
+    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+    const list = R.challenges(model, fixtures, today);
+    if (!list.length) return '';
+    const say = it => {
+      const act = it.what === '득점' ? '득점할 경우' : it.what === '도움' ? '도움을 기록할 경우' : '출전할 경우';
+      const rk = it.rank === 1 ? '' : it.rank + '위 ';
+      return '<b>' + esc(it.name) + '</b> 선수가 ' + act + ' 역대 ' + it.dir + ' ' + rk + it.what + ' 기록 경신 가능' +
+        '<small>' + esc(it.age) + (it.holder ? ' · 현재 ' + it.rank + '위 ' + esc(it.holder.name) + ' ' + esc(it.holder.value) : '') + '</small>';
+    };
+    const cards = list.map(o => {
+      const fx = o.fixture, d = new Date(fx.date + 'T00:00:00+09:00');
+      const body = o.sides.map(sd => '<h4>' + esc(sd.team) + '</h4>' + (sd.items.length
+        ? '<ul>' + sd.items.map(it => '<li>' + say(it) + '</li>').join('') + '</ul>'
+        : '<p class="none">나이 기록에 도전할 선수가 없어요</p>')).join('');
+      return '<div class="chcard"><p class="when">' + (d.getMonth() + 1) + '/' + d.getDate() + '(' + WD[d.getDay()] + ') ' + esc(fx.time) + ' · ' + esc(fx.round) + '</p>' +
+        '<p class="vs">' + esc(fx.home_team) + ' <em>vs</em> ' + esc(fx.away_team) + '</p>' + body +
+        (fx.source ? '<p class="meta">일정 ' + srcHTML(fx.source) + '</p>' : '') + '</div>';
+    }).join('');
+    return '<h2 class="chtitle">다가오는 경기 · 기록 도전</h2>' + cards +
+      '<p class="chnote">후보는 각 팀이 직전 5경기에서 출전한 선수예요. 라인업·부상은 반영하지 않으니 "~하면"으로만 읽어 주세요. ' +
+      '기록은 수집된 경기(2013년 이후 K리그1·2·플레이오프, 2026 K3) 기준이에요.</p>';
+  }
   function viewHome(p) {
     const league = p.get('league') || 'all';
     const q = R.query(model, { league });
     const L = id => q.lists.find(l => l.id === id);
     const s = q.summary;
+    const chHTML = challengeHTML();
     return '<h1>K3·K4부터 프로리그까지,<br>구단의 기록을 한곳에</h1>' +
       '<p class="lead">최연소·최고령 득점 같은 특이 기록까지 경기 단위 데이터로 계산해요.</p>' +
       leagueChips('/', league) +
-      '<div class="plates">' + plate('최연소 득점', L('young_goal')) + plate('최고령 득점', L('old_goal')) + '</div>' +
+      (chHTML || '<div class="plates">' + plate('최연소 득점', L('young_goal')) + plate('최고령 득점', L('old_goal')) + '</div>') +
       '<ul class="glance">' +
       [['경기', s.matches], ['골', s.goals], ['구단', s.teams], ['선수', s.players]].map(x =>
         '<li><span class="n">' + x[1].toLocaleString('ko-KR') + '</span><span class="l">' + x[0] + '</span></li>').join('') + '</ul>' +
