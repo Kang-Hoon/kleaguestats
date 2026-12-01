@@ -1,0 +1,1428 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1">
+<meta name="naver-site-verification" content=""/>
+<meta property="og:type" content="website">
+<meta id="meta_og_title" property="og:title" content="KFA | 대한축구협회"/>
+<meta id="meta_og_url" property="og:url" content="https://www.kfa.or.kr" />
+<meta id="meta_og_description" property="og:description" content="KFA, 대한축구협회, Korea Football Association" />
+<meta id="meta_og_image" property="og:image" content="https://www.kfa.or.kr/images/sns_logo_new.png" />
+
+<!-- 트위터 -->
+<meta name="twitter:card" content="chatting" />
+<meta id="meta_twitter_title" name="twitter:title" content="" />
+<meta id="meta_twitter_url" name="twitter:site" content="" />
+<!-- <meta name="twitter:creator" content="KFA | 대한축구협회" /> -->
+<meta id="meta_twitter_image" name="twitter:image" content="" />
+<meta id="meta_twitter_description" name="twitter:description" content="" />
+
+<!-- ICON -->
+<link rel="shortcut icon" href="/images/common/favicon.ico" type="image/x-icon" />
+<link rel="icon" href="/images/common/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="/images/common/mobicon.png" />
+<title>KFA | 대한축구협회</title>
+<script type="text/javascript" src="/script/jquery-3.3.1.min.js"></script>
+<script type="text/javascript" src="/script/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/script/common.js"></script>
+<script type="text/javascript" src="/script/default.js"></script>
+<script type="text/javascript" src="/script/formcheck.js"></script>
+
+<!-- common -->
+<link rel="stylesheet" href="/css/common_font_new.css?ver=2025122404" />
+<link rel="stylesheet" href="/css/loading_view_pc.css?ver=2025122404" />
+
+
+<link rel="stylesheet" href="/css/layout_playkfa.css?ver=2025122407" />
+
+<link rel="stylesheet" href="/css/sub.css?ver=2025122404" />
+
+<link rel="stylesheet" href="/css/archive_new.css?ver=2025122404" />
+
+
+
+
+
+
+
+
+
+
+<link rel="stylesheet" media="all and (max-width:960px)" href="/css/no_responsive.css?ver=2025122404" />
+
+<!-- owl slider plugin -->
+<link rel="stylesheet" href="/API_Plugin/OwlCarousel2-2.2.1/owl.carousel.css">
+<link rel="stylesheet" href="/API_Plugin/OwlCarousel2-2.2.1/owl.theme.default.css">
+<script src="/API_Plugin/OwlCarousel2-2.2.1/owl.carousel.js"></script>
+<script src="/API_Plugin/jquery.bxslider.js?ver=2019102805"></script>
+<script>
+
+// BackSpace 키 방지 이벤트
+    $(document).keydown(function(e){
+        if(e.target.nodeName != "INPUT" && e.target.nodeName != "TEXTAREA"){
+            if(e.keyCode === 8){
+            return false;
+            }
+        }
+    });
+
+    //window.history.forward(0);
+
+</script>
+<!--[if lt IE 9]>
+<script type="text/javascript" src="/script/html5shiv.js"></script>
+<script type="text/javascript" src="/script/respond.js"></script>
+<![endif]-->
+<!--[if lte IE 8]>
+<div class="alert alert-danger text-center" style="width:100%; position:absolute; top:0; left:0; z-index:1040;">
+    <button type="button" class="close" data-dismiss="alert">&times;</button>
+    사용 중인 브라우저는 보안에 취약한 구 버전의 브라우저입니다.<br />
+    웹 브라우저를 <a href="https://www.microsoft.com/korea/ie" class="alert-link" target="_blank">업그레이드</a>하시거나,
+    다른 브라우저를 사용해보시기 바랍니다.<br />
+    <a href="https://www.google.com/chrome?hl=ko" class="alert-link" target="_blank">크롬 바로가기</a>,
+    <a href="https://www.mozilla.or.kr/ko/firefox/" class="alert-link" target="_blank">파이어폭스 바로가기</a>
+</div>
+<![endif]-->
+<!-- <link rel="stylesheet" href="/API_Plugin/animate.min.css"> -->
+
+</head>
+<body>
+
+<!-- 헤더 시작 -->
+<div id="header">
+
+<script type="text/javascript">
+$(document).ready(function(){
+    $('#top_search_val').keydown(function (key) {
+        if(key.keyCode == 13){//키가 13이면 실행 (엔터는 13)
+            top_search();
+        }
+    });
+});
+
+function top_search() {
+    var top_search_val = $.trim($('#top_search_val').val());
+
+    if(top_search_val == '') {
+        alert('검색어를 입력하여 주십시요!');
+        $('#top_search_val').focus();
+    } else {
+        var textLength = top_search_val.length;
+        var byteCnt = 0;
+        var forIE = false;
+        for (i = 0; i < textLength; i++) {
+            var charTemp = top_search_val.charAt(i);
+            if (escape(charTemp).length > 4) {
+                byteCnt += 2;
+                forIE= true;
+            } else {
+                byteCnt += 1;
+                forIE = false;
+            }
+        }
+        /*
+        if( byteCnt < 4){
+            if(forIE){
+                alert("최소 한글 2글자 영문 4글자 이상 입력하여 주십시요!");//ie에서 한글일때
+            }else{
+                alert("최소 한글 2글자 영문 4글자 이상 입력하여 주십시요!!");
+            }
+        } else {
+
+            url = '/top_search.php?search_val='+encodeURI(top_search_val);
+
+            $.get(url, function(args) {
+
+                $('#top_search_result').html(args);
+
+            });
+            $('#top_search_result').css("display","block");
+
+        }
+        */
+            url = '/top_search.php?search_val='+encodeURI(top_search_val);
+            $.get(url, function(args) {
+
+                $('#top_search_result').html(args);
+            });
+
+            $('#top_search_result').css("display","block");
+    }
+}
+</script>
+
+<header id="pc_version">
+    <div class="top"> <a href="/">
+        <h1 class="main_logo">대한축구협회</h1>
+        </a>
+        <nav class="pc_top_nav">
+            <ul class="menu">
+                <li class="sub_05" onclick="location.href='/'">KFA Live</li>
+                <li class="sub_01" onclick="location.href='/national/?act=nt_man'">국가대표</li>
+                <li class="sub_02" onclick="location.href='/competition/korea_cup.php'">대회</li>
+                <li class="sub_03" onclick="location.href='/archive/national.php?sec=man&div=TV9GSUZBX05U'">아카이브</li>
+                <li class="sub_04" onclick="location.href='/kfa/?act=summary'">KFA</li>
+                <li class="sub_06" onclick="location.href='/cheonan_nfc/'">코리아풋볼파크</li>
+            </ul>
+            <ul class="btn_quick" style="margin-left: 300px;">
+                <li><a href="/sinmungo/sinmungo.php" class="btn_sinmungo">sinmungo</a></li>
+                <li><a href="https://www.playkfa.com/" class="btn_kfan" target="_blank">PLAYKFA</a></li>
+                <li><a href="#" class="btn_schedule">schedule</a><a href="#" class="btn_scheduleClose">schedule Close</a></li>
+                <li><a href="#" class="btn_search">Search</a><a href="#" class="btn_searchClose">search Close</a></li>
+                <li onclick="location.href='/live/live.php?KFA_Lang=eng';">EN</li>
+                <li><a href="/_kfa_sso/auth.php">로그인</a></li>
+                <!-- <li><a href="https://portal.kfa.or.kr" target="_blank">로그인</a></li> -->
+            </ul>
+        </nav>
+    </div>
+
+
+    <!-- 서브메뉴 시작 -->
+    <div class="k_sub_menu">
+
+        <!-- 국가대표 -->
+        <ul class="ath_national" style="display:none;">
+            <li onclick="location.href='/national/?act=nt_man';"><p>남자 A</p></li>
+            <li onclick="location.href='/national/?act=mu_23';"><p>남자 U-23</p></li>
+            <li onclick="location.href='/national/?act=mu_20';"><p>남자 U-20</p></li>
+            <li onclick="location.href='/national/?act=mu_17';"><p>남자 U-17</p></li>
+            <li onclick="location.href='/national/?act=mu_14';"><p>남자 U-14</p></li>
+            <li onclick="location.href='/national/?act=m_uni';"><p>남자유니버시아드</p></li>
+            <li onclick="location.href='/national/?act=nt_fs';"><p>남자풋살</p></li>
+            <li onclick="location.href='/national/?act=nt_woman';"><p>여자 A</p></li>
+            <li onclick="location.href='/national/?act=wu_20';"><p>여자 U-20</p></li>
+            <li onclick="location.href='/national/?act=wu_17';"><p>여자 U-17</p></li>
+            <li onclick="location.href='/national/?act=wu_14';"><p>여자 U-14</p></li>
+            <li onclick="location.href='/national/?act=w_uni';"><p>여자유니버시아드</p></li>
+            <li class="none"></li>
+            <li class="none"></li>
+        </ul>
+
+        <!-- 국내 대회 -->
+        <ul class="ath_competition" style="display:none;">
+            <li onclick="location.href='/competition/korea_cup.php';"><p>코리아컵</p></li>
+            <li onclick="location.href='/competition/wkorea_cup.php';"><p>W코리아컵</p></li>
+            <li onclick="location.href='/competition/k3_2026.php';"><p>K3 리그</p></li>
+            <li onclick="location.href='/competition/k4_2026.php';"><p>K4 리그</p></li>
+            <li onclick="location.href='/competition/competition.php?act=k567';"><p>K5·K6·K7 리그</p></li>
+            <li onclick="location.href='/competition/competition.php?act=lg_u';"><p>U 리그</p></li>
+            <li onclick="location.href='/competition/competition.php?act=lg_emh';"><p>초중고 리그</p></li>
+            <li onclick="location.href='/competition/competition.php?act=lg_i';"><p>i 리그</p></li>
+        </ul>
+
+        <!-- 아카이브 -->
+        <ul class="ath_archive" style="display:none;">
+            <li class="arch_nat">
+                <h3>국제대회</h3>
+                <ul class="arch_man">
+                    <li>
+                        <h4>남자</h4>
+                        <ul>
+                            <li onclick="location.href='/archive/national.php?sec=man&div=TV9GSUZBX05U';">FIFA 월드컵</li>
+                            <li onclick="location.href='/archive/national.php?sec=man&div=TV9BU0lBTi1DVVA=';">아시안컵</li>
+                            <li onclick="location.href='/archive/national.php?sec=man&div=TV9PTFlNUElD';">올림픽</li>
+                            <li onclick="location.href='/archive/national.php?sec=man&div=TV9BU0lBTi1HQU1F';">아시안게임</li>
+                            <li onclick="location.href='/archive/national.php?sec=man&div=TV9BRkNfVS0yMg==';">AFC U23 아시안컵</li>
+                            <li onclick="location.href='/archive/national.php?sec=man&div=TV9GSUZBX1UtMjA=';">FIFA U20 월드컵</li>
+                            <li onclick="location.href='/archive/national.php?sec=man&div=TV9BRkNfVS0xOQ==';">AFC U20 아시안컵</li>
+                            <li onclick="location.href='/archive/national.php?sec=man&div=TV9GSUZBX1UtMTc=';">FIFA U17 월드컵</li>
+                            <li onclick="location.href='/archive/national.php?sec=man&div=TV9BRkNfVS0xNg==';">AFC U17 아시안컵</li>
+                        </ul>
+                    </li>
+                </ul>
+                <ul class="arch_woman">
+                    <li>
+                        <h4>여자</h4>
+                        <ul>
+                            <li onclick="location.href='/archive/national.php?sec=woman&div=Rl9GSUZBX05U';">FIFA 월드컵</li>
+                            <li onclick="location.href='/archive/national.php?sec=woman&div=Rl9BU0lBTi1DVVA=';">아시안컵</li>
+                            <li onclick="location.href='/archive/national.php?sec=woman&div=Rl9PTFlNUElD';">올림픽</li>
+                            <li onclick="location.href='/archive/national.php?sec=woman&div=Rl9BU0lBTi1HQU1F';">아시안게임</li>
+                            <li onclick="location.href='/archive/national.php?sec=woman&div=Rl9GSUZBX1UtMjA=';">FIFA U20 월드컵</li>
+                            <li onclick="location.href='/archive/national.php?sec=woman&div=Rl9BRkNfVS0xOQ==';">AFC U20 아시안컵</li>
+                            <li onclick="location.href='/archive/national.php?sec=woman&div=Rl9GSUZBX1UtMTc=';">FIFA U17 월드컵</li>
+                            <li onclick="location.href='/archive/national.php?sec=woman&div=Rl9BRkNfVS0xNg==';">AFC U17 아시안컵</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li class="arch_in">
+                <h3>국내대회</h3>
+                <ul>
+                    <li onclick="location.href='/archive/league.php?act=korea_cup&div=a29yZWFfY3Vw';">코리아컵</li>
+                    <li onclick="location.href='/archive/league.php?act=k_league&div=a19sZWFndWU=';">K 리그</li>
+                    <li onclick="location.href='/archive/league.php?act=k3_league&div=azNfbGVhZ3Vl';">K3·K4·K5 리그</li>
+                    <li onclick="location.href='/archive/league.php?act=wk_league&div=d2tfbGVhZ3Vl';">WK 리그</li>
+                    <li onclick="location.href='/archive/league.php?act=emh_league&div=ZW1oX2xlYWd1ZQ==';">초중고 리그</li>
+                    <li onclick="location.href='/archive/league.php?act=u_league&div=dV9sZWFndWU=';">U 리그</li>
+                    <li onclick="location.href='/archive/league.php?act=fk_league&div=ZmtfbGVhZ3Vl';">FK 리그</li>
+                </ul>
+            </li>
+            <li class="arch_record">
+                <h3>기록실</h3>
+                <ul>
+                    <li onclick="location.href='/archive/korea_history.php'">한국 축구 연혁</li>
+                    <li onclick="location.href='/archive/national_record.php'">국가별 역대 전적</li>
+                    <li onclick="location.href='/archive/player_record.php'">선수별 A매치 기록</li>
+                    <li onclick="location.href='/archive/director_history.php'">역대 대표팀 감독</li>
+                    <li onclick="location.href='/archive/etc_record.php'">각종 기록</li>
+                </ul>
+            </li>
+        </ul>
+
+        <!-- KFA -->
+        <ul class="ath_kfa" style="display:none;">
+            <li class="list_01">
+                <h3 onclick="location.href='/kfa/'">KFA 소개</h3>
+                <ul>
+                    <li onclick="location.href='/kfa/?act=summary'">개요</li>
+                    <li onclick="location.href='/kfa/?act=history'">연혁</li>
+                    <li onclick="location.href='/kfa/?act=executive_branch'">역대 집행부</li>
+                    <li onclick="location.href='/kfa/?act=emblem'">엠블럼/BI</li>
+                </ul>
+            </li>
+            <li class="list_02"}>
+                <h3>조직</h3>
+                <ul>
+                    <li onclick="location.href='/kfa/?act=organization_chart'">조직도</li>
+                    <li onclick="location.href='/kfa/?act=organization_affiliated'">회원단체</li>
+                    <li onclick="location.href='/kfa/?act=executive'">임원명단</li>
+                </ul>
+            </li>
+            <li class="list_03">
+                <h3>가치체계</h3>
+                <ul>
+                    <li onclick="location.href='/kfa/?act=value_system'">미션/가치/목표</li>
+                </ul>
+            </li>
+            <li class="list_04">
+                <h3>자료실</h3>
+                <ul>
+                    <li onclick="location.href='/kfa/data_room.php?act=charter';">윤리헌장 및 실천강령 / 정관</li>
+                    <li onclick="location.href='/kfa/data_room.php?act=rule';">규정/규칙</li>
+                    <li onclick="location.href='/kfa/data_room.php?act=publication';">ONSIDE</li>
+                    <li onclick="location.href='/kfa/data_room.php?act=business_plan';">사업계획</li>
+                    <li onclick="location.href='/kfa/data_room.php?act=registration';">등록현황</li>
+                    <li onclick="location.href='/kfa/data_room.php?act=minutes';">이사회/총회 회의록</li>
+                    <li onclick="location.href='/kfa/data_room.php?act=budget';">예산집행 내역</li>
+                    <li onclick="location.href='/kfa/data_room.php?act=inspection';">외부평가/감사결과</li>
+                </ul>
+            </li>
+            <li class="list_05">
+                <h3>기타</h3>
+                <ul>
+                    <li onclick="location.href='/kfa/?act=golden_age';">골든에이지</li>
+                    <li onclick="location.href='/kfa/?act=kfa_challenge';">KFA챌린지</li>
+                    <li onclick="location.href='/kfa/?act=social_con';">사회공헌</li>
+                    <li onclick="location.href='/kfa/?act=artificial_turf_certification';">인조잔디 인증제도/현황</li>
+                    <li onclick="location.href='/kfa/?act=nfc_faentasium';">풋볼 팬타지움</li>
+                    <li onclick="location.href='/kfa/?act=faq&code_div=national'">FAQs</li>
+                    <li onclick="location.href='/sinmungo/sinmungo.php'">신문고센터</li>
+                </ul>
+            </li>
+        </ul>
+
+    </div>
+
+    <!-- 검색 -->
+    <div class="popup_window" style="display:none; overflow-y:auto;">
+        <div class="search_bar">
+            <div>
+                <label for="top_search_val" class="search_txt">검색어를 입력하세요</label>
+                <input type="text" class="search_input" id="top_search_val" name="top_search_val" placeholder="무엇을 찾고 계세요??"/>
+                <button type="button" class="button" onclick="top_search();">검색하기</button>
+            </div>
+        </div>
+
+        <!-- 검색결과 소스 시작 -->
+        <div class="search_result" id="top_search_result" style="display:none;"> </div>
+        <!-- //검색결과 소스 끝 -->
+
+    </div>
+    <!-- 스케쥴 -->
+    <div class="popup_cals" style="display:none;">
+        <div id="calendar_view"> </div>
+    </div>
+</header>
+
+
+<header id="mobile_version" style="display:none;">
+    <h1 class="main_logo"><a href="/"><img src="/images/common/logo_main_left_top_71_34.png" alt="대한축구협회"></a></h1>
+
+    <a href="#" class="btn_m_menu">메뉴</a>
+    <a href="/sinmungo/sinmungo.php" class="btn_m_sinmungo">sinmungo</a>
+    <a href="https://www.playkfa.com/" class="btn_m_kfan" target="_blank">PLAYKFA</a>
+    <a href="javascript:;" class="btn_m_schedule">일정보기</a>
+    <a href="#" class="btn_m_search">검색</a>
+    <!-- 검색 -->
+    <div class="m_search">
+        <div class="search_bar">
+            <label for="top_mobile_search_val"></label>
+            <input type="text" id="top_mobile_search_val" name="top_mobile_search_val" placeholder="무엇을 찾고 계세요??"/>
+            <button type="button" class="button" onclick="top_search();">Search</button>
+        </div>
+        <div class="search_result" id="top_mobile_search_result" style="display:none;"> </div>
+    </div>
+    <!-- //검색 -->
+
+    <div class="popup_cals" style="display:none;">
+        <div id="calendar_view"> </div>
+    </div>
+</header>
+
+<!-- 모바일 메뉴 -->
+<div class="mobile_menu_list">
+    <div>
+        <ul class="gnb">
+            <!-- 1depth -->
+            <li><a href="#">KFA Live</a>
+                <ul class="last">
+                    <li><a href="javascript:;" onclick="location.href='/'">전체</a></li>
+                    <li><a href="javascript:;" onclick="location.href='/live/live.php?act=news_tv'">News &#38; TV</a></li>
+                    <li><a href="javascript:;" onclick="location.href='/live/live.php?act=notice'">공지사항</a></li>
+                    <li><a href="javascript:;"  onclick="location.href='/live/live.php?act=match_schedule'">경기일정</a></li>
+                </ul>
+            </li>
+            <li><a href="#">국가대표</a>
+                <ul>
+                    <li><a href="#">남자</a>
+                        <ul class="last">
+                            <li><a href="javascript:;" onclick="location.href='/national/?act=nt_man';">남자 A</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/national/?act=mu_23';">U-23</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/national/?act=mu_20';">U-20</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/national/?act=mu_17';">U-17</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/national/?act=mu_14';">U-14</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/national/?act=m_uni';">유니버시아드</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/national/?act=nt_fs';">풋살대표</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">여자</a>
+                        <ul class="last">
+                            <li><a href="javascript:;" onclick="location.href='/national/?act=nt_woman';">여자 A</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/national/?act=wu_20';">U-20</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/national/?act=wu_17';">U-17</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/national/?act=wu_14';">U-14</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/national/?act=w_uni';">유니버시아드</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="#">대회</a>
+                <ul class="last">
+                    <li><a href="javascript:;" onclick="location.href='/competition/korea_cup.php';">코리아컵</a></li>
+                    <li><a href="javascript:;" onclick="location.href='/competition/wkorea_cup.php';">W코리아컵</a></li>
+                    <li><a href="javascript:;" onclick="location.href='/competition/k3_2026.php';">K3 리그</a></li>
+                    <li><a href="javascript:;" onclick="location.href='/competition/k4_2026.php';">K4 리그</a></li>
+                    <li><a href="javascript:;" onclick="location.href='/competition/competition.php?act=lg_u';">U 리그</a></li>
+                    <li><a href="javascript:;" onclick="location.href='/competition/competition.php?act=lg_emh';">초중고 리그</a></li>
+                    <li><a href="javascript:;" onclick="location.href='/competition/competition.php?act=k567';">K5·K6·K7 리그</a></li>
+                    <li><a href="javascript:;" onclick="location.href='/competition/competition.php?act=lg_i';">i 리그</a></li>
+                    <li><a href="javascript:;" onclick="location.href='/competition/competition.php?act=etc';">국내대회일정</a></li>
+                </ul>
+            </li>
+            <li><a href="#'">아카이브</a>
+                <ul>
+                    <li><a href="#">국제대회</a>
+                        <ul>
+                            <li><a href="#">남자</a>
+                                <ul class="last">
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=man&div=TV9GSUZBX05U';">FIFA 월드컵</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=man&div=TV9BU0lBTi1DVVA=';">아시안컵</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=man&div=TV9PTFlNUElD';">올림픽</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=man&div=TV9BU0lBTi1HQU1F';">아시안게임</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=man&div=TV9BRkNfVS0yMg==';">AFC U23 아시안컵</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=man&div=TV9GSUZBX1UtMjA=';">FIFA U20 월드컵</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=man&div=TV9BRkNfVS0xOQ==';">AFC U20 아시안컵</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=man&div=TV9GSUZBX1UtMTc=';">FIFA U17 월드컵</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=man&div=TV9BRkNfVS0xNg==';">AFC U17 아시안컵</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="#">여자</a>
+                                <ul class="last">
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=woman&div=Rl9GSUZBX05U';">FIFA 월드컵</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=woman&div=Rl9BU0lBTi1DVVA=';">아시안컵</a></li>
+                                    <li><a href="javascript:void(0);" onclick="location.href='/archive/national.php?sec=woman&div=Rl9PTFlNUElD';">올림픽</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=woman&div=Rl9BU0lBTi1HQU1F';">아시안게임</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=woman&div=Rl9GSUZBX1UtMjA=';">FIFA U20 월드컵</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=woman&div=Rl9BRkNfVS0xOQ==';">AFC U20 아시안컵</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=woman&div=Rl9GSUZBX1UtMTc=';">FIFA U17 월드컵</a></li>
+                                    <li><a href="javascript:;" onclick="location.href='/archive/national.php?sec=woman&div=Rl9BRkNfVS0xNg==';">AFC U17 아시안컵</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><a href="#">국내대회</a>
+                        <ul class="last">
+                            <li><a href="javascript:;" onclick="location.href='/archive/league.php?act=korea_cup&div=a29yZWFfY3Vw';">코리아컵</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/archive/league.php?act=k_league&div=a19sZWFndWU=';">K 리그</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/archive/league.php?act=k3_league&div=azNfbGVhZ3Vl';">K3·K4·K5 리그</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/archive/league.php?act=wk_league&div=d2tfbGVhZ3Vl';">WK 리그</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/archive/league.php?act=emh_league&div=ZW1oX2xlYWd1ZQ==';">초중고 리그</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/archive/league.php?act=u_league&div=dV9sZWFndWU=';">U 리그</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/archive/league.php?act=fk_league&div=ZmtfbGVhZ3Vl';">FK 리그</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#">기록실</a>
+                        <ul class="last">
+                            <li><a href="javascript:;" onclick="location.href='/archive/korea_history.php'">한국 축구 연혁</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/archive/country_history.php'">국가별 역대 전적</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/archive/player_history.php'">선수별 A매치 기록</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/archive/director_history.php'">역대 대표팀 감독</a></li>
+                            <li><a href="javascript:;" onclick="location.href='/archive/etc_record.php'">각종 기록</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+			<li><a href="#">KFA</a>
+				<ul>
+					<li><a href="#">KFA 소개</a>
+						<ul class="last">
+							<li><a href="#" onclick="location.href='/kfa/?act=summary'">개요</a></li>
+							<li><a href="#" onclick="location.href='/kfa/?act=history'">연혁</a></li>
+							<li><a href="#" onclick="location.href='/kfa/?act=executive_branch'">역대 집행부</a></li>
+							<li><a href="#" onclick="location.href='/kfa/?act=emblem'">엠블럼/BI</a></li>
+						</ul>
+					</li>
+					<li><a href="#">조직</a>
+						<ul class="last">
+							<li><a href="#" onclick="location.href='/kfa/?act=organization_chart'">조직도</a></li>
+							<li><a href="#" onclick="location.href='/kfa/?act=organization_affiliated'">회원단체</a></li>
+							<li><a href="#" onclick="location.href='/kfa/?act=executive'">임원명단</a></li>
+						</ul>
+					</li>
+					<li><a href="#">가치체계</a>
+						<ul class="last">
+							<li><a href="#" onclick="location.href='/kfa/?act=value_system'">미션/가치/목표</a></li>
+						</ul>
+					</li>
+					<li><a href="#">자료실</a>
+						<ul class="last">
+							<li><a href="#" onclick="location.href='/kfa/data_room.php?act=charter'">윤리헌장 및 실천강령 / 정관</a></li>
+							<li><a href="#" onclick="location.href='/kfa/data_room.php?act=rule'">규정/규칙</a></li>
+							<li><a href="#" onclick="location.href='/kfa/data_room.php?act=publication'">ONSIDE</a></li>
+							<li><a href="#" onclick="location.href='/kfa/data_room.php?act=business_plan'">사업계획</a></li>
+							<li><a href="#" onclick="location.href='/kfa/data_room.php?act=registration'">등록현황</a></li>
+                            <li><a href="#" onclick="location.href='/kfa/data_room.php?act=minutes';">이사회/총회 회의록</a></li>
+                            <li><a href="#" onclick="location.href='/kfa/data_room.php?act=budget';">예산집행 내역</a></li>
+                            <li><a href="#" onclick="location.href='/kfa/data_room.php?act=inspection';">외부평가/감사결과</a></li>
+						</ul>
+					</li>
+					<li><a href="#">기타</a>
+						<ul class="last">
+							<li><a href="#" onclick="location.href='/kfa/?act=golden_age'">골든에이지</a></li>
+                            <li><a href="#" onclick="location.href='/kfa/?act=kfa_challenge'">KFA챌린지</a></li>
+							<li><a href="#" onclick="location.href='/kfa/?act=social_con'">사회공헌</a></li>
+							<li><a href="#" onclick="location.href='/kfa/data_room.php?act=artificial_turf_certification'">인조잔디 인증제도/현황</a></li>
+							<li><a href="#" onclick="location.href='/kfa/?act=nfc_faentasium'">풋볼 팬타지움</a></li>
+							<li><a href="#" onclick="location.href='/kfa/?act=faq&code_div=national'">FAQs</a></li>
+							<li><a href="#" onclick="location.href='/sinmungo/sinmungo.php'">신문고센터</a></li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+
+
+			<li><a href="#" onclick="location.href='/cheonan_nfc/'">코리아풋볼파크</a></li>
+
+
+        </ul>
+        <ul class="b_menu">
+            <li><a href="http://www.kfaedu.com" target="_blank">KFA edu</a></li>
+            <li><a href="https://plusapi.kfa.or.kr/api/cms/sso/ssologin?returnUrl=https%3A%2F%2Fplus.kfa.or.kr%2Fgallery%3Fpage%3D0%26sort%3Ddesc%26sortTarget%3Dimagecontent.pictureDate%26shareYn%3DY" target="_blank">KFA Photo</a></li>
+            <li><a href="https://www.joinkfa.com/" target="_blank">JoinKFA</a></li>
+            <li><a href="https://media.kfa.or.kr/" target="_blank">Media</a></li>
+            <li><a href="https://www.playkfa.com/" target="_blank">PLAYKFA</a></li>
+
+
+			<li class="big" ><a href="/_kfa_sso/auth.php">로그인</a></li>
+			<li class="big" style="margin-top:0px;"><a href="/live/live.php?KFA_Lang=eng">English</a></li>
+
+            <!-- <li class="big"><a href="/live/live.php?KFA_Lang=eng">English</a></li> -->
+            <li class="big">
+                <select id="family_site_mobile" name="family_site_mobile" onchange="window.open(this.value,'_blank');">
+                    <option value="">Family site</option>
+                    <option value="http://www.fifa.com/">국제축구연맹(FIFA)</option>
+                    <option value="http://www.the-afc.com">아시아축구연맹(AFC)</option>
+                    <option value="https://eaff.com/index_k.html">동아시아축구연맹(EAFF)</option>
+                    <option value="http://www.seoulfa.or.kr">서울특별시축구협회</option>
+                    <option value="http://www.bfa.or.kr">부산광역시축구협회</option>
+                    <option value="http://www.dfa.or.kr">대구광역시축구협회</option>
+                    <option value="http://www.kifa.incheon.kr">인천광역시축구협회</option>
+                    <option value="http://www.djfa.co.kr">대전광역시축구협회</option>
+                    <option value="http://m.cafe.daum.net/gjfa.com">광주광역시축구협회</option>
+                    <option value="http://www.ufa.or.kr">울산광역시축구협회</option>
+                    <option value="http://www.gokgfa.or.kr">경기도축구협회</option>
+                    <option value="http://www.gfa.kr">강원도축구협회</option>
+                    <option value="http://www.jjfa.or.kr">제주특별자치도축구협회</option>
+                    <option value="http://www.cbfa.kr">충청북도축구협회</option>
+                    <option value="http://m.www.cnfa.co.kr">충청남도축구협회</option>
+                    <option value="http://www.jfa.or.kr">전라북도축구협회</option>
+                    <option value="http://www.jeonnamfa.or.kr">전라남도축구협회</option>
+                    <option value="http://www.gbfa.co.kr">경상북도축구협회</option>
+                    <option value="http://www.gnfa.or.kr">경상남도축구협회</option>
+                    <option value="http://www.koreasoccer.or.kr/sejong">세종특별자치시축구협회</option>
+                    <option value="http://www.kleague.com">한국프로축구연맹(K리그)</option>
+                    <option value="http://www.kufc.or.kr">한국대학축구연맹</option>
+                    <option value="http://www.kwff.or.kr">한국여자축구연맹</option>
+                    <option value="http://www.futsal.or.kr">한국풋살연맹</option>
+                    <option value="http://faentasium.com">풋볼팬타지움</option>
+                </select>
+ </li>
+        </ul>
+        <p>Copyright ⓒ KFA. All Rights Reserved.</p>
+    </div>
+</div>
+
+<script>
+
+
+    function kfan_notice() {
+
+        url = '/live/live.php?act=notice_detail&idx=1023&div_code=';
+
+        $.get(url, function(args) {
+
+            $('#layer_popup').html(args);
+
+        });
+
+        $('#layer_popup').css("display","block");
+        $('#header').css("display","none");
+        $('#contents').css("display","none");
+        $( 'html, body' ).animate( { scrollTop : 0 }, 400 );
+
+    }
+</script>
+</div>
+<!-- 헤더 끝 -->
+<!-- 로딩 시작 -->
+
+<div id="loading_view"><div class="loader"></div></div>
+
+<script type="text/javascript">
+//$(window).on('load',function() {
+$(document).ready(function() {
+    //$('#loading_view').hide();
+    //$('#loading_view').fadeOut("slow");
+    $('#loading_view').fadeOut(1000, 'linear');
+});
+</script>
+
+<!-- 로딩 끝 -->
+
+<!-- Custom Use -->
+<div id="custom_view"></div>
+
+<!-- 레이어 팝업 -->
+<div id="layer_popup" style="display:none;z-index:9999999;">
+
+</div>
+
+<!-- 메인 시작 -->
+<div id="contents">
+	<!-- 메인 내용 -->
+    <div id="main_contents">
+<div class="archive_bg" style="background-image: url(/images/sub/archive_bg03.jpg);">
+        <p class="top_title_1th">국내대회</p>
+        <p class="top_title_2th">KFA Archives</p>
+		<em class="scroll">화면스크롤(scroll)</em>
+    </div>
+<section>
+<div class="sub_menu">
+		<div class="box">
+
+			<!-- web -->
+			<div class="web national">
+				<div class="sub_title01">
+					<h2 class="sub_title_text"><a href="#">국내대회</a></h2>
+					<ul class="list">
+						<li class=""><a href="/archive/national.php?sec=man&div=TV9GSUZBX05U">국제대회</a></li>
+						<li class="on"><a href="/archive/league.php?act=korea_cup&div=a29yZWFfY3Vw">국내대회</a></li>
+						<li class=""><a href="/archive/korea_history.php">기록실</a></li>
+					</ul>
+				</div>
+			</div>
+			<!-- //web -->
+
+			<!-- 모바일 메뉴컨트롤 -->
+			<h2 class="sub_title_text mob">국내대회</h2>
+			<a href="#" class="m_sub_menu">
+코리아컵			</a>
+			<!-- //모바일 메뉴컨트롤 -->
+
+			<ul class="sub_menu_list">
+				<li class="m_all"><a href="javascript:;" onclick="location.href='/archive/league.php?act=korea_cup&div=a29yZWFfY3Vw';">코리아컵</a></li>
+				<li class="m_all"><a href="javascript:;" onclick="location.href='/archive/league.php?act=k_league&div=a19sZWFndWU=';">K 리그</a></li>
+				<!-- <li class="m_all"><a href="javascript:;" onclick="location.href='/archive/league.php?act=national&div=bmF0aW9uYWw=';">내셔널리그</a></li> -->
+				<li class="m_all"><a href="javascript:;" onclick="location.href='/archive/league.php?act=k3_league&div=azNfbGVhZ3Vl';">K3·K4·K5 리그</a></li>
+				<li class="m_all"><a href="javascript:;" onclick="location.href='/archive/league.php?act=wk_league&div=d2tfbGVhZ3Vl';">WK 리그</a></li>
+				<li class="m_all"><a href="javascript:;" onclick="location.href='/archive/league.php?act=emh_league&div=ZW1oX2xlYWd1ZQ==';">초중고 리그</a></li>
+				<li class="m_all"><a href="javascript:;" onclick="location.href='/archive/league.php?act=u_league&div=dV9sZWFndWU=';">U 리그</a></li>
+				<li class="m_all"><a href="javascript:;" onclick="location.href='/archive/league.php?act=fk_league&div=ZmtfbGVhZ3Vl';">FK 리그</a></li>
+			</ul>
+		</div>
+		<!-- 서브메뉴 스크립트 -->
+		<script>
+			$('.sub_menu .sub_title_text a').on('click',function(){
+				$(this).toggleClass('active');
+				$(this).parent().next('.list').stop().slideToggle('fast');
+				return false;
+			});
+			$('.sub_menu .web.national > div').each(function(){
+				$(this).mouseleave(function(){
+				var self = $(this);
+				setTimeout(function(){
+						self.children().children('a').removeClass('active');
+						self.children('.list').stop().slideUp('fast');
+					}, 1000);
+				});
+			});
+
+        </script>
+	</div>
+            <div class="main_contents">
+                <table class="ff_history_fa">
+                    <caption>코리아컵</caption>
+                    <colgroup>
+                        <col width="10%">
+                        <col width="16%">
+                        <col width="16%">
+                        <col width="22%">
+                        <col width="36%">
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>연도</th>
+                            <th>우승팀</th>
+                            <th>준우승팀</th>
+                            <th>MVP</th>
+                            <th>득점왕</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+	                    <tr>
+                            <td>2025</td>
+                            <td>전북현대</td>
+                            <td>광주FC</td>
+                            <td>박진섭(전북현대)</td>
+                            <td>구본철(강원FC, 2골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2024</td>
+                            <td>포항스틸러스</td>
+                            <td>울산HD</td>
+                            <td>김인성(포항 스틸러스)</td>
+                            <td>정재희(포항 스틸러스, 4골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2023</td>
+                            <td>포항스틸러스</td>
+                            <td>전북현대</td>
+                            <td>김종우(포항스틸러스)</td>
+                            <td>구스타보(전북현대, 5골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2022</td>
+                            <td>전북현대</td>
+                            <td>FC서울</td>
+                            <td>조규성(전북현대)</td>
+                            <td>허용준(포항스틸러스, 4골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2021</td>
+                            <td>전남드래곤즈</td>
+                            <td>대구FC</td>
+                            <td>정재희(전남드래곤즈)</td>
+                            <td>박희성(전남드래곤즈, 4골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2020</td>
+                            <td>전북현대</td>
+                            <td>울산현대</td>
+                            <td>이승기(전북현대)</td>
+                            <td>구스타보(전북현대, 4골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2019</td>
+                            <td>수원삼성</td>
+                            <td>대전코레일</td>
+                            <td>고승범(수원삼성)</td>
+                            <td>염기훈(수원삼성, 5골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2018</td>
+                            <td>대구FC</td>
+                            <td>울산현대</td>
+                            <td>세징야(대구FC)</td>
+                            <td>세징야(대구FC, 5골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2017</td>
+                            <td>울산현대</td>
+                            <td>부산아이파크</td>
+                            <td>김용대(울산현대)</td>
+                            <td>-</td>
+                        </tr>
+	                    <tr>
+                            <td>2016</td>
+                            <td>수원삼성</td>
+                            <td>FC서울</td>
+                            <td>염기훈(수원삼성)</td>
+                            <td>아드리아노(FC서울, 5골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2015</td>
+                            <td>FC서울</td>
+                            <td>인천유나이티드</td>
+                            <td>다카하기(FC서울)</td>
+                            <td>-</td>
+                        </tr>
+	                    <tr>
+                            <td>2014</td>
+                            <td>성남 FC</td>
+                            <td>FC 서울</td>
+                            <td>박준혁(성남 FC)</td>
+                            <td>카이오(전북현대,4골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2013</td>
+                            <td>포항스틸러스</td>
+                            <td>전북현대</td>
+                            <td>신화용(포항스틸러스)</td>
+                            <td>-</td>
+                        </tr>
+	                    <tr>
+                            <td>2012</td>
+                            <td>포항스틸러스</td>
+                            <td>경남 FC</td>
+                            <td>황지수(포항스틸러스)</td>
+                            <td>-</td>
+                        </tr>
+	                    <tr>
+                            <td>2011</td>
+                            <td>성남일화</td>
+                            <td>수원삼성</td>
+                            <td>조동건(성남일화)</td>
+                            <td>고슬기(울산현대, 4골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2010</td>
+                            <td>수원삼성</td>
+                            <td>부산아이파크</td>
+                            <td>염기훈(수원삼성)</td>
+                            <td>지동원(전남드래곤즈, 5골),<br>인디오(전남드래곤즈, 5골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2009</td>
+                            <td>수원삼성</td>
+                            <td>성남일화</td>
+                            <td>이운재(수원삼성)</td>
+                            <td>스테보(포항스틸러스, 5골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2008</td>
+                            <td>포항스틸러스</td>
+                            <td>경남 FC</td>
+                            <td>최효진(포항스틸러스)</td>
+                            <td>김동찬(경남 FC, 6골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2007</td>
+                            <td>전남드래곤즈</td>
+                            <td>포항스틸러스</td>
+                            <td>김치우(전남드래곤즈)</td>
+                            <td>-</td>
+                        </tr>
+	                    <tr>
+                            <td>2006</td>
+                            <td>전남드래곤즈</td>
+                            <td>수원삼성</td>
+                            <td>김효일(전남드래곤즈)</td>
+                            <td>장남석(대구 FC,3골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2005</td>
+                            <td>전북현대</td>
+                            <td>울산현대미포조선</td>
+                            <td>밀톤(전북현대)</td>
+                            <td>밀톤(전북현대,6골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2004</td>
+                            <td>부산아이콘스</td>
+                            <td>부천SK</td>
+                            <td>김용대(부산아이콘스)</td>
+                            <td>왕정현(FC서울,5골),<br>정조국(FC서울,5골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2003</td>
+                            <td>전북현대</td>
+                            <td>전남드래곤즈</td>
+                            <td>에드밀손(전북현대)</td>
+                            <td>-</td>
+                        </tr>
+	                    <tr>
+                            <td>2002</td>
+                            <td>수원삼성</td>
+                            <td>포항스틸러스</td>
+                            <td>서정원(수원삼성)</td>
+                            <td>-</td>
+                        </tr>
+	                    <tr>
+                            <td>2001</td>
+                            <td>대전시티즌</td>
+                            <td>포항스틸러스</td>
+                            <td>김은중(대전시티즌)</td>
+                            <td>김은중(대전시티즌,4골),<br>최성국(고려대,4골)</td>
+                        </tr>
+	                    <tr>
+                            <td>2000</td>
+                            <td>전북현대</td>
+                            <td>성남일화</td>
+                            <td>박성배(전북현대)</td>
+                            <td>세자르(전남드래곤즈,4골)</td>
+                        </tr>
+	                    <tr>
+                            <td>1999</td>
+                            <td>천안일화</td>
+                            <td>전북현대</td>
+                            <td>박남열(천안일화)</td>
+                            <td>최용수(안양LG,5골)</td>
+                        </tr>
+	                    <tr>
+                            <td>1998</td>
+                            <td>안양LG	</td>
+                            <td>울산현대</td>
+                            <td>강준호(안양LG)</td>
+                            <td>김종건(울산현대,5골)</td>
+                        </tr>
+	                    <tr>
+                            <td>1997</td>
+                            <td>전남드래곤즈</td>
+                            <td>천안일화</td>
+                            <td>김정혁(전남드래곤즈)</td>
+                            <td>노상래(전남드래곤즈,6골)</td>
+                        </tr>
+	                    <tr>
+                            <td>1996</td>
+                            <td>포항스틸러스</td>
+                            <td>수원삼성</td>
+                            <td>조진호(포항스틸러스)</td>
+                            <td>데니스(수원삼성,4골)</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p style="margin: 20px 0;"><small>* 최다득점자가 3명 이상일 경우 시상 취소 규정으로 인해 2002,2003,2007,2013,2015년 대회는 득점상 수상자 없음.<br>
+				* 4골 이상 득점한 선수에 한하여 시상한다는 규정으로 인해 2012, 2013, 2017 대회는 득점상 수상자 없음</small></p>
+            </div>
+        </section>
+    </div>
+</div>
+<!-- 메인 끝 -->
+
+<!-- 푸터 시작 -->
+<div id="footer">
+<footer>
+    <div class="footer_slide">
+    <!-- <p>Offial Partner</p> -->
+        <h5 class="official">OFFICIAL PARTNERS</h5>
+        <ul class="slide_pt" style="max-width: 100%;">
+            <li><a href="https://www.nike.com" target="_blank"><img src="/images/partners/Sponsor_Nike_@1X_2025_01.png" alt="NIKE"/></a></li>
+            <li><a href="https://www.kebhana.com/" target="_blank"><img src="/images/partners/Sponsor_hanabank_@1X_2025_01.png" alt="하나은행"/></a></li>
+            <li><a href="https://www.kt.com/" target="_blank"><img src="/images/partners/Sponsor_KT_@1X_2025_01.png" alt="KT"/></a></li>
+            <li><a href="https://www.kyobo.com" target="_blank"><img src="/images/partners/Sponsor_Kyobo_@1X_2025_01.png" alt="KYOBO교보생명"/></a></li>
+            <li><a href="https://www.hyundai.com/" target="_blank"><img src="/images/partners/Sponsor_Hyundai_@1X_2025_01.png" alt="HYUNDAI"/></a></li>
+            <li><a href="https://www.coupangplay.com/" target="_blank"><img src="/images/partners/Sponsor_Coupang_@1X_2025_01.png" alt="Coupang"/></a></li>
+            <li><a href="http://www.koreanair.com" target="_blank"><img src="/images/partners/Sponsor_KoreanAir_@1X_2026_01.png" alt="대한한공"/></a></li>
+            <li><a href="http://www.coca-colajourney.co.kr/" target="_blank"><img src="/images/partners/Sponsor_Coke_@1X_2025_01.png" alt="코카콜라"/></a></li>
+            <li><a href="https://www.nexon.com/" target="_blank"><img src="/images/partners/Sponsor_Nexon_@1X_2025_01.png" alt="넥슨"/></a></li>
+            <li><a href="https://www.cass.co.kr/" target="_blank"><img src="/images/partners/Sponsor_cass_@1X_2025_01.png" alt="CASS"/></a></li>
+            <li><a href="https://hdc-dvp.com/" target="_blank"><img src="/images/partners/Sponsor_HDC_Ipark_@1X_2026_01.png" alt="현대산업개발"/></a></li>
+        </ul>
+    </div>
+    <div class="footer_menu">
+
+        <ul>
+            <li><a href="http://www.kfaedu.com" target="_blank">KFA edu</a></li>
+            <li><a href="https://plus.kfa.or.kr/gallery?page=0&sort=desc&sortTarget=imagecontent.pictureDate" target="_blank">KFA Photo</a></li>
+            <li><a href="https://media.kfa.or.kr/" target="_blank">MEDIA</a></li>
+        </ul>
+        <ul>
+            <li><a href="https://www.playkfa.com/" target="_blank">PLAYKFA</a></li>
+            <li><a href="https://www.joinkfa.com/" target="_blank">JoinKFA</a></li>
+        </ul>
+
+
+        <div class="family_site">
+            <select id="family_site" name="family_site" onchange="family_site_move(this.value);">
+                <option value="">Family site</option>
+                <option value="http://www.fifa.com/">국제축구연맹(FIFA)</option>
+                <option value="http://www.the-afc.com">아시아축구연맹(AFC)</option>
+                <option value="https://eaff.com/index_k.html">동아시아축구연맹(EAFF)</option>
+                <option value="http://www.seoulfa.or.kr">서울특별시축구협회</option>
+                <option value="http://www.bfa.or.kr">부산광역시축구협회</option>
+                <option value="http://www.dfa.or.kr">대구광역시축구협회</option>
+                <option value="http://www.kifa.incheon.kr">인천광역시축구협회</option>
+                <option value="http://www.djfa.co.kr">대전광역시축구협회</option>
+                <option value="http://cafe.daum.net/gjfa.com">광주광역시축구협회</option>
+                <option value="http://www.ufa.or.kr">울산광역시축구협회</option>
+                <option value="http://www.gokgfa.or.kr">경기도축구협회</option>
+                <option value="http://www.gfa.kr">강원도축구협회</option>
+                <option value="http://www.jjfa.or.kr">제주특별자치도축구협회</option>
+                <option value="http://www.cbfa.kr">충청북도축구협회</option>
+                <option value="http://www.cnfa.co.kr">충청남도축구협회</option>
+                <option value="http://www.jfa.or.kr">전라북도축구협회</option>
+                <option value="http://www.jeonnamfa.or.kr">전라남도축구협회</option>
+                <option value="http://www.gbfa.co.kr">경상북도축구협회</option>
+                <option value="http://www.gnfa.or.kr">경상남도축구협회</option>
+                <option value="http://www.koreasoccer.or.kr/sejong">세종특별자치시축구협회</option>
+                <option value="http://www.kleague.com">한국프로축구연맹(K리그)</option>
+                <option value="http://www.kufc.or.kr">한국대학축구연맹</option>
+                <option value="http://www.kwff.or.kr">한국여자축구연맹</option>
+                <option value="http://www.futsal.or.kr">한국풋살연맹</option>
+                <option value="http://faentasium.com">풋볼팬타지움</option>
+            </select>
+        </div>
+    </div>
+    <div class="footer_info">
+        <div>
+            <ul class="info_list">
+                <li><a href="/customer/">이용약관</a></li>
+                <li><a href="/customer/?act=private">개인정보처리방침</a></li>
+                <li><a href="/customer/?act=email">이메일무단수집거부</a></li>
+            </ul>
+            <ul class="info_sns">
+                <li><a href="https://instagram.com/thekfa/" target='_blank'>instagram</a></li>
+                <li><a href="https://www.facebook.com/kfa" target='_blank'>facebook</a></li>
+                <li><a href="https://twitter.com/thekfa" target='_blank'>tweet</a></li>
+                <li><a href="https://www.youtube.com/thekfa" target='_blank'>YouTube</a></li>
+            </ul>
+            <p class="copyright" style="top: 30%;">
+                <span style="color:#7f7f7f;line-height:20px;padding-bottom:5px;">
+                사업자등록번호 : 102-82-00068<br>
+                주소: 충남 천안시 서북구 입장면 코리아풋볼파크1로 55 코리아풋볼파크 | 전화: 041.538.6363<br>
+                공문접수: kfaletter@kfa.or.kr<br>
+                </span>
+                <span style="line-height: 25px;">Copyright ⓒ KFA. All Rights Reserved.</span>
+            </p>
+        </div>
+    </div>
+</footer>
+<style type="text/css">
+@media (min-width: 961px) {
+    .info_sns li > a {
+        height:150px;
+    }
+}
+</style>
+<script>
+function family_site_move(go_url) {
+    if(go_url != '') {
+        window.open(go_url,'_blank');
+    } else return;
+}
+
+function click_count_check() {
+
+
+    $.ajax({
+        url: '/click_count.php',
+        async: true,
+        data : {click_referer : '/archive/league.php?act=fa_cup&div=ZmFfY3Vw'},
+        type: 'post',
+        dataType: 'jsonp',
+        jsonp : 'callback',
+        timeout: 50000,
+
+        error: function (jqXHR, textStatus, errorThrown) {
+        },
+
+
+        success: function(obj){
+
+          if( obj.mode == 1 ){
+
+            window.open(obj.msg,'_blank');
+            return;
+
+          } else {
+            window.open(obj.msg,'_blank');
+            return false;
+          }
+
+        }
+
+    });
+
+}
+</script>
+</div>
+<!-- 푸터 끝 -->
+
+
+<!-- 일정표 -->
+<script>
+    $("#pc_version .btn_search").click(function() {
+        $("#pc_version .popup_window").slideDown("fast");
+        $(this).hide();
+		$('#pc_version .btn_searchClose').css('display','block');
+
+		$("#pc_version .popup_cals").slideUp("fast");
+		$("#pc_version .btn_scheduleClose").hide();
+		$("#pc_version .btn_schedule").css('display','block');
+
+		return false;
+    });
+
+	$("#pc_version .btn_searchClose").click(function() {
+        $(".popup_window").slideUp("fast");
+		$(this).hide();
+		$('#pc_version .btn_search').css('display','block');
+		if($('html').hasClass('active')){
+			$('html').removeClass('active');
+		}
+		return false;
+    });
+
+    $("#pc_version .btn_schedule").click(function() {
+        $("#pc_version .popup_cals").slideDown("fast");
+		$(this).hide();
+		$('#pc_version .btn_scheduleClose').css('display','block');
+
+		$(".popup_window").slideUp("fast");
+		$("#pc_version .btn_searchClose").hide();
+		$('#pc_version .btn_search').css('display','block');
+
+        url = '/calendar.php';
+        $.get(url, function(args) {
+            $('#pc_version #calendar_view').html(args);
+        });
+		if($('html').hasClass('active')){
+			return;
+		}else{
+			$('html').addClass('active');
+		}
+		return false;
+    });
+
+	$("#pc_version .btn_scheduleClose").click(function() {
+		$("#pc_version .popup_cals").slideUp("fast");
+		$(this).hide();
+		$("#pc_version .btn_schedule").css('display','block');
+		if($('html').hasClass('active')){
+			$('html').removeClass('active');
+		}
+		return false;
+    });
+
+	$("#pc_version .btn_quick").mouseover(navHide);
+
+	function navHide(){
+		$('.ath_national').stop().slideUp('fast');
+		$('.ath_competition').stop().slideUp('fast');
+		$('.ath_kfa').stop().slideUp('fast');
+		$('.ath_archive').stop().slideUp('fast');
+		//$('.ath_cheonan_nfc').stop().slideUp('fast');
+	}
+
+	//상단 메뉴
+	$(document).ready(function() {
+		$('.sub_05').mouseover(function() {
+			$('.ath_national').stop().slideUp('fast');
+			$('.ath_competition').stop().slideUp('fast');
+			$('.ath_kfa').stop().slideUp('fast');
+			$('.ath_archive').stop().slideUp('fast');
+			//$('.ath_cheonan_nfc').stop().slideUp('fast');
+		});
+
+		$('.sub_01').mouseover(function() {
+			$('.ath_national').stop().slideDown("fast");
+			$('.ath_competition').hide();
+			$('.ath_kfa').hide();
+			$('.ath_archive').hide();
+			//$('.ath_cheonan_nfc').hide();
+			$('.k_sub_menu').mouseleave(function() {
+				$('.ath_national').stop().slideUp('fast');
+			});
+
+		});
+		$('.sub_02').mouseover(function() {
+			$('.ath_national').hide();
+			$('.ath_competition').stop().slideDown("fast");
+			$('.ath_kfa').hide();
+			$('.ath_archive').hide();
+			//$('.ath_cheonan_nfc').hide();
+			$('.k_sub_menu').mouseleave(function() {
+				$('.ath_competition').stop().slideUp('fast');
+			});
+		});
+		$('.sub_03').mouseover(function() {
+			$('.ath_national').hide();
+			$('.ath_competition').hide()
+			$('.ath_kfa').hide();
+			$('.ath_archive').stop().slideDown("fast");
+			//$('.ath_cheonan_nfc').hide();
+			$('.k_sub_menu').mouseleave(function() {
+				$('.ath_archive').stop().slideUp('fast');;
+			});
+		});
+		$('.sub_04').mouseover(function() {
+			$('.ath_national').hide();
+			$('.ath_competition').hide()
+			$('.ath_kfa').stop().slideDown("fast");
+			$('.ath_archive').hide();
+			//$('.ath_cheonan_nfc').hide();
+			$('.k_sub_menu').mouseleave(function() {
+				$('.ath_kfa').stop().slideUp('fast');
+			});
+		});
+		$('.sub_06').mouseover(function() {
+			$('.ath_national').hide();
+			$('.ath_competition').hide()
+			$('.ath_kfa').hide();
+			$('.ath_archive').hide();
+			//$('.ath_cheonan_nfc').stop().slideDown("fast");
+			//$('.k_sub_menu').mouseleave(function() {
+				//$('.ath_cheonan_nfc').stop().slideUp('fast');
+			//});
+		});
+
+		$('header#pc_version').mouseleave(function(){
+			$('.ath_national').stop().slideUp('fast');
+			$('.ath_competition').stop().slideUp('fast');
+			$('.ath_kfa').stop().slideUp('fast');
+			$('.ath_archive').stop().slideUp('fast');
+			//$('.ath_cheonan_nfc').stop().slideUp('fast');
+		});
+	});
+
+	//모바일메뉴컨트롤
+	$(function(){
+		var mob_header = $('#mobile_version');
+		var mob_search = $('#mobile_version .btn_m_search');
+		var mob_searchBox = $('.m_search');
+		var mob_schedule = $("#mobile_version .btn_m_schedule");
+		var mob_scheduleBox = $("#mobile_version .popup_cals");
+
+		$('#mobile_version .btn_m_menu').on('click',function(){
+			$(this).toggleClass('active')
+			mob_header.toggleClass('active');
+			$('.mobile_menu_list').toggleClass('active',function(){
+				$('#contents').toggleClass('active');
+			});
+			mob_schedule.removeClass('active');
+			mob_scheduleBox.hide();
+			mob_search.removeClass('active');
+			mob_searchBox.removeClass('active');
+		})
+		$('#mobile_version .btn_m_search').on('click',function(){
+			$(this).toggleClass('active')
+			mob_header.toggleClass('active');
+			mob_searchBox.toggleClass('active');
+			mob_schedule.removeClass('active');
+			mob_scheduleBox.hide();
+		})
+		$("#mobile_version .btn_m_schedule").click(function() {
+			$(this).toggleClass('active');
+			mob_scheduleBox.toggle('fast');
+			mob_header.toggleClass('active');
+			url = '/calendar.php';
+			$.get(url, function(args) {
+				$('#mobile_version #calendar_m_view').html(args);
+			});
+			mob_search.removeClass('active');
+			mob_searchBox.removeClass('active');
+		});
+	});
+
+	//모바일 gnb
+	$(function(){
+		var gnbRoot = $('.gnb');
+		var gnbMenu = $('.gnb > li a');
+		$('.gnb > li ul').hide();
+
+		function gnbShow(){
+			$(this).parent().siblings().find(">a").removeClass("on").end().removeClass("open").children('ul').stop().slideUp('fast');
+			$(this).toggleClass("on");
+			$(this).parent("li:first").toggleClass("open").children('ul').stop().slideDown('fast');
+			return false;
+		}
+		gnbMenu.click(gnbShow);
+	});
+
+	$(function(){
+		$('.sub_menu_list > li > a').wrapInner('<span></span>');
+	});
+
+	$(function(){
+		$('.m_sub_menu').on('click',function(){
+			$(this).toggleClass('active').next('.sub_menu_list').stop().slideToggle('fast');
+			return false;
+		});
+
+	});
+
+	//모바일 게시판 검색
+	$(function(){
+		$(".m_bbs .btn_search").on("click",function(){
+			$(this).toggleClass('active').next(".sch").stop().slideToggle('fast');
+			return false;
+		});
+	});
+
+	//아코디언
+	$(function(){
+		$(".accordionPC").each(function(){
+			var accordionBox = $(this).children("div");
+			var accordionBtn = accordionBox.children("a");
+			accordionBtn.next('div').hide();
+			accordionBtn.on("click",function(){
+				$(this).toggleClass("active").next("div").stop().slideToggle("fast");
+				return false;
+			});
+			accordionBtn.eq(0).click();
+		});
+	});
+
+	//table
+	$(function(){
+		$('.tableScroll').wrap('<div class="scrollTable"></div>');
+		$('.tableScroll_small').wrap('<div class="scrollTable"></div>');
+	});
+
+	$(document).ready( function() {
+		var owl = $(".bg_slide");
+		owl.owlCarousel({
+			loop:true,
+			margin:0,
+			responsive:{0:{items:1}},
+			autoplay:true,
+			autoplayTimeout:3000,
+			autoplayHoverPause:true,
+			mouseDrag:true,
+			touchDrag:true
+		});
+
+		$(".bg_slide .nav_btn .next").click(function(){
+			owl.trigger('next.owl.carousel');
+			return false;
+		})
+		$(".bg_slide .nav_btn .prev").click(function(){
+			owl.trigger('prev.owl.carousel');
+			return false;
+		})
+
+		$(window).scroll(function(){
+			if($(".sub_menu").length > 0){
+				var winTop = $(document).scrollTop();
+				var headerHeight = $('header').height();
+				var snbTop = $(".news_slide .bg_slide").height();
+				var archiveTop = $(".archive_bg").height();
+				var kfaTop = $(".kfa_bg").height();
+				// snb
+
+				if (winTop > snbTop || winTop > archiveTop || winTop > kfaTop) {
+					$("header#pc_version").addClass("active");
+					$(".sub_menu").addClass("jbFixed");
+				} else {
+					$(".sub_menu").removeClass("jbFixed");
+					$("header#pc_version").removeClass("active");
+				}
+
+			}
+		});
+    });
+
+	$(function(){
+		var banner = $(".main_banner");
+		banner.owlCarousel({
+			animateOut: 'fadeOut',
+			loop:true,
+			margin:0,
+			responsive:{0:{items:1}},
+			autoplay:true,
+			autoplayTimeout:5000,
+			autoplayHoverPause:true,
+			autoHeight:true,
+			mouseDrag:true,
+			touchDrag:true,
+			navigation:false
+		});
+	});
+</script>
+
+<!-- 레이어 팝업
+<script>
+    $(document).ready(function() {
+        var b_height = $(document).height();
+        $('.popup_wrap').css('min-height', b_height);
+    });
+</script>
+ -->
+
+<!-- Google Analytics -->
+<script type="text/javascript">
+/*
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-25180453-1']);
+  _gaq.push(['_setDomainName', '.kfa.or.kr']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '/common/.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+*/
+</script>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<!-- Admin ADD 2020.01.08 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-156013082-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-156013082-1');
+</script>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<!-- Team Manager -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-89367924-3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-89367924-3');
+</script>
+
+<!-- Google tag (gtag.js) -->
+<!-- Team Manager 2023.07.05 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-25180453-2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-25180453-2');
+</script>
+
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<!-- Dev ADD 2020.01.11 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-156048922-2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-156048922-2');
+</script>
+</body>
+</html>

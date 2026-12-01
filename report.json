@@ -1,0 +1,31 @@
+[
+ {
+  "url": "/archive/league.php?act=fa_cup&div=ZmFfY3Vw",
+  "status": "200",
+  "len": 63884,
+  "links": [
+   "/archive/league.php?act=korea_cup&div=a29yZWFfY3Vw"
+  ]
+ },
+ {
+  "url": "/archive/league.php?act=korea_cup&div=a29yZWFfY3Vw",
+  "status": "200",
+  "len": 63894,
+  "links": [
+   "/archive/league.php?act=korea_cup&div=a29yZWFfY3Vw"
+  ]
+ },
+ {
+  "url": "/competition/?act=fa",
+  "status": "200",
+  "len": 117806,
+  "links": [
+   "/archive/league.php?act=fa_cup&div=ZmFfY3Vw",
+   "/archive/league.php?act=korea_cup&div=a29yZWFfY3Vw",
+   "/competition/?act=fa",
+   "/css/competition_korea_cup_2026_2027.css?ver=2025122407",
+   "/css/competition_new.css?ver=2025122406",
+   "https://img.kfa.or.kr/data_rule/2026_2027_korea_cup_operation_rule_04.pdf"
+  ]
+ }
+]
