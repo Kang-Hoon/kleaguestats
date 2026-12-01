@@ -1,18 +1,22 @@
 import json, os, time
 from playwright.sync_api import sync_playwright
-os.makedirs("raw", exist_ok=True); log=[]
+os.makedirs("raw", exist_ok=True); log=[]; full={}
 with sync_playwright() as p:
     b=p.chromium.launch(); ctx=b.new_context(viewport={"width":1400,"height":900},locale="ko-KR"); pg=ctx.new_page()
     def onresp(r):
-        try:
-            body=r.text() if r.request.resource_type in ("xhr","fetch","document") else ""
+        try: body=r.text() if r.request.resource_type in ("xhr","fetch") else ""
         except Exception: body=""
-        log.append({"u":r.url,"s":r.status,"t":r.request.resource_type,"m":r.request.method,"pd":(r.request.post_data or "")[:600],"len":len(body),"b":body[:1500]})
+        log.append({"u":r.url,"s":r.status,"m":r.request.method,"pd":(r.request.post_data or "")[:800],"len":len(body),"b":body[:3000]})
+        if "commonDataList" in r.url or "menu" in r.url.lower(): full[r.url+str(len(full))]=body
     pg.on("response",onresp)
-    for name,u in [("home","https://www.joinkfa.com/"),("match","https://www.joinkfa.com/service/newWindow/main.jsp?accType=PAGELINK&formPath=MAT::MAT_10_002.xfdl")]:
-        try: pg.goto(u,wait_until="networkidle",timeout=60000)
-        except Exception as e: print(name,"goto",repr(e))
-        time.sleep(8); pg.screenshot(path=f"raw/{name}.png"); open(f"raw/{name}.html","w",encoding="utf-8").write(pg.content())
-        print(name,pg.url,len(pg.content()),flush=True)
+    pg.goto("https://www.joinkfa.com/",wait_until="networkidle",timeout=60000); time.sleep(6)
+    try: pg.get_by_text("닫기",exact=True).first.click(timeout=3000)
+    except Exception as e: print("close",repr(e))
+    log.append({"mark":"click 통계"})
+    try: pg.get_by_text("통계",exact=True).first.click(timeout=8000)
+    except Exception as e: print("click",repr(e))
+    time.sleep(6); pg.screenshot(path="raw/stat1.png"); open("raw/stat1.html","w",encoding="utf-8").write(pg.content())
+    txt=pg.inner_text("body"); open("raw/stat1.txt","w",encoding="utf-8").write(txt); print(txt[:1500])
     b.close()
-json.dump(log,open("raw/net.json","w"),ensure_ascii=False,indent=1); print(len(log))
+json.dump(log,open("raw/net.json","w"),ensure_ascii=False,indent=1)
+for i,(k,v) in enumerate(full.items()): open(f"raw/full{i}.txt","w",encoding="utf-8").write(k+"\n"+v)
