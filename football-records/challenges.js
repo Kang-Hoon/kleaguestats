@@ -163,7 +163,7 @@
           });
           // 후보: 직전 RECENT 경기 출전 선수
           const pool = new Map();
-          seq.slice(-RECENT).forEach(m => evs(m).forEach(e => {
+          seq.slice(-RECENT).filter(m => (Date.parse(fx.date) - Date.parse(m.date)) / 864e5 <= 45).forEach(m => evs(m).forEach(e => {
             if (e.team === team && (e.type === 'START' || e.type === 'SUB_IN')) pool.set(keyOf(e.player_id), e.player_id);
           }));
           const season = year(fx.date);
