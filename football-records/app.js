@@ -72,6 +72,7 @@
       if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     window.scrollTo(0, 0);
+    if (document.getElementById('chbox')) setTimeout(fillChallenges, 30);
   }
   // 엠블럼 이미지가 없으면(404) 자리를 비움
   app.addEventListener('error', e => { const i = e.target; if (i && i.tagName === 'IMG' && i.closest('.emb')) i.closest('.emb').remove(); }, true);
@@ -195,42 +196,51 @@
   }
   // ---------- 기록 도전 (다가오는 경기) ----------
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
+  const todayKST = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+  const hasUpcoming = () => mode === 'real' && fixtures.some(f => f.date >= todayKST());
+  const itemHTML = it => '<li class="s' + Math.min(it.sev, 3) + '">' + (it.who ? '<b>' + esc(it.who) + '</b> 선수가 ' : '') + esc(it.text) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</li>';
+  function sideHTML(sd) {
+    const hi = sd.items.filter(i => i.sev <= 1), lo = sd.items.filter(i => i.sev > 1);
+    const shown = hi.concat(lo.slice(0, Math.max(0, 6 - hi.length))), rest = lo.slice(Math.max(0, 6 - hi.length));
+    let h = '<h4>' + esc(sd.team) + '</h4>';
+    if (sd.teamItems.length) h += '<p class="grp">팀 기록</p><ul>' + sd.teamItems.map(itemHTML).join('') + '</ul>';
+    if (shown.length) h += '<p class="grp">선수 기록</p><ul>' + shown.map(itemHTML).join('') + '</ul>';
+    if (rest.length) h += '<details class="morebox"><summary><span class="closed">선수 기록 더보기 (' + rest.length + '건)</span><span class="opened">접기</span></summary><ul>' + rest.map(itemHTML).join('') + '</ul></details>';
+    if (!sd.teamItems.length && !sd.items.length) h += '<p class="none">도전할 만한 기록이 없어요</p>';
+    return h;
+  }
   function challengeHTML() {
-    if (mode !== 'real' || !fixtures.length) return '';
-    const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
-    const list = R.challenges(model, fixtures, today);
+    const list = Challenges.compute(model, fixtures, todayKST());
     if (!list.length) return '';
-    const say = it => {
-      const act = it.what === '득점' ? '득점할 경우' : it.what === '도움' ? '도움을 기록할 경우' : '출전할 경우';
-      const rk = it.rank === 1 ? '' : it.rank + '위 ';
-      return '<b>' + esc(it.name) + '</b> 선수가 ' + act + ' 역대 ' + it.dir + ' ' + rk + it.what + ' 기록 경신 가능' +
-        '<small>' + esc(it.age) + (it.holder ? ' · 현재 ' + it.rank + '위 ' + esc(it.holder.name) + ' ' + esc(it.holder.value) : '') + '</small>';
-    };
     const cards = list.map(o => {
       const fx = o.fixture, d = new Date(fx.date + 'T00:00:00+09:00');
-      const body = o.sides.map(sd => '<h4>' + esc(sd.team) + '</h4>' + (sd.items.length
-        ? '<ul>' + sd.items.map(it => '<li>' + say(it) + '</li>').join('') + '</ul>'
-        : '<p class="none">나이 기록에 도전할 선수가 없어요</p>')).join('');
-      const n = o.sides.reduce((t, sd) => t + sd.items.length, 0);
+      const n = o.sides.reduce((t, sd) => t + sd.teamItems.length + sd.items.length, 0);
       return '<details class="chcard"><summary><span class="when">' + (d.getMonth() + 1) + '/' + d.getDate() + '(' + WD[d.getDay()] + ') ' + esc(fx.time) + ' · ' + esc(fx.round) + '</span>' +
         '<span class="vs">' + esc(fx.home_team) + ' <em>vs</em> ' + esc(fx.away_team) + '</span>' +
-        '<span class="cnt">' + (n ? '기록 도전 ' + n + '건' : '도전 가능한 기록 없음') + '</span></summary>' + body +
+        '<span class="cnt">' + (n ? '기록 도전 ' + n + '건' : '도전 가능한 기록 없음') + '</span></summary>' + o.sides.map(sideHTML).join('') +
         (fx.source ? '<p class="meta">일정 ' + srcHTML(fx.source) + '</p>' : '') + '</details>';
     }).join('');
     return '<h2 class="chtitle">다가오는 경기 · 기록 도전</h2>' + cards +
       '<p class="chnote">후보는 각 팀이 직전 5경기에서 출전한 선수예요. 라인업·부상은 반영하지 않으니 "~하면"으로만 읽어 주세요. ' +
-      '기록은 수집된 경기(2013년 이후 K리그1·2·플레이오프, 2026 K3) 기준이에요.</p>';
+      '기록은 수집된 경기(2013년 이후 K리그1·2·플레이오프, 2026 K3) 기준이고, 연속 기록은 상세 기록이 없는 경기에서 끊겨요. ' +
+      '구단 기록 비교는 3시즌 이상 수집된 구단만 해요.</p>';
+  }
+  // 계산이 무거워서 화면을 먼저 그린 뒤 채운다
+  function fillChallenges() {
+    const box = document.getElementById('chbox'); if (!box) return;
+    let h = ''; try { h = challengeHTML(); } catch (e) { console.error(e); }
+    box.innerHTML = h || box.dataset.fallback || '';
   }
   function viewHome(p) {
     const league = p.get('league') || 'all';
     const q = R.query(model, { league });
     const L = id => q.lists.find(l => l.id === id);
     const s = q.summary;
-    const chHTML = challengeHTML();
+    const plates = '<div class="plates">' + plate('최연소 득점', L('young_goal')) + plate('최고령 득점', L('old_goal')) + '</div>';
     return '<h1>K3·K4부터 프로리그까지,<br>구단의 기록을 한곳에</h1>' +
       '<p class="lead">최연소·최고령 득점 같은 특이 기록까지 경기 단위 데이터로 계산해요.</p>' +
       leagueChips('/', league) +
-      (chHTML || '<div class="plates">' + plate('최연소 득점', L('young_goal')) + plate('최고령 득점', L('old_goal')) + '</div>') +
+      (hasUpcoming() ? '<div id="chbox" data-fallback="' + esc(plates) + '"><p class="chnote">기록 도전을 계산하고 있어요…</p></div>' : plates) +
       '<ul class="glance">' +
       [['경기', s.matches], ['골', s.goals], ['구단', s.teams], ['선수', s.players]].map(x =>
         '<li><span class="n">' + x[1].toLocaleString('ko-KR') + '</span><span class="l">' + x[0] + '</span></li>').join('') + '</ul>' +
