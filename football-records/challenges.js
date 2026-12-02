@@ -178,10 +178,11 @@
           const season = year(fx.date);
           pool.forEach((pid, key) => {
             const p = P(pid); if (!p) return;
-            const who = p.name;
+            const who = p.name, isGK = p.position === 'GK';   // 골키퍼는 득점 관련 기록을 제외
             // 나이 기록
             const age = p.birth_date ? R.ageAt(p.birth_date, fx.date) : null;
             if (age) AGE_KINDS.forEach(([kind, what, dir]) => {
+              if (isGK && what === '득점') return;
               const asc = dir === '최연소', act = what === '득점' ? '득점할 경우' : what === '도움' ? '도움을 기록할 경우' : '출전할 경우';
               const A = ageRank(baseAll[kind], key, age, asc), C = clubLevel ? ageRank(clubAge(team)[kind], key, age, asc, CLUB_TOP) : null;
               if (!A && !C) return;
@@ -192,6 +193,7 @@
             });
             // 시즌 최다 득점·도움
             [['goals', '득점', '득점하면'], ['assists', '도움', '도움을 기록하면']].forEach(([f, what, cond]) => {
+              if (isGK && f === 'goals') return;
               const cur = (seasonTot.get(team + '|' + season + '|' + key) || {})[f] || 0, n = cur + 1;
               const cb = seasonBest.club.get(team + '|' + f), ab = seasonBest.all[f];
               const st = (rec, lv) => rec && rec.n && n > rec.n ? lv + ' 한 시즌 최다 ' + what + ' 기록 경신' : rec && rec.n && n === rec.n ? lv + ' 한 시즌 최다 ' + what + ' 기록 타이' : null;
@@ -202,6 +204,7 @@
             });
             // 연속 득점 / GK 연속 무실점
             [['score', '득점', '득점할 경우', n => n + '경기 연속 득점'], ['gk', '무실점', '무실점으로 막을 경우', n => n + '경기 연속 무실점']].forEach(([kind, what, cond, fmt]) => {
+              if (isGK && kind === 'score') return;
               const cur = curStreak[kind].get(team + '|' + key) || 0;
               // 직전 경기가 이 선수의 마지막 팀 경기여야 연속이 이어진다 (이어서 세는 값 = 현재 진행 중인 연속)
               const lastM = seq[seq.length - 1]; if (!lastM) return;
@@ -215,6 +218,7 @@
             // 이정표 (구단 통산 / 수집 기록 통산). 2013년 이전 기록이 있을 수 있는 선수는 제외
             const fsAll = firstSeason.get(key), early = fsAll === R.MODERN_FROM && p.birth_date && R.ageAt(p.birth_date, R.MODERN_FROM + '-03-01') && R.ageAt(p.birth_date, R.MODERN_FROM + '-03-01').years >= 22;
             if (!early) [['goals', GOAL_MS, '득점하면', n => n + '번째 골'], ['assists', AST_MS, '도움을 기록하면', n => n + '번째 도움'], ['apps', APP_MS, '출전하면', n => n + '경기 출장']].forEach(([f, ms, cond, fmt]) => {
+              if (isGK && f === 'goals') return;
               const club = (career.get(team + '|' + key) || {})[f] || 0, all = (career.get('|' + key) || {})[f] || 0;
               const parts = [];
               if (ms.includes(club + 1)) parts.push('구단 통산 ' + fmt(club + 1));
