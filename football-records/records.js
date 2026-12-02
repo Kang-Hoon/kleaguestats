@@ -16,7 +16,7 @@
   'use strict';
 
   const LEAGUE_ORDER = ['K리그1', 'K리그2', '플레이오프', 'K3리그', 'K4리그', 'WK리그'];
-  const TOP_N = 5;
+  const TOP_N = 10;
 
   // ---------- CSV ----------
   function parseCSV(text) {

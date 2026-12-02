@@ -75,6 +75,10 @@
   }
   // 엠블럼 이미지가 없으면(404) 자리를 비움
   app.addEventListener('error', e => { const i = e.target; if (i && i.tagName === 'IMG' && i.closest('.emb')) i.closest('.emb').remove(); }, true);
+  app.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-fold]'); if (!b) return;
+    app.querySelectorAll('details.rec').forEach(d => { d.open = b.dataset.fold === 'open'; });
+  });
   app.addEventListener('change', e => {
     const sel = e.target.closest('select[data-param]');
     if (!sel) return;
@@ -118,24 +122,38 @@
     if (/^https?:\/\//i.test(s)) return '<span class="src">출처 <a href="' + esc(s) + '" target="_blank" rel="noopener noreferrer">링크</a></span>';
     return '<span class="src">출처 ' + esc(s) + '</span>';
   }
+  const SHOW_TOP = 5, SHOW_MORE = 10;   // 기본 5위까지, 더보기를 누르면 10위까지
+  function rowHTML(r, hideTeam) {
+    return '<li' + (r.rank === 1 ? ' class="first"' : '') + '><span class="rk">' + r.rank + '</span>' +
+      '<div class="who2"><b>' + esc(r.name) + '</b>' +
+      (r.team && !hideTeam ? '<span class="team">' + esc(r.team) + '</span>' : '') +
+      (r.sub ? '<span class="sub">' + esc(r.sub) + '</span>' : '') +
+      (r.source !== undefined ? srcHTML(r.source) : '') + '</div>' +
+      '<div class="val">' + esc(r.value) + '</div></li>';
+  }
   function listHTML(l, hideTeam) {
-    let h = '<section class="rec"><h3>' + esc(l.title) + '</h3>';
+    let h = '<details class="rec" open><summary><h3>' + esc(l.title) + '</h3></summary>';
     if (!l.rows.length) {
       h += '<p class="empty">' + esc(l.empty) + '</p>';
     } else {
-      const shown = l.rows.slice(0, SHOW_ROWS);
-      h += '<ol>' + shown.map(r =>
-        '<li' + (r.rank === 1 ? ' class="first"' : '') + '><span class="rk">' + r.rank + '</span>' +
-        '<div class="who2"><b>' + esc(r.name) + '</b>' +
-        (r.team && !hideTeam ? '<span class="team">' + esc(r.team) + '</span>' : '') +
-        (r.sub ? '<span class="sub">' + esc(r.sub) + '</span>' : '') +
-        (r.source !== undefined ? srcHTML(r.source) : '') + '</div>' +
-        '<div class="val">' + esc(r.value) + '</div></li>').join('') + '</ol>';
-      if (l.rows.length > shown.length) h += '<p class="more">공동 순위 ' + (l.rows.length - shown.length) + '건 더 있어요</p>';
+      // 공동 순위가 많아도 화면이 길어지지 않도록 줄 수에 상한을 둔다
+      const top = l.rows.filter(r => r.rank <= SHOW_TOP).slice(0, SHOW_ROWS);
+      const more = l.rows.filter(r => r.rank <= SHOW_MORE).slice(0, 20).slice(top.length);
+      h += '<ol>' + top.map(r => rowHTML(r, hideTeam)).join('') + '</ol>';
+      if (more.length) {
+        const hidden = l.rows.length - top.length - more.length;
+        h += '<details class="morebox"><summary><span class="closed">더보기 (' + more[0].rank + '~' + more[more.length - 1].rank + '위)</span><span class="opened">접기</span></summary>' +
+          '<ol>' + more.map(r => rowHTML(r, hideTeam)).join('') + '</ol>' +
+          (hidden > 0 ? '<p class="more">공동 순위 ' + hidden + '건 더 있어요</p>' : '') + '</details>';
+      } else if (l.rows.length > top.length) {
+        h += '<p class="more">공동 순위 ' + (l.rows.length - top.length) + '건 더 있어요</p>';
+      }
     }
     if (l.excluded) h += '<p class="note">생년월일이 없는 ' + l.excluded + '명은 이 기록에서 제외했어요</p>';
-    return h + '</section>';
+    return h + '</details>';
   }
+  // 기록 목록 위의 "모두 접기/펼치기" 단추
+  const foldBar = () => '<div class="foldbar"><button type="button" data-fold="close">모두 접기</button><button type="button" data-fold="open">모두 펼치기</button></div>';
   function tabs(base, params, current) {
     return '<nav class="seg" aria-label="기록 종류">' + TAB_GROUPS.map(([k, label]) =>
       '<a href="' + href(base, Object.assign({}, params, { tab: k })) + '"' + (k === current ? ' aria-current="true"' : '') + '>' + label + '</a>').join('') + '</nav>';
@@ -291,7 +309,7 @@
       const l = q.lists.find(x => x.id === id);
       const top = l ? l.rows.filter(r => r.rank === 1) : [];
       const body = top.length
-        ? '<b>' + esc(top[0].name) + (top.length > 1 ? '<em> 외 ' + (top.length - 1) + '명</em>' : '') + '</b><span class="v">' + esc(top[0].value) + '</span>'
+        ? '<b>' + top.slice(0, 3).map(r => esc(r.name)).join(', ') + (top.length > 3 ? '<em> 외 ' + (top.length - 3) + '명</em>' : '') + '</b><span class="v">' + esc(top[0].value) + '</span>'
         : '<b class="none">—</b><span class="v">기록 없음</span>';
       return '<div class="sumcard"><p>' + esc(label) + '</p>' + body + '</div>';
     }).join('') + '</div>';
@@ -326,6 +344,20 @@
     return '<p class="cover' + (lack ? ' warn' : '') + '">기록 반영 경기 ' + withEv + '/' + expect +
       (lack ? ' · ' + lack + '경기는 ' + why + ' 팀 기록이 실제보다 적을 수 있어요' : ' · 모든 경기의 상세 기록이 들어 있어요') + '</p>';
   }
+  // 구단이 여러 리그를 뛰었다면 리그별 최다 득점·최다 도움을 따로 보여준다 (공동 1위는 모두 표시)
+  function leagueRecords(team, tl, season) {
+    const one = (q, id) => {
+      const l = q.lists.find(x => x.id === id), top = l ? l.rows.filter(r => r.rank === 1) : [];
+      return top.length ? top.slice(0, 3).map(r => esc(r.name)).join(', ') + (top.length > 3 ? ' 외 ' + (top.length - 3) + '명' : '') + ' <i>' + esc(top[0].value) + '</i>' : '<span class="none">기록 없음</span>';
+    };
+    const rows = tl.map(x => {
+      const q = R.query(model, { team, season, league: x.league });
+      if (!q.summary.matches) return '';
+      return '<div class="lgrec"><p class="lg" style="--c:' + (LEAGUE_COLOR[x.league] || 'var(--chalk)') + '"><i></i>' + esc(x.league) + '</p>' +
+        '<p><span>최다 득점</span><b>' + one(q, 'goals') + '</b></p><p><span>최다 도움</span><b>' + one(q, 'assists') + '</b></p></div>';
+    }).join('');
+    return rows ? '<div class="h2">리그별 최다 득점·도움</div><div class="lgrecs">' + rows + '</div>' : '';
+  }
   function viewTeam(team, p) {
     const known = model.matches.some(m => m.home_team === team || m.away_team === team);
     if (!known) return '<a class="crumb" href="#/teams">← 구단 목록</a><h1>찾을 수 없는 구단이에요</h1><p class="lead">구단 이름이 데이터에 없어요.</p>';
@@ -346,8 +378,8 @@
         ' href="' + href('/team/' + encodeURIComponent(team), { league: x.league === 'all' ? '' : x.league, tab }) + '"><i></i>' + esc(x.label) + '</a>').join('') + '</div>';
     return '<a class="crumb" href="' + href('/teams', { league: crumbLg }) + '">← ' + esc(crumbLg || '구단') + ' 구단 목록</a><h1>' + esc(team) + '</h1>' +
       '<p class="lead">' + lead + ' · ' + r.n + '경기 ' + r.w + '승 ' + r.d + '무 ' + r.l + '패 · 득점 ' + r.gf + ' 실점 ' + r.ga + '</p>' + chips +
-      coverage(team, season, lg) + teamSummary(q) + seasonSelect(season, mySeasons) + tabs('/team/' + encodeURIComponent(team), extra, tab) +
-      q.lists.filter(l => l.group === tab).map(l => listHTML(l, true)).join('');
+      coverage(team, season, lg) + teamSummary(q) + (lg === 'all' && tl.length > 1 ? leagueRecords(team, tl, season) : '') + seasonSelect(season, mySeasons) + tabs('/team/' + encodeURIComponent(team), extra, tab) +
+      foldBar() + q.lists.filter(l => l.group === tab).map(l => listHTML(l, true)).join('');
   }
   function viewData() {
     const c = model.counts, m = model.missing;
