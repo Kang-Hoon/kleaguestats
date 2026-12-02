@@ -11,7 +11,7 @@
   const SEASON_GAMES = { 'K리그1:2020': 27 };   // 시즌마다 경기 수가 다른 경우(2020은 코로나로 27경기)
   const gamesOf = (lg, season) => SEASON_GAMES[lg + ':' + season] || LEAGUE_GAMES[lg] || 0;
   let model = null;
-  let fixtures = [];   // data/fixtures.csv: 앞으로 열릴 경기(기록 도전 계산용)
+  let fixtures = [], bench = [];   // data/fixtures.csv: 앞으로 열릴 경기(기록 도전 계산용)
   let teamList = [];   // data/teams.csv (없으면 경기 데이터의 팀만 사용)
   let mode = 'real';
 
@@ -35,6 +35,7 @@
       if (force === 'sample' || (force !== 'real' && raw.matches.length === 0)) { raw = await loadSet('data/sample/'); mode = 'sample'; }
       model = R.buildModel(raw);
       try { teamList = mode === 'real' ? await fetchCSV('data/teams.csv') : []; } catch (e) { teamList = []; }
+      try { bench = mode === 'real' ? await fetchCSV('data/bench.csv') : []; } catch (e) { bench = []; }
       try { fixtures = mode === 'real' ? await fetchCSV('data/fixtures.csv') : []; } catch (e) { fixtures = []; }
     } catch (err) {
       app.innerHTML = '<div class="fatal"><b>데이터 파일을 읽지 못했어요.</b><br>' +
@@ -211,7 +212,7 @@
     return h;
   }
   function challengeHTML(lg) {
-    const list = Challenges.compute(model, fixtures, todayKST()).filter(o => !lg || lg === 'all' || o.fixture.league === lg);
+    const list = Challenges.compute(model, fixtures, todayKST(), bench).filter(o => !lg || lg === 'all' || o.fixture.league === lg);
     if (!list.length) return '';
     const cards = list.map(o => {
       const fx = o.fixture, d = new Date(fx.date + 'T00:00:00+09:00');
@@ -222,7 +223,7 @@
         (fx.source ? '<p class="meta">일정 ' + srcHTML(fx.source) + '</p>' : '') + '</details>';
     }).join('');
     return '<h2 class="chtitle">다가오는 경기 · 기록 도전</h2>' + cards +
-      '<p class="chnote">후보는 각 팀이 직전 5경기에서 출전한 선수예요. 라인업·부상은 반영하지 않으니 "~하면"으로만 읽어 주세요. ' +
+      '<p class="chnote">후보는 각 팀이 직전 5경기에서 출전했거나 최근 45일 안에 벤치 명단에 있었던 선수예요(한 번도 출전한 적 없는 선수는 제외). 라인업·부상은 반영하지 않으니 "~하면"으로만 읽어 주세요. ' +
       '기록은 수집된 경기(2013년 이후 K리그1·2·플레이오프, 2026 K3) 기준이고, 연속 기록은 상세 기록이 없는 경기에서 끊겨요. ' +
       '구단 기록 비교는 3시즌 이상 수집된 구단만 해요.</p>';
   }

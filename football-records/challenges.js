@@ -9,7 +9,7 @@
   const GOAL_MS = [10, 20, 30, 50, 70, 100, 150, 200], APP_MS = [50, 100, 150, 200, 250, 300, 400, 500], AST_MS = [10, 20, 30, 50, 70, 100];
   const AGE_KINDS = [['goalA', '득점', '최연소'], ['goalO', '득점', '최고령'], ['assistA', '도움', '최연소'], ['assistO', '도움', '최고령'], ['appA', '출장', '최연소'], ['appO', '출장', '최고령']];
 
-  function compute(model, fixtures, today) {
+  function compute(model, fixtures, today, bench) {
     const P = pid => model.players.get(pid);
     const keyOf = pid => { const p = P(pid); return p && p.kleague_id ? 'k' + p.kleague_id : pid; };
     const nameOfKey = new Map();
@@ -127,6 +127,11 @@
       return rank > (top || CH_TOP) ? null : { rank, holder: others[rank - 1] };
     }
 
+    // 벤치 미출전 엔트리 (data/bench.csv): 팀별 목록 + kleague_id → player_id
+    const mdate = new Map(model.matches.map(m => [m.match_id, m.date])), benchOf = new Map(), pidsOfK = new Map();
+    (bench || []).forEach(b => { const d = mdate.get(b.match_id); if (!d) return; if (!benchOf.has(b.team)) benchOf.set(b.team, []); benchOf.get(b.team).push({ date: d, kid: b.kleague_id }); });
+    model.players.forEach((p, pid) => { if (p.kleague_id) { if (!pidsOfK.has(p.kleague_id)) pidsOfK.set(p.kleague_id, []); pidsOfK.get(p.kleague_id).push(pid); } });
+    const pidOfK = (k, team) => { const l = pidsOfK.get(k) || []; const sy = pid => +(pid.match(/-(\d{2})-/) || [0, 0])[1]; const c = l.filter(pid => (P(pid) || {}).team === team); return (c.length ? c : l).slice().sort((a, b) => sy(b) - sy(a))[0]; };
     const out = [];
     // 이번 시즌 경기가 거의 수집되지 않은 구단(예: 2026 K1 대전 외 팀)은 연속·이정표 계산이 틀리므로 건너뛴다
     const cntTS = new Map(), lastLg = new Map();
@@ -166,6 +171,10 @@
           seq.slice(-RECENT).filter(m => (Date.parse(fx.date) - Date.parse(m.date)) / 864e5 <= 45).forEach(m => evs(m).forEach(e => {
             if (e.team === team && (e.type === 'START' || e.type === 'SUB_IN')) pool.set(keyOf(e.player_id), e.player_id);
           }));
+          // 벤치에만 있었던 선수(최근 45일 엔트리, 미출전): 경기 출전이 적은 고령 베테랑·유망주 포함. 한 번도 출전한 적 없는 선수는 생년월일이 없어 제외
+          (benchOf.get(team) || []).filter(b => b.date < fx.date && (Date.parse(fx.date) - Date.parse(b.date)) / 864e5 <= 45).forEach(b => {
+            const pid = pidOfK(b.kid, team); if (pid && !pool.has(keyOf(pid))) pool.set(keyOf(pid), pid);
+          });
           const season = year(fx.date);
           pool.forEach((pid, key) => {
             const p = P(pid); if (!p) return;
