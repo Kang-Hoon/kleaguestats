@@ -15,8 +15,7 @@ nm = lambda s: re.sub(r'\d+$', '', s or '')           # 동명이인 구분용 �
 fmt = lambda d: f"{int(d[:4])}년 {int(d[5:7])}월 {int(d[8:10])}일"
 
 ALL = {m['match_id']: m for m in rd('matches.csv') if m['league'] in LG}
-# 2026 K리그1은 대전만 수집돼 있어 일반 통계에서는 제외(대전 문구는 ALL 사용)
-M = {k: m for k, m in ALL.items() if not (m['season'] == '2026' and m['league'] == 'K리그1')}
+M = ALL   # 2026 K리그1 전 구단 수집 완료(37라운드까지, 38라운드는 12/5·6)
 roster = {r['player_id']: r for r in rd('roster.csv')}
 EV_ALL = [e for e in rd('events.csv') if e['match_id'] in ALL]
 EV = [e for e in EV_ALL if e['match_id'] in M]
