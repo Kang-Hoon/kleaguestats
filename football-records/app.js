@@ -197,27 +197,28 @@
   // ---------- 기록 도전 (다가오는 경기) ----------
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
   const todayKST = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
-  const hasUpcoming = () => mode === 'real' && fixtures.some(f => f.date >= todayKST());
+  const hasUpcoming = lg => mode === 'real' && fixtures.some(f => f.date >= todayKST() && (!lg || lg === 'all' || f.league === lg));
   const itemHTML = it => '<li class="s' + Math.min(it.sev, 3) + '">' + (it.who ? '<b>' + esc(it.who) + '</b> 선수가 ' : '') + esc(it.text) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</li>';
   function sideHTML(sd) {
     const hi = sd.items.filter(i => i.sev <= 1), lo = sd.items.filter(i => i.sev > 1);
     const shown = hi.concat(lo.slice(0, Math.max(0, 6 - hi.length))), rest = lo.slice(Math.max(0, 6 - hi.length));
     let h = '<h4>' + esc(sd.team) + '</h4>';
+    if (sd.partial) return h + '<p class="none">이번 시즌 경기 기록이 아직 수집되지 않아 계산하지 않았어요. 시즌 종료 후 한꺼번에 수집하면 채워져요.</p>';
     if (sd.teamItems.length) h += '<p class="grp">팀 기록</p><ul>' + sd.teamItems.map(itemHTML).join('') + '</ul>';
     if (shown.length) h += '<p class="grp">선수 기록</p><ul>' + shown.map(itemHTML).join('') + '</ul>';
     if (rest.length) h += '<details class="morebox"><summary><span class="closed">선수 기록 더보기 (' + rest.length + '건)</span><span class="opened">접기</span></summary><ul>' + rest.map(itemHTML).join('') + '</ul></details>';
     if (!sd.teamItems.length && !sd.items.length) h += '<p class="none">도전할 만한 기록이 없어요</p>';
     return h;
   }
-  function challengeHTML() {
-    const list = Challenges.compute(model, fixtures, todayKST());
+  function challengeHTML(lg) {
+    const list = Challenges.compute(model, fixtures, todayKST()).filter(o => !lg || lg === 'all' || o.fixture.league === lg);
     if (!list.length) return '';
     const cards = list.map(o => {
       const fx = o.fixture, d = new Date(fx.date + 'T00:00:00+09:00');
-      const n = o.sides.reduce((t, sd) => t + sd.teamItems.length + sd.items.length, 0);
+      const n = o.sides.reduce((t, sd) => t + sd.teamItems.length + sd.items.length, 0), allPartial = o.sides.every(sd => sd.partial);
       return '<details class="chcard"><summary><span class="when">' + (d.getMonth() + 1) + '/' + d.getDate() + '(' + WD[d.getDay()] + ') ' + esc(fx.time) + ' · ' + esc(fx.round) + '</span>' +
         '<span class="vs">' + esc(fx.home_team) + ' <em>vs</em> ' + esc(fx.away_team) + '</span>' +
-        '<span class="cnt">' + (n ? '기록 도전 ' + n + '건' : '도전 가능한 기록 없음') + '</span></summary>' + o.sides.map(sideHTML).join('') +
+        '<span class="cnt">' + (allPartial ? '기록 수집 전' : n ? '기록 도전 ' + n + '건' : '도전 가능한 기록 없음') + '</span></summary>' + o.sides.map(sideHTML).join('') +
         (fx.source ? '<p class="meta">일정 ' + srcHTML(fx.source) + '</p>' : '') + '</details>';
     }).join('');
     return '<h2 class="chtitle">다가오는 경기 · 기록 도전</h2>' + cards +
@@ -228,7 +229,7 @@
   // 계산이 무거워서 화면을 먼저 그린 뒤 채운다
   function fillChallenges() {
     const box = document.getElementById('chbox'); if (!box) return;
-    let h = ''; try { h = challengeHTML(); } catch (e) { console.error(e); }
+    let h = ''; try { h = challengeHTML(box.dataset.lg); } catch (e) { console.error(e); }
     box.innerHTML = h || box.dataset.fallback || '';
   }
   function viewHome(p) {
@@ -240,7 +241,7 @@
     return '<h1>K3·K4부터 프로리그까지,<br>구단의 기록을 한곳에</h1>' +
       '<p class="lead">최연소·최고령 득점 같은 특이 기록까지 경기 단위 데이터로 계산해요.</p>' +
       leagueChips('/', league) +
-      (hasUpcoming() ? '<div id="chbox" data-fallback="' + esc(plates) + '"><p class="chnote">기록 도전을 계산하고 있어요…</p></div>' : plates) +
+      (hasUpcoming(league) ? '<div id="chbox" data-lg="' + esc(league) + '" data-fallback="' + esc(plates) + '"><p class="chnote">기록 도전을 계산하고 있어요…</p></div>' : plates) +
       '<ul class="glance">' +
       [['경기', s.matches], ['골', s.goals], ['구단', s.teams], ['선수', s.players]].map(x =>
         '<li><span class="n">' + x[1].toLocaleString('ko-KR') + '</span><span class="l">' + x[0] + '</span></li>').join('') + '</ul>' +

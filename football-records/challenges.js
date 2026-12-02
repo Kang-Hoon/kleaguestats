@@ -128,10 +128,23 @@
     }
 
     const out = [];
+    // 이번 시즌 경기가 거의 수집되지 않은 구단(예: 2026 K1 대전 외 팀)은 연속·이정표 계산이 틀리므로 건너뛴다
+    const cntTS = new Map(), lastLg = new Map();
+    played.forEach(m => [m.home_team, m.away_team].forEach(t => {
+      const k = t + '|' + m.season; cntTS.set(k, (cntTS.get(k) || 0) + 1);
+      if (!lastLg.has(k) || lastLg.get(k).d < m.date) lastLg.set(k, { d: m.date, l: m.league });
+    }));
+    const grpMax = new Map();
+    cntTS.forEach((n, k) => { const g = k.split('|')[1] + '|' + lastLg.get(k).l; grpMax.set(g, Math.max(grpMax.get(g) || 0, n)); });
+    const isPartial = (fx, team) => {
+      const season = String(+fx.date.slice(0, 4)), k = team + '|' + season, n = cntTS.get(k) || 0;
+      return n < 0.8 * (grpMax.get(season + '|' + (lastLg.has(k) ? lastLg.get(k).l : fx.league)) || 0) || n === 0;
+    };
     const year = d => +d.slice(0, 4);
     fixtures.filter(fx => fx.date >= today && !played.some(m => m.date === fx.date && m.home_team === fx.home_team && m.away_team === fx.away_team))
       .sort((a, b) => (a.date + a.time < b.date + b.time ? -1 : 1)).forEach(fx => {
         const sides = [fx.home_team, fx.away_team].map(team => {
+          if (isPartial(fx, team)) return { team, partial: true, teamItems: [], items: [] };
           const seq = (seqOf.get(team) || []).filter(m => m.date < fx.date);
           const teamItems = [], items = [];
           const clubLevel = new Set((seqOf.get(team) || []).map(m => m.season)).size >= CLUB_MIN_SEASONS;   // 역사가 짧은 구단은 구단 기록 비교를 생략
