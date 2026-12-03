@@ -9,7 +9,7 @@
   const GOAL_MS = [10, 20, 30, 50, 70, 100, 150, 200], APP_MS = [50, 100, 150, 200, 250, 300, 400, 500], AST_MS = [10, 20, 30, 50, 70, 100];
   const AGE_KINDS = [['goalA', '득점', '최연소'], ['goalO', '득점', '최고령'], ['assistA', '도움', '최연소'], ['assistO', '도움', '최고령'], ['appA', '출장', '최연소'], ['appO', '출장', '최고령']];
 
-  function compute(model, fixtures, today, bench) {
+  function compute(model, fixtures, today, bench, coaches) {
     const P = pid => model.players.get(pid);
     const keyOf = pid => { const p = P(pid); return p && p.kleague_id ? 'k' + p.kleague_id : pid; };
     const nameOfKey = new Map();
@@ -132,6 +132,62 @@
     (bench || []).forEach(b => { const d = mdate.get(b.match_id); if (!d) return; if (!benchOf.has(b.team)) benchOf.set(b.team, []); benchOf.get(b.team).push({ date: d, kid: b.kleague_id }); });
     model.players.forEach((p, pid) => { if (p.kleague_id) { if (!pidsOfK.has(p.kleague_id)) pidsOfK.set(p.kleague_id, []); pidsOfK.get(p.kleague_id).push(pid); } });
     const pidOfK = (k, team) => { const l = pidsOfK.get(k) || []; const sy = pid => +(pid.match(/-(\d{2})-/) || [0, 0])[1]; const c = l.filter(pid => (P(pid) || {}).team === team); return (c.length ? c : l).slice().sort((a, b) => sy(b) - sy(a))[0]; };
+    // ---- 감독 기록 (data/match_coaches.csv: 연맹 경기 페이지의 감독 행. 징계 대행 병합 후 eff_*) ----
+    const coachOf = new Map();
+    (coaches || []).forEach(r => coachOf.set(r.match_id + '|' + r.team, { id: r.eff_id || r.coach_id, name: r.eff_name || r.name }));
+    const MG_KINDS = [['win', '연승', r => r.f > r.a, '이기면', n => n + '연승'], ['unbeaten', '연속 무패', r => r.f >= r.a, '지지 않으면', n => n + '경기 연속 무패'], ['loss', '연패', r => r.f < r.a, '지면', n => n + '연패']];
+    const mgClub = new Map(), mgAll = new Map(), mgCur = new Map(), mgBest = { club: new Map(), all: {} }, mgFirst = new Map();
+    const bumpW = (map, k, r) => { let o = map.get(k); if (!o) map.set(k, o = { w: 0, d: 0, l: 0, n: 0 }); o.n++; r.f > r.a ? o.w++ : r.f === r.a ? o.d++ : o.l++; };
+    MG_KINDS.forEach(([id]) => { mgBest.all[id] = { n: 0 }; });
+    seqOf.forEach((seq, team) => {
+      let runs = null;
+      seq.forEach(m => {
+        const c = coachOf.get(m.match_id + '|' + team), r = sideOf(m, team);
+        if (!c) { runs = null; return; }
+        bumpW(mgClub, team + '|' + c.id, r); bumpW(mgAll, '|' + c.id, r);
+        if (!mgFirst.has(team + '|' + c.id)) mgFirst.set(team + '|' + c.id, m.date);
+        if (!mgFirst.has('|' + c.id) || m.date < mgFirst.get('|' + c.id)) mgFirst.set('|' + c.id, m.date);
+        if (!runs || runs.id !== c.id) runs = { id: c.id, name: c.name, win: 0, unbeaten: 0, loss: 0, start: { win: m.date, unbeaten: m.date, loss: m.date } };
+        MG_KINDS.forEach(([k, , ok]) => {
+          if (ok(r)) { if (!runs[k]) runs.start[k] = m.date; runs[k]++;
+            const b = mgBest.club.get(team + '|' + k);
+            if (!b || runs[k] > b.n) mgBest.club.set(team + '|' + k, { n: runs[k], name: c.name, to: m.date });
+            if (runs[k] > mgBest.all[k].n) mgBest.all[k] = { n: runs[k], name: c.name, team, to: m.date };
+          } else runs[k] = 0;
+        });
+        mgCur.set(team, { id: c.id, name: c.name, last: m.date, win: runs.win, unbeaten: runs.unbeaten, loss: runs.loss });
+      });
+    });
+    const MG_WIN = [10, 20, 30, 50, 70, 100, 150, 200, 300], MG_ALLWIN = [50, 100, 150, 200, 250, 300], MG_GAMES = [50, 100, 150, 200, 250, 300, 400, 500];
+    function mgrItems(team, fx, clubLevel) {
+      const cur = mgCur.get(team), items = [];
+      if (!cur || (Date.parse(fx.date) - Date.parse(cur.last)) / 864e5 > 60) return { name: null, items };
+      const tag = cur.name + ' 감독';
+      const cl = mgClub.get(team + '|' + cur.id) || { w: 0, d: 0, l: 0, n: 0 }, al = mgAll.get('|' + cur.id) || cl;
+      const rec = k => { const v = cur[k], n = v + 1; return { v, n }; };
+      MG_KINDS.forEach(([k, label, , cond, fmt]) => {
+        const { v, n } = rec(k); if (k === 'loss' ? v < 2 : v < 1 && k !== 'win') return;
+        const cb = mgBest.club.get(team + '|' + k) || { n: 0 }, ab = mgBest.all[k];
+        const st = (b, who) => b.n && n > b.n ? who + ' 감독 ' + label + ' 최다 ' + b.n + (k === 'loss' ? '연패' : '경기') + ' 경신' : b.n && n === b.n ? who + ' 감독 ' + label + ' 최다 ' + b.n + ' 타이' : null;
+        const a = st(ab, '역대'), c = clubLevel ? st(cb, '구단') : null;
+        if (!a && !c && v < 3) return;
+        const unit = k === 'win' ? '연승' : k === 'loss' ? '연패' : '경기 연속 무패';
+        items.push({ sev: a ? 0 : c ? 1 : 3, who: tag, text: cond + ' ' + n + unit + (a || c ? ' · ' + [a, c].filter(Boolean).join(' · ') + ' 가능' : ''),
+          sub: '현재 ' + v + unit + ' · 구단 감독 최다 ' + (cb.n ? cb.n + ' (' + cb.name + ')' : '—') + ' · 역대 감독 최다 ' + (ab.n ? ab.n + ' (' + ab.name + ' ' + ab.team + ')' : '—') });
+      });
+      // 이정표: 수집 첫 시즌(2013)부터 보이는 감독은 이전 경력이 빠져 있어 제외
+      const reliableClub = (mgFirst.get(team + '|' + cur.id) || '9') > '2013-12-31', reliableAll = (mgFirst.get('|' + cur.id) || '9') > '2013-12-31';
+      if (reliableClub) {
+        if (MG_WIN.includes(cl.w + 1)) items.push({ sev: 3, who: tag, text: '이기면 구단 통산 ' + (cl.w + 1) + '승', sub: '현재 구단 ' + cl.w + '승 ' + cl.d + '무 ' + cl.l + '패' });
+        if (MG_GAMES.includes(cl.n + 1)) items.push({ sev: 3, who: tag, text: '지휘하면 구단 통산 ' + (cl.n + 1) + '번째 경기', sub: '현재 구단 ' + cl.n + '경기' });
+      }
+      if (reliableAll) {
+        if (MG_ALLWIN.includes(al.w + 1)) items.push({ sev: 3, who: tag, text: '이기면 K리그 통산 ' + (al.w + 1) + '승', sub: '현재 통산 ' + al.w + '승 ' + al.d + '무 ' + al.l + '패 (2013년 이후 수집)' });
+        if (MG_GAMES.includes(al.n + 1)) items.push({ sev: 3, who: tag, text: '지휘하면 K리그 통산 ' + (al.n + 1) + '번째 경기', sub: '현재 통산 ' + al.n + '경기 (2013년 이후 수집)' });
+      }
+      items.sort((a, b) => a.sev - b.sev);
+      return { name: cur.name, record: cl, items };
+    }
     const out = [];
     // 이번 시즌 경기가 거의 수집되지 않은 구단(예: 2026 K1 대전 외 팀)은 연속·이정표 계산이 틀리므로 건너뛴다
     const cntTS = new Map(), lastLg = new Map();
@@ -228,7 +284,7 @@
           });
           items.sort((a, b) => a.sev - b.sev || a.who.localeCompare(b.who, 'ko'));
           teamItems.sort((a, b) => a.sev - b.sev);
-          return { team, teamItems, items };
+          return { team, teamItems, items, mgr: mgrItems(team, fx, clubLevel) };
         });
         out.push({ fixture: fx, sides });
       });

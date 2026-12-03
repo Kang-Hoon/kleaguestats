@@ -11,7 +11,7 @@
   const SEASON_GAMES = { 'K리그1:2020': 27 };   // 시즌마다 경기 수가 다른 경우(2020은 코로나로 27경기)
   const gamesOf = (lg, season) => SEASON_GAMES[lg + ':' + season] || LEAGUE_GAMES[lg] || 0;
   let model = null;
-  let fixtures = [], bench = [];   // data/fixtures.csv: 앞으로 열릴 경기(기록 도전 계산용)
+  let fixtures = [], bench = [], coaches = [];   // data/fixtures.csv: 앞으로 열릴 경기(기록 도전 계산용)
   let teamList = [];   // data/teams.csv (없으면 경기 데이터의 팀만 사용)
   let mode = 'real';
 
@@ -35,6 +35,7 @@
       if (force === 'sample' || (force !== 'real' && raw.matches.length === 0)) { raw = await loadSet('data/sample/'); mode = 'sample'; }
       model = R.buildModel(raw);
       try { teamList = mode === 'real' ? await fetchCSV('data/teams.csv') : []; } catch (e) { teamList = []; }
+      try { coaches = mode === 'real' ? await fetchCSV('data/match_coaches.csv') : []; } catch (e) { coaches = []; }
       try { bench = mode === 'real' ? await fetchCSV('data/bench.csv') : []; } catch (e) { bench = []; }
       try { fixtures = mode === 'real' ? await fetchCSV('data/fixtures.csv') : []; } catch (e) { fixtures = []; }
     } catch (err) {
@@ -199,32 +200,33 @@
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
   const todayKST = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
   const hasUpcoming = lg => mode === 'real' && fixtures.some(f => f.date >= todayKST() && (!lg || lg === 'all' || f.league === lg));
-  const itemHTML = it => '<li class="s' + Math.min(it.sev, 3) + '">' + (it.who ? '<b>' + esc(it.who) + '</b> 선수가 ' : '') + esc(it.text) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</li>';
+  const itemHTML = it => '<li class="s' + Math.min(it.sev, 3) + '">' + (it.who ? '<b>' + esc(it.who) + '</b>' + (/감독$/.test(it.who) ? ' ' : ' 선수가 ') : '') + esc(it.text) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</li>';
   function sideHTML(sd) {
     const hi = sd.items.filter(i => i.sev <= 1), lo = sd.items.filter(i => i.sev > 1);
     const shown = hi.concat(lo.slice(0, Math.max(0, 6 - hi.length))), rest = lo.slice(Math.max(0, 6 - hi.length));
     let h = '<h4>' + esc(sd.team) + '</h4>';
     if (sd.partial && /패자/.test(sd.team)) return h + '<p class="none">12/5 플레이오프 결과로 상대가 정해져요.</p>';
     if (sd.partial) return h + '<p class="none">이번 시즌 경기 기록이 아직 수집되지 않아 계산하지 않았어요. 시즌 종료 후 한꺼번에 수집하면 채워져요.</p>';
+    if (sd.mgr && sd.mgr.name) { const r = sd.mgr.record; h += '<p class="grp">감독 기록 · ' + esc(sd.mgr.name) + ' 감독 (구단 ' + r.n + '경기 ' + r.w + '승 ' + r.d + '무 ' + r.l + '패)</p>' + (sd.mgr.items.length ? '<ul>' + sd.mgr.items.map(itemHTML).join('') + '</ul>' : '<p class="none">도전할 만한 감독 기록이 없어요</p>'); }
     if (sd.teamItems.length) h += '<p class="grp">팀 기록</p><ul>' + sd.teamItems.map(itemHTML).join('') + '</ul>';
     if (shown.length) h += '<p class="grp">선수 기록</p><ul>' + shown.map(itemHTML).join('') + '</ul>';
     if (rest.length) h += '<details class="morebox"><summary><span class="closed">선수 기록 더보기 (' + rest.length + '건)</span><span class="opened">접기</span></summary><ul>' + rest.map(itemHTML).join('') + '</ul></details>';
-    if (!sd.teamItems.length && !sd.items.length) h += '<p class="none">도전할 만한 기록이 없어요</p>';
+    if (!sd.teamItems.length && !sd.items.length && !(sd.mgr && sd.mgr.name)) h += '<p class="none">도전할 만한 기록이 없어요</p>';
     return h;
   }
   function challengeHTML(lg) {
-    const list = Challenges.compute(model, fixtures, todayKST(), bench).filter(o => !lg || lg === 'all' || o.fixture.league === lg);
+    const list = Challenges.compute(model, fixtures, todayKST(), bench, coaches).filter(o => !lg || lg === 'all' || o.fixture.league === lg);
     if (!list.length) return '';
     const cards = list.map(o => {
       const fx = o.fixture, d = new Date(fx.date + 'T00:00:00+09:00');
-      const n = o.sides.reduce((t, sd) => t + sd.teamItems.length + sd.items.length, 0), allPartial = o.sides.every(sd => sd.partial);
+      const n = o.sides.reduce((t, sd) => t + sd.teamItems.length + sd.items.length + (sd.mgr ? sd.mgr.items.length : 0), 0), allPartial = o.sides.every(sd => sd.partial);
       return '<details class="chcard"><summary><span class="when">' + (d.getMonth() + 1) + '/' + d.getDate() + '(' + WD[d.getDay()] + ') ' + esc(fx.time) + ' · ' + esc(fx.round) + '</span>' +
         '<span class="vs">' + esc(fx.home_team) + ' <em>vs</em> ' + esc(fx.away_team) + '</span>' +
         '<span class="cnt">' + (allPartial ? '기록 수집 전' : n ? '기록 도전 ' + n + '건' : '도전 가능한 기록 없음') + '</span></summary>' + o.sides.map(sideHTML).join('') +
         (fx.source ? '<p class="meta">일정 ' + srcHTML(fx.source) + '</p>' : '') + '</details>';
     }).join('');
     return '<h2 class="chtitle">다가오는 경기 · 기록 도전</h2>' + cards +
-      '<p class="chnote">후보는 각 팀이 직전 5경기에서 출전했거나 최근 45일 안에 벤치 명단에 있었던 선수예요(한 번도 출전한 적 없는 선수는 제외). 라인업·부상은 반영하지 않으니 "~하면"으로만 읽어 주세요. ' +
+      '<p class="chnote">감독 기록은 연맹 경기 페이지의 경기별 감독 기록을 따르며, 징계 등으로 3경기 이하 다른 사람이 지휘한 경기는 원래 감독 경기로 셉니다. 후보는 각 팀이 직전 5경기에서 출전했거나 최근 45일 안에 벤치 명단에 있었던 선수예요(한 번도 출전한 적 없는 선수는 제외). 라인업·부상은 반영하지 않으니 "~하면"으로만 읽어 주세요. ' +
       '기록은 수집된 경기(2013년 이후 K리그1·2·플레이오프, 2026 K3) 기준이고, 연속 기록은 상세 기록이 없는 경기에서 끊겨요. ' +
       '구단 기록 비교는 3시즌 이상 수집된 구단만 해요.</p>';
   }
