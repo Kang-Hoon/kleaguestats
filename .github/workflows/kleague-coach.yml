@@ -1,0 +1,24 @@
+name: kleague-coach
+on:
+  push:
+    branches: [collector-kleague]
+    paths: ['tools/probe/kleague_coach.py', '.github/workflows/kleague-coach.yml', 'tools/probe/coach_run.txt']
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install beautifulsoup4 >/dev/null
+      - run: python3 tools/probe/kleague_coach.py ${{ matrix.year }} out
+      - run: |
+          cd out
+          git init -q -b raw; git config user.name Kang-Hoon; git config user.email khlee3179@gmail.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A; git commit -q -m "kleague coach ${{ matrix.year }}"; git push -f origin raw:kleague-raw-coach-${{ matrix.year }}
