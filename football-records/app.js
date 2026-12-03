@@ -204,6 +204,7 @@
     const hi = sd.items.filter(i => i.sev <= 1), lo = sd.items.filter(i => i.sev > 1);
     const shown = hi.concat(lo.slice(0, Math.max(0, 6 - hi.length))), rest = lo.slice(Math.max(0, 6 - hi.length));
     let h = '<h4>' + esc(sd.team) + '</h4>';
+    if (sd.partial && /패자/.test(sd.team)) return h + '<p class="none">12/5 플레이오프 결과로 상대가 정해져요.</p>';
     if (sd.partial) return h + '<p class="none">이번 시즌 경기 기록이 아직 수집되지 않아 계산하지 않았어요. 시즌 종료 후 한꺼번에 수집하면 채워져요.</p>';
     if (sd.teamItems.length) h += '<p class="grp">팀 기록</p><ul>' + sd.teamItems.map(itemHTML).join('') + '</ul>';
     if (shown.length) h += '<p class="grp">선수 기록</p><ul>' + shown.map(itemHTML).join('') + '</ul>';
