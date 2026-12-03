@@ -258,3 +258,6 @@ details.rec[open]>summary::after{transform:rotate(-90deg)}
 .chcard .grp{font-size:11.5px;color:var(--beacon);margin:12px 0 0;letter-spacing:.02em}
 .chcard .morebox>summary{padding:10px 0 2px}
 .chcard li.s0 b,.chcard li.s1 b{color:var(--beacon)}
+
+.mtable{min-width:520px}.mtable td{text-align:right;white-space:nowrap}.mtable th{text-align:right}.mtable .nm{text-align:left;white-space:normal;min-width:96px}.mtable small{display:block;color:var(--muted);font-size:11px;margin-top:2px;font-weight:400}.plink{color:var(--chalk);text-decoration:underline;text-decoration-color:var(--line)}
+.mtable th,.mtable td{padding:9px 5px;font-size:14px}

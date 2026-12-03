@@ -60,6 +60,37 @@
     const s = u.toString();
     return '#' + base + (s ? '?' + s : '');
   }
+  // ---- 감독 ----
+  let mgrCache = null;
+  const mgr = () => mgrCache || (mgrCache = Managers.build(model, coaches));
+  const pctText = t => t.n ? (t.pct * 100).toFixed(1) + '%' : '—';
+  const yr = d => d ? d.slice(0, 4) : '';
+  const span = t => yr(t.first) === yr(t.last) ? yr(t.first) : yr(t.first) + '~' + yr(t.last);
+  const coachLink = (cid, name) => '<a class="plink" href="' + href('/coach/' + cid, {}) + '">' + esc(name) + '</a>';
+  const wdlText = t => t.n + '경기 ' + t.w + '승 ' + t.d + '무 ' + t.l + '패';
+  const NOTE_MGR = '연맹 경기 페이지의 경기별 감독 기록 기준(2013년 이후 K리그1·2·플레이오프). 징계 등으로 3경기 이하 다른 사람이 지휘한 경기는 원래 감독 경기로 셉니다. 감독 정보가 빈 경기는 집계하지 않고 연승·연패를 끊어요.';
+  function managersSection(team, season, lg) {
+    if (!coaches.length) return '';
+    const rows = mgr().teamTable(team, { season, league: lg });
+    if (!rows.length) return '';
+    return '<details class="rec" open><summary><h3>역대 감독 기록</h3></summary><div class="scroll"><table class="ptable mtable"><thead><tr><th class="nm">감독</th><th>재임</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>승률</th><th>최다 연승</th><th>최다 연패</th></tr></thead><tbody>' +
+      rows.slice().reverse().map(r => '<tr><td class="nm">' + coachLink(r.cid, r.name) + '<small>통산 ' + wdlText(r.total) + '</small></td><td>' + span(r.club) + '</td><td>' + r.club.n + '</td><td>' + r.club.w + '</td><td>' + r.club.d + '</td><td>' + r.club.l + '</td><td>' + pctText(r.club) + '</td><td>' + r.club.bw + '</td><td>' + r.club.bl + '</td></tr>').join('') +
+      '</tbody></table></div><p class="meta">' + NOTE_MGR + ' 감독 이름을 누르면 구단별·시즌별 기록이 나와요.</p></details>';
+  }
+  function viewCoach(cid) {
+    const c = coaches.length ? mgr().coach(cid) : null;
+    if (!c) return '<a class="crumb" href="#/teams">← 구단 목록</a><h1>찾을 수 없는 감독이에요</h1><p class="lead">감독 기록이 데이터에 없어요.</p>';
+    const T = c.total, tr = (label, t, extra) => '<tr><td class="nm">' + label + '</td><td>' + (extra || span(t)) + '</td><td>' + t.n + '</td><td>' + t.w + '</td><td>' + t.d + '</td><td>' + t.l + '</td><td>' + pctText(t) + '</td><td>' + t.bw + '</td><td>' + t.bu + '</td><td>' + t.bl + '</td></tr>';
+    const head = '<thead><tr><th class="nm">구분</th><th>기간</th><th>경기</th><th>승</th><th>무</th><th>패</th><th>승률</th><th>연승</th><th>무패</th><th>연패</th></tr></thead>';
+    return '<a class="crumb" href="' + href('/team/' + encodeURIComponent(c.clubs[c.clubs.length - 1].team), {}) + '">← ' + esc(c.clubs[c.clubs.length - 1].team) + '</a><h1>' + esc(c.name) + ' 감독</h1>' +
+      '<p class="lead">K리그 통산 ' + wdlText(T) + ' · 승률 ' + pctText(T) + ' · 득점 ' + T.gf + ' 실점 ' + T.ga + '</p>' +
+      '<details class="rec" open><summary><h3>구단별 · 통산</h3></summary><div class="scroll"><table class="ptable mtable">' + head + '<tbody>' +
+      c.clubs.map(x => tr('<a class="plink" href="' + href('/team/' + encodeURIComponent(x.team), {}) + '">' + esc(x.team) + '</a>', x.t)).join('') + tr('<b>통산</b>', T) +
+      '</tbody></table></div></details>' +
+      '<details class="rec"><summary><h3>시즌별</h3></summary><div class="scroll"><table class="ptable mtable">' + head.replace('구분', '시즌 · 구단').replace('<th>기간</th>', '<th>리그</th>') + '<tbody>' +
+      c.seasons.map(x => tr(x.season + ' ' + esc(x.team), x.t, esc(x.league))).join('') + '</tbody></table></div></details>' +
+      '<p class="meta">' + NOTE_MGR + ' 연승·무패·연패는 같은 구단에서 이어진 경기 기준의 최고 기록이에요.</p>';
+  }
   function route() {
     const { path, params } = parseHash();
     let nav = 'home', html;
@@ -67,6 +98,7 @@
     else if (path === '/players') { nav = 'players'; html = viewPlayers(params); }
     else if (path === '/teams') { nav = 'teams'; html = viewTeams(params); }
     else if (path.indexOf('/team/') === 0) { nav = 'teams'; html = viewTeam(decodeURIComponent(path.slice(6)), params); }
+    else if (path.indexOf('/coach/') === 0) { nav = 'teams'; html = viewCoach(decodeURIComponent(path.slice(7))); }
     else if (path === '/data') { nav = 'data'; html = viewData(); }
     else html = viewHome(params);
     app.innerHTML = (mode === 'sample' ? sampleBanner() : '') + html;
@@ -393,7 +425,7 @@
         ' href="' + href('/team/' + encodeURIComponent(team), { league: x.league === 'all' ? '' : x.league, tab }) + '"><i></i>' + esc(x.label) + '</a>').join('') + '</div>';
     return '<a class="crumb" href="' + href('/teams', { league: crumbLg }) + '">← ' + esc(crumbLg || '구단') + ' 구단 목록</a><h1>' + esc(team) + '</h1>' +
       '<p class="lead">' + lead + ' · ' + r.n + '경기 ' + r.w + '승 ' + r.d + '무 ' + r.l + '패 · 득점 ' + r.gf + ' 실점 ' + r.ga + '</p>' + chips +
-      coverage(team, season, lg) + teamSummary(q) + (lg === 'all' && tl.length > 1 ? leagueRecords(team, tl, season) : '') + seasonSelect(season, mySeasons) + tabs('/team/' + encodeURIComponent(team), extra, tab) +
+      coverage(team, season, lg) + teamSummary(q) + (lg === 'all' && tl.length > 1 ? leagueRecords(team, tl, season) : '') + managersSection(team, season, lg) + seasonSelect(season, mySeasons) + tabs('/team/' + encodeURIComponent(team), extra, tab) +
       foldBar() + q.lists.filter(l => l.group === tab).map(l => listHTML(l, true)).join('');
   }
   function viewData() {
