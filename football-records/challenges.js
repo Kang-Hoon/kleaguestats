@@ -14,7 +14,7 @@
     const keyOf = pid => { const p = P(pid); return p && p.kleague_id ? 'k' + p.kleague_id : pid; };
     const nameOfKey = new Map();
     const evs = m => model.eventsByMatch.get(m.match_id) || [];
-    const played = model.matches.filter(m => m.home_score !== null && m.away_score !== null)
+    const played = model.matches.filter(m => m.home_score !== null && m.away_score !== null && m.league !== '코리아컵')   // 코리아컵은 K리그 연속·통산 도전 계산에서 제외
       .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.match_id < b.match_id ? -1 : 1));
 
     // ---- 한 번의 훑기: 팀별 경기열, 시즌별/통산 합계, 연속 기록 ----

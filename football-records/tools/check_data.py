@@ -29,7 +29,7 @@ for p in P:
 kl = Counter((p.get('kleague_id'), p['team'], p['shirt_no'], p['player_id'].split('-')[1]) for p in P if p.get('kleague_id'))
 errs += [f'kleague_id 중복(같은 팀·번호): {k}' for k, n in kl.items() if n > 1]
 for m in M:
-    x = re.match(r'^(?:K[1-4]|PO)-\d{4}-\d{4}-([A-Z]{3})-([A-Z]{3})$', m['match_id'])
+    x = re.match(r'^(?:K[1-4]|PO|KC)-\d{4}-\d{4}-([A-Z]{3})-([A-Z]{3})$', m['match_id'])
     if not x or x[1] not in codes or x[2] not in codes: errs.append(f"match_id 형식/팀코드: {m['match_id']}"); continue
     if byname.get(m['home_team']) != x[1] or byname.get(m['away_team']) != x[2]: errs.append(f"{m['match_id']}: 팀 이름과 ID 불일치")
 ev = defaultdict(list)
