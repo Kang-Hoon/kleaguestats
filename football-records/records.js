@@ -170,7 +170,7 @@
     const missing = {
       matches: raw.matches.filter(r => !r.source).length,
       roster: raw.roster.filter(r => !r.source).length,
-      events: raw.events.filter(r => !r.source).length,
+      events: raw.events.filter(r => r.source !== undefined && !r.source).length,   // events_app.csv 는 source 열이 없음(경기 출처 사용)
     };
     ['matches', 'roster', 'events'].forEach(k => {
       if (missing[k]) addIssue('warn', 'no_source', k + '.csv: 출처(source)가 비어 있는 행 ' + missing[k] + '개');

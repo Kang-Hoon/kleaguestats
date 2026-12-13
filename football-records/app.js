@@ -24,7 +24,9 @@
     return R.parseCSV(await r.text());
   }
   async function loadSet(base) {
-    const [matches, roster, events] = await Promise.all(['matches', 'roster', 'events'].map(n => fetchCSV(base + n + '.csv')));
+    // 실제 데이터는 source 열을 뺀 가벼운 events_app.csv 를 읽는다(폰 브라우저 메모리 절약). 없으면 events.csv.
+    const evFile = base === 'data/' ? fetchCSV(base + 'events_app.csv').catch(() => fetchCSV(base + 'events.csv')) : fetchCSV(base + 'events.csv');
+    const [matches, roster, events] = await Promise.all([fetchCSV(base + 'matches.csv'), fetchCSV(base + 'roster.csv'), evFile]);
     return { matches, roster, events };
   }
   async function init() {
