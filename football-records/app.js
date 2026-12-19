@@ -102,6 +102,7 @@
     else if (path.indexOf('/team/') === 0) { nav = 'teams'; html = viewTeam(decodeURIComponent(path.slice(6)), params); }
     else if (path.indexOf('/coach/') === 0) { nav = 'teams'; html = viewCoach(decodeURIComponent(path.slice(7))); }
     else if (path === '/data') { nav = 'data'; html = viewData(); }
+    else if (path === '/settings') { nav = ''; html = viewSettings(); }
     else html = viewHome(params);
     app.innerHTML = (mode === 'sample' ? sampleBanner() : '') + html;
     document.querySelectorAll('#tabs a').forEach(a => {
@@ -124,6 +125,25 @@
     params.forEach((v, k) => { next[k] = v; });
     next[sel.dataset.param] = sel.value;
     location.hash = href(path, next);
+  });
+
+  // ---------- 설정 ----------
+  const THEMES = [['system', '시스템 설정 따르기', '기기의 라이트·다크 설정을 따라가요'], ['light', '라이트', ''], ['dark', '다크', '']];
+  function viewSettings() {
+    const cur = window.gcTheme ? window.gcTheme.get() : 'system';
+    return '<h1>설정</h1>' +
+      '<section class="setgroup"><h2>화면 모드</h2><p class="hint">눈이 편한 쪽으로 골라 주세요. 이 기기에 저장돼요.</p><div class="opts">' +
+      THEMES.map(t => '<button type="button" class="opt" data-theme-set="' + t[0] + '" aria-pressed="' + (cur === t[0]) + '"><span>' + t[1] +
+        (t[2] ? '<br><small>' + t[2] + '</small>' : '') + '</span></button>').join('') + '</div></section>' +
+      '<section class="setgroup"><h2>언어</h2><p class="hint">다른 언어는 준비 중이에요.</p><div class="opts">' +
+      '<button type="button" class="opt" aria-pressed="true"><span>한국어</span></button>' +
+      '<button type="button" class="opt" disabled aria-pressed="false"><span>English<br><small>준비 중</small></span></button>' +
+      '</div></section>';
+  }
+  app.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('[data-theme-set]'); if (!b || !window.gcTheme) return;
+    window.gcTheme.set(b.dataset.themeSet);
+    app.querySelectorAll('[data-theme-set]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
   });
 
   // ---------- 조각 ----------
