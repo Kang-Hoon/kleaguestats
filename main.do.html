@@ -1,0 +1,2483 @@
+<!DOCTYPE html>
+<html>
+<head>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-179012740-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-179012740-1');
+</script>
+
+
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<link rel="shortcut icon" href="/images/portal/favicon.ico">
+	<link href="/css/portal/reset.css" rel="stylesheet" type="text/css">
+	<link href="/css/portal/font.css" rel="stylesheet" type="text/css">
+	<link href="/css/portal/common.css" rel="stylesheet" type="text/css">
+	<link href="https://fonts.googleapis.com/css?family=Orbitron" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css?family=Electrolize|Orbitron" rel="stylesheet">
+	<link rel="stylesheet" href="/resources/jquery-ui-1.12.1/jquery-ui.min.css">	
+	<script src="/js/jquery-1.12.4.js"></script>
+	<script src="/js/jquery-migrate-1.4.1.js"></script>
+	<script src="/resources/jquery-ui-1.12.1/jquery-ui.min.js"></script>
+	<script src="/resources/jquery-ui-1.12.1/datepicker-ko.js"></script>
+	<script src="/js/jquery.cookie.js"></script>
+	<script src="/js/common.js"></script>
+
+<script type="text/javascript">
+$(function()
+		{			
+		
+			// 포탈 공지사항 테스트 test
+	 		var popNoticeJson = ;
+			console.log(popNoticeJson);
+			
+			if(popNoticeJson.length > 0){
+				var temp = 0;
+				
+				$.each(popNoticeJson, function(index, data){
+					console.log("공지사항 팝업");
+					var popupNm = "popup_"+data.no;
+					var url = "/admin/popupNoticeBoard.do?no="+data.no+"&popupNm="+popupNm;
+					if(getCookie(popupNm)!="done"){
+						openNoticePopup(url, temp, index);
+						temp = temp+420;
+					}
+
+				});
+			} 
+			
+			$("a.show").click(function()
+			{
+				$("a.show").toggleClass("active");
+				$("div.sub-left").toggleClass("active");
+				$("div.sub-right").toggleClass("active");
+				$("div.sub-right-menu").toggleClass("active");
+				$("div.sub-right-team").toggleClass("active");
+			});
+			
+			$( document ).tooltip();
+		});
+			
+		function moveMainFrame(menuCd)
+		{console.log("### moveMainFrame .....");
+			$("#loading_goal").removeClass("hidden");
+			var forms = document.getElementById("moveMenuForm");
+
+			forms.method = 'POST';
+			forms.action = '/mainFrame.do';
+			
+			if(menuCd=='0011'){
+				var gameEndYn = checkGameEndYn();
+				if(gameEndYn=='N'){
+					menuCd='0300';
+				}
+			}
+
+			forms.selectedMenuCd.value = menuCd;
+			
+			forms.submit();
+		}
+					
+	 	function openNoticePopup(url, temp, index){
+			var popW = 400;
+			var popH = 400;
+			var windowW = window.outerWidth;
+			var windowH = window.outerHeight;
+			var windowX = window.screenX;
+			var windowY = window.screenY;
+			var popX = (windowW - popW)/2-50;
+			var popY = (windowH - popH)/2-50;
+			console.log("url="+url);
+			window.open(url, "", "width="+popW+", height="+popH+", left="+temp+", top=0, location=no");
+		} 
+		
+		// 포탈 공지사항 Cookie 가져오기
+	 	function getCookie(name){
+			var obj = name+"=";
+			var x=0;
+			while(x<=document.cookie.length){
+				var y=(x+obj.length);
+				if(document.cookie.substring(x,y)==obj){
+					if((endOfCookie=document.cookie.indexOf(":", y))==-1){
+						endOfCookie=document.cookie.length;
+					}
+					return unescape(document.cookie.substring(y, endOfCookie));
+				}
+				x=document.cookie.indexOf(" ", x) +1;
+				if(x==0){
+					break;
+				}
+			}
+			return "";
+		} 
+
+		
+
+	
+</script>
+
+	<title>K LEAGUE PORTAL</title>
+</head>
+<style>
+.ui-tooltip {
+    white-space: pre-line;
+}
+</style>
+<body>
+
+<div class="wrap">
+
+<form id="moveMenuForm" name="moveMenuForm" action="/main.do;jsessionid=492103F683CEA51DAAC5887271B74520" method="post"><input type='hidden' name='selectedMenuCd'>
+	<input type="hidden" name='no'>	
+</form><!-- 헤더 레이아웃 -->
+	
+	<script type="text/javascript" src="/js/common.js"></script>
+<script>
+var gwUseYn="";
+
+var boardMenuInfoJson = {};
+$(document).ready(function(){
+	$('.btn-user-closed').click(function(){
+		$('.mainHeigth01').removeClass('on');
+		$('.btn-user-open').addClass('on');
+		$.setCookie('gwInfoWindowOpen', 'N',{expire: '-1',path: '/'})
+		//쿠키값 추가(Y값걸정)
+	});
+
+	$('.btn-user-open').click(function(){
+		$('.mainHeigth01').addClass('on');
+		$('.btn-user-open').removeClass('on');
+		$.setCookie('gwInfoWindowOpen', 'Y',{expire: '-1',path: '/'})
+	});
+	
+	 // 사용자 정보 게시판
+	$('div.main-user-tabTree a').click(function(){
+		var tab_id = $(this).attr('data-tab');
+
+		$('div.main-user-tabTree a').removeClass('active');
+		$('.tab-content02').removeClass('current');
+
+		$(this).addClass('active');
+		$("#"+tab_id).addClass('current');
+	});
+	 
+	 //쿠키에 따른 분기처리
+ 	var windowGubun = $.getCookie('gwInfoWindowOpen');
+
+	if (gwUseYn=='Y' && windowGubun!='Y'){
+		$('.mainHeigth01').removeClass('on');
+		$('.btn-user-open').addClass('on');
+	}else{
+		$('.mainHeigth01').addClass('on');
+		$('.btn-user-open').removeClass('on');
+	}
+	 
+	$(document).on("click", ".btn-more-style", function(){
+		console.log("더보기 클릭");
+		if($(this).attr("data-menuCd")){
+			var menuCd = $(this).attr("data-menuCd");
+			
+			if(checkAuthByMenuId(menuCd)=='N'){
+				alert("접근 권한이 없습니다.");
+				return false;
+			}
+			moveMainFrame(menuCd);
+			
+		}else{
+			getSSOVal=function(menuId){
+				var obj = {};
+				$.ajax({
+					url : "/getSSOValWithActionUrlForBoard.do",
+					data:{
+						menuId:menuId
+					},
+					dataType:"json",
+					type:"POST",
+					async:false,
+					success:function(data){
+						if(data.result){
+							obj = data.result;
+						}else{
+							obj = {};
+						}
+					},
+					error:function(){
+						obj = {};
+					}
+				});
+				
+				return obj;
+			};
+			var menuId = $(this).attr("data-menuId");
+			var ssoObj = getSSOVal(menuId);
+			//console.log(ssoObj);
+			if(ssoObj.gwUseYn != 'Y'){
+				alert("사용 권한이 없습니다.");
+				return;
+			}
+			if(ssoObj.url){
+				var win = window.open('' , '_gwPop');
+				if($("#gwForm").length>=1){
+					$("#gwForm").remove();
+				}
+				
+				var html="<form method='post' name='gwForm' id='gwForm'>\n";
+				if(ssoObj.key){
+					html+="<input type='hidden' name='key' value='"+ssoObj.key+"'>\n";
+				}
+				if(ssoObj.value){
+					html+="<input type='hidden' name='value' value='"+ssoObj.value+"'>\n";
+				}
+				if(ssoObj.actionUrl){
+					html+="<input type='hidden' name='actionUrl' value='"+ssoObj.actionUrl+"'>\n";
+				}
+				html+="</form'>\n";
+				
+				$("body").append(html);
+				
+				$("#gwForm").attr("action", ssoObj.url);
+				$("#gwForm").attr("target", "_gwPop");
+				$("#gwForm").submit();
+				
+				win.focus();
+			}
+			
+			/* var hostAddr = '';
+			var tokenKey = '';
+			var tokenValue = '';
+			var gwUrl = '';
+			
+			var gwBoardMoreActionUrl = '';
+			
+			var menuId = $(this).attr("data-menuId");
+			
+			var boardRetVal = replaceAllVals(gwBoardMoreActionUrl, ["@menuId@"], [menuId]);
+		
+			//location.href = ssoUrl;
+			var win = window.open('' , '_gwPop');
+			if($("#gwForm").length>=1){
+				$("#gwForm").remove();
+			}
+
+			var html="<form method='post' name='gwForm' id='gwForm'>\n";
+			html+="<input type='hidden' name='key' value='"+tokenKey+"'/>\n";
+			html+="<input type='hidden' name='value' value='"+tokenValue+"'>\n";
+			html+="<input type='hidden' name='actionUrl' value='"+boardRetVal+"'>\n";
+			html+="</form'>\n";
+			
+			
+			$("body").append(html);
+			
+			$("#gwForm").attr("action", hostAddr+gwUrl);
+			$("#gwForm").attr("target", "_gwPop");
+			$("#gwForm").submit();
+			
+			win.focus();
+			
+			$("#gwForm").remove(); */
+		}
+		
+		
+	});
+	
+	$(document).on("click", ".showGwBoardDetail", function(){
+		getSSOVal=function(menuId, articleId){
+			var obj = {};
+			$.ajax({
+				url : "/getSSOValWithActionUrlForBoard.do",
+				data:{
+					menuId:menuId,
+					articleId:articleId
+				},
+				dataType:"json",
+				type:"POST",
+				async:false,
+				success:function(data){
+					if(data.result){
+						obj = data.result;
+					}else{
+						obj = {};
+					}
+				},
+				error:function(){
+					obj = {};
+				}
+			});
+			
+			return obj;
+		};
+		var menuId = $(this).attr("data-menuId");
+		var articleId = $(this).attr("data-articleId");
+		var ssoObj = getSSOVal(menuId, articleId);
+		//console.log(ssoObj);
+
+		if(ssoObj.gwUseYn != 'Y'){
+			alert("사용 권한이 없습니다.");
+			return;
+		}
+		if(ssoObj.url){
+			var win = window.open('' , '_gwPop');
+			if($("#gwForm").length>=1){
+				$("#gwForm").remove();
+			}
+			//console.log(ssoObj);
+			var html="<form method='post' name='gwForm' id='gwForm'>\n";
+			if(ssoObj.key){
+				html+="<input type='hidden' name='key' value='"+ssoObj.key+"'>\n";
+			}
+			if(ssoObj.value){
+				html+="<input type='hidden' name='value' value='"+ssoObj.value+"'>\n";
+			}
+			if(ssoObj.actionUrl){
+				html+="<input type='hidden' name='returnUrl' value='"+ssoObj.actionUrl+"'>\n";
+			}
+			html+="</form'>\n";
+			
+			$("body").append(html);
+			
+			$("#gwForm").attr("action", ssoObj.url);
+			$("#gwForm").attr("target", "_gwPop");
+			$("#gwForm").submit();
+			
+			win.focus();
+		}
+		/* var hostAddr = '';
+		var tokenKey = '';
+		var tokenValue = '';
+		var gwUrl = '';
+		
+		var gwBoardReturnUrl = '';
+		
+		var menuId = $(this).attr("data-menuId");
+		var articleId = $(this).attr("data-articleId");
+		
+		var boardRetVal = replaceAllVals(gwBoardReturnUrl, ["@menuId@","@articleId@"], [menuId, articleId]);
+		
+		//location.href = ssoUrl;
+		var win = window.open('' , '_gwPop');
+		if($("#gwForm").length>=1){
+			$("#gwForm").remove();
+		}
+		
+		var html="<form method='post' name='gwForm' id='gwForm'>\n";
+		html+="<input type='hidden' name='key' value='"+tokenKey+"'/>\n";
+		html+="<input type='hidden' name='value' value='"+tokenValue+"'>\n";
+		html+="<input type='hidden' name='returnUrl' value='"+boardRetVal+"'>\n";
+		html+="</form'>\n";
+		
+		$("body").append(html);
+		
+		$("#gwForm").attr("action", hostAddr+gwUrl);
+		$("#gwForm").attr("target", "_gwPop");
+		$("#gwForm").submit();
+		
+		win.focus();
+		
+		$("#gwForm").remove(); */
+		
+	});
+	
+	$(document).on("click", ".showYmgdBoardDetailTop", function(){
+		var menuCd = $(this).attr("data-menuCd");
+		
+		if(checkAuthByMenuId(menuCd)=='N'){
+			alert("접근 권한이 없습니다.");
+			return false;
+		}
+		
+		var cmsCd = $(this).attr("data-cmsCd");
+		var ntNo = $(this).attr("data-ntNo");
+		
+		if($("#ymgdBoardFrm").length<=1){
+			$("#ymgdBoardFrm").remove();
+		}
+		
+		var html="<form method='post' name='ymgdBoardFrm' id='ymgdBoardFrm'>\n";
+		html+="<input type='hidden' name='selectedMenuCd' value='"+menuCd+"'/>\n";
+		html+="<input type='hidden' name='cmsCd' value='"+cmsCd+"'>\n";
+		html+="<input type='hidden' name='ntNo' value='"+ntNo+"'>\n";
+		html+="</form'>\n";
+		
+		$("body").append(html);
+		
+		$("#ymgdBoardFrm").attr("action", "/mainFrame.do");
+		
+		$("#ymgdBoardFrm").submit();
+		
+		
+	});
+	
+	$(document).on("click", ".showGwBoardMore", function(){
+		//var tp = $(this).attr("data-tp");
+		
+		var menuCd = "";//viewInfoMapJson[tp].menuCd;
+		var menuId = $(this).attr("data-menuId"); //viewInfoMapJson[tp].menuId;
+		
+		$.each(boardMenuInfoJson, function(i, d) {
+			if(d.menuId == menuId) {
+				menuCd = d.menuCd;
+			}
+		});
+		
+		var html="<form name='tmpFrm' id='tmpFrm' method='post'>";
+			html+="<input type='hidden' name='selectedMenuCd' value='"+menuCd+"'>";
+			html+="<input type='hidden' name='menuId' value='" + menuId + "'>";
+			html+="</form>";
+			
+		$("body").append(html);
+
+		var forms = document.getElementById("tmpFrm");
+	
+		$("#tmpFrm").attr("method", "post").attr("action", "/mainFrame.do").submit();
+		
+	});
+	
+	/* $(document).on("click", ".showGwBoardDetail", function(){
+		//var tp = $(this).attr("data-tp");
+		
+		var menuCd = "";//viewInfoMapJson[tp].menuCd;
+		var menuId = $(this).attr("data-menuId"); //viewInfoMapJson[tp].menuId;
+		
+		$.each(boardMenuInfoJson, function(i, d) {
+			if(d.menuId == menuId) {
+				menuCd = d.menuCd;
+			}
+		});
+		
+		var articleId = $(this).attr("data-articleId");
+		
+		if($("#tmpFrm").length>=1){
+			$("#tmpFrm").remove();
+		}
+		
+		var html="<form name='tmpFrm' id='tmpFrm' method='post'>";
+			html+="<input type='hidden' name='selectedMenuCd' value='"+menuCd+"'>";
+			html+="<input type='hidden' name='menuId' value='" + menuId + "'>";
+			html+="<input type='hidden' name='articleId' value='" + articleId + "'>";
+			html+="</form>";
+			
+		$("body").append(html);
+
+		var forms = document.getElementById("tmpFrm");
+	
+		$("#tmpFrm").attr("method", "post").attr("action", "/mainFrame.do").submit();
+		
+	}); */
+	
+	$(document).on("click", ".atagChgUserInfo", function(){
+		openUserInfoTmp();
+		return false;
+	});
+});
+
+function logoutTmp()
+{
+	if(confirm("로그아웃 하시겠습니까?"))
+	{
+		location.replace("/user/service/logout.do");
+	}
+}
+
+function openUserInfoTmp()
+{
+	var openPopupTmp = function(url, title, width, height, scroll)
+	{	
+		var xPos = (window.screen.availWidth - width)/2;
+		var yPos = (window.screen.availHeight - height)/2;
+
+		var optionStr = 'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars='+scroll+',toolbar=no,resizable=no,copyhistory=no,width='+width+',height='+height+',left='+ xPos +',top='+ yPos+'\'';
+		
+		var win = window.open(url,title, optionStr);
+	
+		return win;
+	}
+	
+	var win = openPopupTmp ("/user/service/userInfoDetail.do", "pop_find_id", 920, 800, "yes");
+	
+	win.focus();
+}
+
+
+function moveGroupwareWithSSO()
+{
+	getSSOVal=function(){
+		var obj = {};
+		$.ajax({
+			url : "/getSSOVal.do",
+			dataType:"json",
+			type:"POST",
+			async:false,
+			success:function(data){
+				if(data.result){
+					obj = data.result;
+				}else{
+					obj = {};
+				}
+			},
+			error:function(){
+				obj = {};
+			}
+		});
+		
+		return obj;
+	};
+	
+	var ssoObj = getSSOVal();
+
+	if(ssoObj.gwUseYn != 'Y'){
+		alert("그룹웨어를 접근할 수 없습니다.");
+		return;
+	}
+	if(ssoObj.url){
+		var win = window.open('' , '_gwPop');
+		if($("#gwForm").length>=1){
+			$("#gwForm").remove();
+		}
+		
+		var html="<form method='post' name='gwForm' id='gwForm'>\n";
+		if(ssoObj.key){
+			html+="<input type='hidden' name='key' value='"+ssoObj.key+"'>\n";
+		}
+		if(ssoObj.value){
+			html+="<input type='hidden' name='value' value='"+ssoObj.value+"'>\n";
+		}
+		html+="</form'>\n";
+		
+		$("body").append(html);
+		
+		$("#gwForm").attr("action", ssoObj.url);
+		$("#gwForm").attr("target", "_gwPop");
+		$("#gwForm").submit();
+		
+		win.focus();
+		
+		$("#gwForm").remove();
+	}
+}
+
+function moveGroupwareWithSSOAndActionTp(actionTp)
+{
+	getSSOVal=function(actionTp1){
+		var obj = {};
+		$.ajax({
+			url : "/getSSOValWithActionUrl.do",
+			data:{actionTp:actionTp1},
+			dataType:"json",
+			type:"POST",
+			async:false,
+			success:function(data){
+				if(data.result){
+					obj = data.result;
+				}else{
+					obj = {};
+				}
+			},
+			error:function(){
+				obj = {};
+			}
+		});
+		
+		return obj;
+	};
+	
+	var ssoObj = getSSOVal(actionTp);
+
+	if(ssoObj.gwUseYn != 'Y'){
+		alert("그룹웨어를 접근할 수 없습니다.");
+		return;
+	}
+	if(ssoObj.url){
+		var win = window.open('' , '_gwPop');
+		if($("#gwForm").length>=1){
+			$("#gwForm").remove();
+		}
+		
+		var html="<form method='post' name='gwForm' id='gwForm'>\n";
+		if(ssoObj.key){
+			html+="<input type='hidden' name='key' value='"+ssoObj.key+"'>\n";
+		}
+		if(ssoObj.value){
+			html+="<input type='hidden' name='value' value='"+ssoObj.value+"'>\n";
+		}
+		if(ssoObj.actionUrl){
+			html+="<input type='hidden' name='actionUrl' value='"+ssoObj.actionUrl+"'>\n";
+		}
+		html+="</form'>\n";
+		
+		$("body").append(html);
+		
+		$("#gwForm").attr("action", ssoObj.url);
+		$("#gwForm").attr("target", "_gwPop");
+		$("#gwForm").submit();
+		
+		win.focus();
+		
+		$("#gwForm").remove();
+	}
+}
+</script>
+
+	<div class="header">
+		<div class="col-width">
+
+			<div class="headerLeft">
+
+				<div class="logo"><h1><a href="/mainFrame.do">K LEAGUE PORTAL</a></h1></div>
+				<div class="main-menu">
+
+					<ul>	
+</ul>
+
+				</div>
+				
+			</div>
+			
+			<div class="headerRight">
+				<div class="topBg"></div>
+				<ul class="top-ul">
+					<li class="ml20">
+						<span class="icon-top01 mr5"></span><a href="#" class="atagChgUserInfo"></a>
+							</li>
+					<li>
+						<span class="icon-top05 mr5"></span><a  href="javascript:void(0);" onclick="logoutTmp()">로그아웃</a>
+							</li>
+				</ul>
+				<div class="topBg-right"></div>
+				
+			</div>
+			
+		</div>
+	</div>
+	<!-- 차트 js -->
+	<script type="text/javascript" src="/resources/ibchart/highcharts/highcharts.js"></script>
+	<script type="text/javascript" src="/resources/ibchart/ibleaders.js"></script>
+	<script type="text/javascript" src="/resources/ibchart/ibchart.js"></script>
+	<script type="text/javascript" src="/resources/ibchart/ibchartinfo.js"></script>
+	
+	<!-- 로우스펜 -->
+	<script src="/resources/jquery.rowspanizer.js"></script>
+	<!-- Chart 투명도를 위한 Style -->
+	<style>
+		.highcharts-background {
+			fill:none;
+			stroke:none;
+		}
+	</style>
+	
+
+<script type="text/javascript" src="/js/common.js"></script>
+<script type="text/javascript">
+var seq = 3
+
+function fn_banPlayerPage() {
+	
+	var result = "";
+	if(seq == '1'){
+		result = checkAuthByMenuId("0050");
+	}else{
+		result = checkAuthByMenuId("0070");
+	}
+	
+	if(result=='N'){
+		alert("접근 권한이 없습니다.");
+		return;
+	}
+	
+	var forms = document.getElementById("moveMenuForm");
+
+	forms.method = 'POST';
+	forms.action = "/mainFrame.do";
+	if (seq=='1'){
+	forms.selectedMenuCd.value = "0050";
+	}else{
+		forms.selectedMenuCd.value = "0070";	
+	}
+	forms.submit();
+}
+
+function fn_crowdListPage() {
+
+// 코로나19로 무관중 경기이기 때문에 막아놈	
+ 	if(checkAuthByMenuId("0443")=='N'){
+		alert("접근 권한이 없습니다.");
+		return;
+	}
+	var forms = document.getElementById("moveMenuForm");
+
+	forms.method = 'POST';
+	forms.action = "/mainFrame.do";
+	forms.selectedMenuCd.value = "0443";
+
+	forms.submit(); 
+	
+	//alert("무관중 경기 진행중에는 제공되지 않습니다.");	
+}
+
+function fn_teamInfo(_meetSeq, _teamId) {
+	if(checkAuthByMenuId("0309")=='N'){
+		alert("접근 권한이 없습니다.");
+		return;
+	}
+	if($("#tmpFrm").length>=1){
+		$("#tmpFrm").remove();
+	}
+	
+	var html="<form name='tmpFrm' id='tmpFrm' method='post' commandName='MneuVO'>";
+		html+="<input type='hidden' name='selectedMenuCd' value='0309'>";
+		html+="<input type='hidden' name='selectYear' value='2026'>";
+		html+="<input type='hidden' name='selectMeet' value='" + _meetSeq + "'>";
+		html+="<input type='hidden' name='selectTeam' value='" + _teamId + "'>";
+		html+="</form>";
+		
+	$("body").append(html);
+
+	var forms = document.getElementById("tmpFrm");
+
+	forms.method = 'POST';
+	forms.action = "/mainFrame.do";
+
+	forms.submit();
+}
+
+function fn_playerInfo(_teamId, _playerId) {
+	if(checkAuthByMenuId("0308")=='N'){
+		alert("접근 권한이 없습니다.");
+		return;
+	}
+	if($("#tmpFrm").length>=1){
+		$("#tmpFrm").remove();
+	}
+	
+	var html="<form name='tmpFrm' id='tmpFrm' method='post' commandName='MneuVO'>";
+		html+="<input type='hidden' name='selectedMenuCd' value='0308'>";
+		html+="<input type='hidden' name='selectYear' value='2026'>";
+		html+="<input type='hidden' name='selectMeet' value='3'>";
+		html+="<input type='hidden' name='selectTeam' value='" + _teamId + "'>";
+		html+="<input type='hidden' name='selectPlayer' value='" + _playerId + "'>";
+		html+="</form>";
+		
+	$("body").append(html);
+
+	var forms = document.getElementById("tmpFrm");
+
+	forms.method = 'POST';
+	forms.action = "/mainFrame.do";
+
+	forms.submit();
+}
+
+function fn_broadcast() {
+	if(checkAuthByMenuId("0296")=='N'){
+		alert("접근 권한이 없습니다.");
+		return;
+	}
+	var forms = document.getElementById("moveMenuForm");
+
+	forms.method = 'POST';
+	forms.action = "/mainFrame.do";
+	forms.selectedMenuCd.value = "0296";
+
+	forms.submit();
+}
+
+	$(document).ready(function(){
+		
+		function rowspan(){
+			   $("#target-BanPlayer-table").rowspanizer({
+				    cols : [0,1],
+				    vertical_align: "middle"
+			   });
+		}
+		
+		fn_chartInit();
+		
+		/* fn_chartInitOfTeam(); */
+		
+		<!-- // 사용자 정보 열고 닫기 //-->
+		$('.btn-user-closed').click(function(){
+			$('.mainHeigth01').removeClass('on');
+			$('.btn-user-open').addClass('on');
+		});
+		
+		$('.btn-user-open').click(function(){
+			$('.mainHeigth01').addClass('on');
+			$('.btn-user-open').removeClass('on');
+		});
+		
+		<!-- // 사용자 정보 게시판 탭 //-->
+		$('div.main-user-tabTree a').click(function(){
+			var tab_id = $(this).attr('data-tab');
+
+			$('div.main-user-tabTree a').removeClass('active');
+			$('.tab-content02').removeClass('current');
+
+			$(this).addClass('active');
+			$("#"+tab_id).addClass('current');
+		});
+		
+		/* <!-- // 메인 경기 열고 닫기 //-->
+		$(".icon-btnHid").click(function(){
+			gfn_openTodayGamesPopup();
+		});
+		
+		<!-- // 도움말 Popup 호출 //-->
+		$(".icon-btnHelp").click(function(){
+			gfn_openKleagueHelpPopup();
+		}); */
+		
+		
+		// 클럽별 관중 Popup 호출
+		$("#btnTeamCrowd").click(function(){
+			var year=2026
+			var seq=3
+			gfn_openTeamCrowdPopup(year,seq);
+		});
+		
+		// 오늘의 경기 Popup 호출
+ 		$("#btnTodaysMatch").click(function(){
+			gfn_openTodayGamesPopup();
+			
+		});
+		
+		// 경기도움말 Popup 호출
+		$("#btnBumRye").click(function(){
+			gfn_openKleagueHelpPopup();
+		});
+		
+		//사이트맵
+		$("#btnSitemap").click(function(){
+			var openPopupTmp = function(url, title, width, height, scroll){	
+				var xPos = (window.screen.availWidth - width)/2;
+				var yPos = (window.screen.availHeight - height)/2;
+
+				var win = window.open(url,title,'toolbar=no,location=no,directories=no,status=no,menubar=no,scrollbars='+scroll+',toolbar=no,resizable=no,copyhistory=no,width='+width+',height='+height+',left='+ xPos +',top='+ yPos+'\'');
+				return win;
+			}
+			var win = openPopupTmp ("/sitemap/sitemap.do?selectedMenuCd=0000", "pop_sitemap", 1000, 720, "yes");
+			win.focus();
+		});
+		
+		<!-- // 푸터 탭 //-->
+		$('ul.main-tab-team li').click(function(){
+			var tab_id = $(this).attr('data-tab');
+
+			$('ul.main-tab-team li').removeClass('active');
+			$('.tab-emblem').removeClass('current');
+
+			$(this).addClass('active');
+			$("#"+tab_id).addClass('current');
+		});
+		
+		rowspan();
+
+		/* 관중 버튼 */
+	/* 	$('ul.main-tab-crowd li').click(function(){
+			var tab_id = $(this).attr('data-tab');
+
+			$('ul.main-tab-crowd li').removeClass('active');
+			$('.crowdChartDiv').removeClass('current');
+
+			$(this).addClass('active');
+			$("#"+tab_id).addClass('current');
+		 }); */
+
+		
+	});
+	
+	// 메인화면 Reload
+/* 	function fn_mainReload(leagueId) { 
+		this.location = "/mainFrame.do?leagueId=" + leagueId;
+	} */
+	
+	function fn_realTimeRank(leagueId){
+		console.log("leagueId="+leagueId);
+		if(leagueId==2){
+			this.location = "/mainFrame.do?selectedMenuCd=0041";
+		}
+		if(leagueId==3){
+			this.location = "/mainFrame.do?selectedMenuCd=0061";
+		}
+	}
+	
+
+	<!-- //경기속보 Banner 관련 //-->
+	var arrTodayNews = ;
+	
+	// 경기속보 Banner Index 및 초기설정
+	var todayNewsIndex = 0; 
+	
+	// 경기속보 Banner
+	function todayNewsChange() { 
+		if(todayNewsIndex < arrTodayNews.length - 1) 
+			todayNewsIndex++; 
+		else 
+			todayNewsIndex = 0; 
+		
+		document.all.todayNewsArea.innerHTML = "<p>" + arrTodayNews[todayNewsIndex].news + "</p>";
+	}
+	
+
+	if(arrTodayNews.length > 0) {
+		// 경기속보 Banner 변경시간 설정
+		setInterval("todayNewsChange()", 3000);
+	}
+	
+	function refreshScoreInfo(meetYear, meetSeq, gameId){
+		var paramObj = {
+			meetYear:meetYear,
+			meetSeq:meetSeq,
+			gameId:gameId
+		}
+		gfn_transaction({
+			url : "/data/matc/scoreInfoForMain.do",
+			dataType:"html",
+			data:paramObj,
+			type:"POST",
+			async:false,
+			data:paramObj,
+			success:function(data){
+				$("#divScoreInfo").html(data);
+			}
+		});
+	}
+	
+	function refreshMatchPlayerPosInfo(meetYear, meetSeq, gameId, homeTeamId, awayTeamId){
+		var paramObj = {
+			meetYear:meetYear,
+			meetSeq:meetSeq,
+			gameId:gameId,
+			homeTeam:homeTeamId,
+			awayTeam:awayTeamId,
+		}
+		gfn_transaction({
+			url : "/data/matc/matchPlayerPosInfo.do",
+			dataType:"html",
+			type:"POST",
+			async:false,
+			data:paramObj,
+			success:function(data){
+				$("#divMatchPlayerPosInfo").addClass("main-soccer-groundBG");
+				$("#divMatchPlayerPosInfo").html(data);
+			}
+		});
+	}
+	
+	//종료되지 않은 경기에 대해서 각 Team 정보 조회
+	function fn_searchMatchChartTop(mainMeetYear, mainMeetSeq, mainGameId, homeTeam, awayTeam) {
+		var paramObj = {
+			meetYear:mainMeetYear,
+			meetSeq:mainMeetSeq,
+			gameId:mainGameId
+		}
+		gfn_transaction({
+			url : "/data/matc/matchChartTop.do",
+			dataType:"html",
+			data:paramObj,
+			type:"POST",
+			async:false,
+			success:function(data){
+				$("#divScoreInfo").html(data);
+			}
+		});
+	}
+	
+	//종료되지 않은 경기에 대해서 각 Team 정보 조회
+	function fn_searchMatchChart(meetYear, meetSeq, gameId, homeTeamId, awayTeamId){
+		
+		var paramObj = {
+			meetYear:meetYear,
+			meetSeq:meetSeq,
+			gameId:gameId,
+			homeTeam:homeTeamId,
+			awayTeam:awayTeamId,
+		}
+		gfn_transaction({
+			url : "/data/matc/matchChart.do",
+			dataType:"html",
+			type:"POST",
+			async:false,
+			data:paramObj,
+			success:function(data){
+				$("#divMatchPlayerPosInfo").removeClass("main-soccer-groundBG");
+				$("#divMatchPlayerPosInfo").html(data);
+			}
+		});
+	}
+	
+	//관중추이 Column챠트
+	function fn_chartInit() {
+		var crowdList=[];
+		var dsCategory = [];
+		var dsFree = [];
+		var dsCharge = [];
+
+		var cntRound = 0;
+		var freeSum = 0;
+		var freeAvg = 0;
+		var chargeSum = 0;
+		var chargeAvg = 0;
+		
+		$.each(crowdList, function(i, d) {
+			//평균관중을 구하기 위함.
+			cntRound++;
+			freeSum += parseInt(d.freeSum);
+			chargeSum += parseInt(d.chargeSum);
+			
+			dsCategory.push(d.roundId);
+			dsFree.push({name:d.roundId,y:parseInt(d.freeSum)});
+			dsCharge.push({name:d.roundId,y:parseInt(d.chargeSum)});
+		});
+		
+		freeAvg = parseInt(freeSum/cntRound);
+		chargeAvg = parseInt(chargeSum/cntRound);
+		
+		// 챠트 객체 생성
+		createIBChart("crowdChart", "crowdChart", {
+			width : "300px",
+			height : "280px"
+		});
+		
+		// 챠트 구성 옵션 설정
+		crowdChart.setOptions({
+			chart : {
+		        zoomType: "x",
+				borderWidth : 0
+			},
+			plotOptions : {
+				column : {
+					stacking : "normal"
+				}
+			},
+			title : {
+				visible :false
+			},
+			xAxis : {
+				categories : dsCategory
+			},
+			yAxis : {
+				plotLines : [{
+					value : chargeAvg,
+					width : 2,
+					color : "#FF8C00",
+					label : {
+						text : "평균 : " + $.commaSet(chargeAvg),
+						align : "center"
+					}
+				}],
+				title : "",
+				visible :true
+			},
+			legend : {
+				enabled : false
+			},
+			tooltip : {
+				headerFormat : "",
+				pointFormat :"<span class='viewpoint-chart-datalabel'>{series.name} : {point.y}</span>",
+				useHTML : true,
+				backgroundColor: "#fff"
+			},
+			series : [{
+				name : "관중",
+				type : "line",
+				data : dsCharge,
+				color : "rgba(252,13,27,1)"
+			}
+			]
+		}, {
+		  	append : true,
+			redraw : true
+		});
+	}
+	
+	//관중추이 Column챠트
+	/* function fn_chartInitOfTeam() {
+		var crowdList=;
+		var dsCategory = [];
+		var dsFree = [];
+		var dsCharge = [];
+		var dsChargeSum=[];
+		
+		var cntRound = 0;
+		var freeSum = 0;
+		var freeAvg = 0;
+		var chargeSum = 0;
+		var chargeAvg = 0;
+		
+		$.each(crowdList, function(i, d) {
+			//평균관중을 구하기 위함.
+			cntRound++;
+			freeSum += parseInt(d.freeSum);
+			chargeSum += parseInt(d.chargeSum);
+			
+			dsCategory.push(d.teamName);
+			dsFree.push({name:d.teamName,y:parseInt(d.freeSum)});
+			dsCharge.push({name:d.teamName,y:parseInt(d.chargeSum)});
+			dsChargeSum.push({name:d.teamName,y:parseInt(d.chargeSum2)});
+		});
+		
+		freeAvg = parseInt(freeSum/cntRound);
+		chargeAvg = parseInt(chargeSum/cntRound);
+		
+		// 챠트 객체 생성
+		createIBChart("crowdChart2", "crowdChart2", {
+			width : "300px",
+			height : "280px"
+		});
+		
+		// 챠트 구성 옵션 설정
+		crowdChart2.setOptions({
+			chart : {
+		        zoomType: "x",
+				borderWidth : 0
+			},
+			plotOptions : {
+				column : {
+					stacking : "normal"
+				}
+			},
+			title : {
+				visible :false
+			},
+			xAxis : {
+				categories : dsCategory
+			},
+			yAxis : {
+				plotLines : [{
+					value : chargeAvg,
+					width : 2,
+					color : "#FF8C00",
+					label : {
+						text : "평균 : " + $.commaSet(chargeAvg),
+						align : "center"
+					}
+				}],
+				title : "",
+				visible :true
+			},
+			legend : {
+				enabled : false
+			},
+			tooltip : {
+				headerFormat : "",
+				pointFormat :"<span class='viewpoint-chart-datalabel'>{series.name} : {point.y}</span>",
+				useHTML : true,
+				backgroundColor: "#fff"
+			},
+			series : [{
+				name : "관중",
+				type : "line",
+				data : dsCharge,
+				color : "rgba(252,13,27,1)"
+			},{
+				name : "관중합",
+				data : dsChargeSum,
+				color : "rgba(13, 84, 139, 1)"
+			}
+			]
+		}, {
+		  	append : true,
+			redraw : true
+		});
+	} */
+</script>
+
+	<!-- 오늘의 경기 표출 -->
+ 	<!-- // TOP 텍스트&오늘의 경기 // -->
+	<div class="headtext">
+		<div class="col-width">
+			<div class="headtextLeft">
+				<div class="today-calendar">
+				<!-- <select class="main-select-control select-control-main">
+						<option value="1" selected>1라운드</option>
+						<option value="2">2라운드</option>
+						<option value="3">3라운드</option>
+						<option value="4">4라운드</option>
+						<option value="5">5라운드</option>
+						<option value="6">6라운드</option>
+					</select> -->
+				</div>
+			</div>
+			<div id="todayNewsArea" class="headtextCenter">
+				<p></p>
+			</div>
+			<div class="headtextRight">
+				<!-- <div class="today-game taC">
+					<span class="img-txtToday vaM">오늘의 경기</span>
+					<a class="icon-btnHid ml10"></a>
+					<a class="icon-btnHelp ml10"></a>
+				</div> -->
+				<!-- 클럽별 관중 팝업 추가 2018 10 18 주환철 -->
+				<div class="headtextRight-box">
+					<a href="#" id="btnTeamCrowd">
+						<div class="headtextRight-txt">
+							클럽별 관중
+						</div>
+						<div class="headtextRight-btn">
+							<div class="icon-btnhead"></div>
+						</div>	
+					</a>
+				</div>
+				
+				<div class="headtextRight-device">						
+				</div>
+				<!-- 여기까지 -->
+				<div class="headtextRight-box">
+					<a href="#" id="btnTodaysMatch">
+						<div class="headtextRight-txt">
+							오늘의 경기
+						</div>
+						<div class="headtextRight-btn">
+							<div class="icon-btnhead"></div>
+						</div>	
+					</a>
+				</div>
+				
+				<div class="headtextRight-device">						
+				</div>
+				
+				<div class="headtextRight-box">
+					<a href="#" id="btnBumRye">
+						<div class="headtextRight-txt">
+							범례
+						</div>
+						<div class="headtextRight-btn">
+							<div class="icon-btnhead"></div>
+						</div>	
+					</a>
+				</div>
+				
+				<div class="headtextRight-device">						
+				</div>
+				<div class="headtextRight-box">
+					<a href="#" id="btnSitemap">
+						<div class="headtextRight-txt">
+							사이트맵
+						</div>
+						<div class="headtextRight-btn">
+							<div class="icon-btnhead"></div>
+						</div>	
+					</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	
+	
+	<!-- 슬라이드 js -->
+	<script src="/js/jquery.als-1.7.js"></script>
+	<script src="/js/jquery.als-1.7.min.js"></script>
+	<link rel="stylesheet" type="text/css" media="screen" href="/css/portal/als_demo.css" />
+	
+<script type="text/javascript">
+var jsondata = [{"NOW_ROUND_ID":"2","STR_ROUND_ID":"1"}];
+
+var leagueCode = "";
+var poLeague = "4"
+
+/* var meetSeq =  */
+var roundIndex = jsondata[0].STR_ROUND_ID;
+var roundnum = jsondata[0].NOW_ROUND_ID;
+var selMeetYear;
+var selMeetSeq;
+var selGameId;
+
+$(document).ready(function(){
+	
+	var _gameViewCnt = 6;
+	if(leagueCode=='3') {
+		_gameViewCnt = 5;
+	}if(poLeague=='4') {
+		_gameViewCnt = 2;
+	}
+	
+	roundIndex= (roundIndex-1) * _gameViewCnt;
+	
+	$("#my-als-list").als({
+		visible_items: _gameViewCnt,
+		scrolling_items: _gameViewCnt,
+		orientation: "horizontal",
+		circular: "no",
+		autoscroll: "no",
+		easing: "linear",
+		direction: "right",
+		start_from: roundIndex
+	});
+	
+	$("#roundText").text(roundnum)
+	
+	$("#listId li").off("click");
+	$("#listId li").on("click", function(){
+		console.log("클릭이벤트")
+		
+		// 1. 화면에서 값 가져오기
+		var data_index =$(this).attr("data-index"); 
+		var mainMeetYear = $("#mainMeetYear_"+data_index).val();
+		var mainMeetSeq = $("#mainMeetSeq_"+data_index).val();
+		var mainGameId = $("#mainGameId_"+data_index).val();
+		var homeTeam = $("#homeTeam_"+data_index).val();
+		var awayTeam = $("#awayTeam_"+data_index).val();
+		var gameFinishFg = $("#gameFinishFg_"+data_index).val();
+		
+		// 값이 없으면 서버로 가지 말고 여기서 멈춤
+	    if (!mainMeetYear || !mainMeetSeq || !mainGameId) {
+	        console.log("데이터가 없는 슬라이드(빈칸)입니다. 서버 요청을 하지 않습니다.");
+	        return; // 함수 강제 종료
+	    }
+		
+		selMeetYear = mainMeetYear;
+		selMeetSeq = mainMeetSeq;
+		selGameId = mainGameId;
+		
+		$("#listId li").removeClass("active");
+		$(this).addClass("active");
+		
+		/* var selectMenuCd = $("#selectMenuCd_"+data_index).val(); */
+		
+		//경기종료일 경우(Flag=Y)에만 포메이션 정보를 보도록 하고, 그렇지 않을 경우 Team분석 Chart를 보여주도록 함.
+		if(gameFinishFg == "Y") {
+			refreshScoreInfo(mainMeetYear, mainMeetSeq, mainGameId);
+			refreshMatchPlayerPosInfo(mainMeetYear, mainMeetSeq, mainGameId, homeTeam, awayTeam);
+		} else {
+			fn_searchMatchChartTop(mainMeetYear, mainMeetSeq, mainGameId, homeTeam, awayTeam);
+			fn_searchMatchChart(mainMeetYear, mainMeetSeq, mainGameId, homeTeam, awayTeam);
+		}
+		
+		/* alert(mainMeetYear+","+mainMeetSeq+","+mainGameId+","+selectMenuCd) */
+		/* 	if($("#tmpFrm").length>=1){
+			$("#tmpFrm").remove();
+		}
+			var html="<form name='tmpFrm' id='tmpFrm' method='post'>";
+			html+="<input type='hidden' name='mainMeetYear' value='"+mainMeetYear+"'/>";
+			html+="<input type='hidden' name='mainMeetSeq' value='"+mainMeetSeq+"'/>";
+			html+="<input type='hidden' name='mainGameId' value='"+mainGameId+"'/>";
+			html+="<input type='hidden' name='selectedMenuCd' value='"+selectMenuCd+"'/>";
+			html+="</form>";
+			$("body").append(html);
+		
+		$("#tmpFrm").attr("action", "/mainFrame.do");
+		$("#tmpFrm").submit(); */
+	});
+	
+	var _bInit = true;
+	$("#listId li").each(function (){
+		if($(this).hasClass("active")) {
+			_bInit = false;
+		}
+	});
+	
+	if(_bInit) {
+		fn_init();
+	}
+});	
+
+function fn_mainSlideReload(leagueId){
+	this.location = "/mainFrame.do?leagueId=" + leagueId;
+}
+
+
+function fn_init() {
+	$("#listId li").each(function (){
+		if($(this).attr("data-index") == roundIndex) {
+			console.log("roundIndex="+roundIndex)
+			console.log("listId li="+$("#listId li").val())
+		}
+	});
+	
+	$("#listId li").each(function (){
+		if($(this).attr("data-index") == roundIndex) {
+			console.log("여기")
+			$(this).trigger("click");
+		}
+	});
+}
+
+function minusRound() {
+	
+	roundnum = parseInt(roundnum,10)-1
+	$("#roundText").text("")
+	$("#roundText").text(roundnum)
+}
+
+function plusRound() {
+	
+	roundnum = parseInt(roundnum,10)+1
+	$("#roundText").text("")
+	$("#roundText").text(roundnum)
+}
+
+function fn_PoList(meetYear, meetSeq) {
+
+	console.log("1. 년도"+meetYear)
+	console.log("2. 번호"+meetSeq)
+	
+	var paramObj = {
+			meetYear:meetYear,
+			meetSeq:meetSeq
+		}
+	
+		gfn_transaction({
+			url : "/main/slide/mainSlide.do",
+			dataType:"html",
+			data:paramObj,
+			type:"POST",
+			async:false,
+			success:function(data){
+				$("#mainSlideDiv").html(data);
+			}
+		});
+}
+
+</script>
+
+	<div id ="mainSlideDiv" class="main-rolling-game">
+		<div class="col-width">
+			<div class="main-rolling-game-left flL">
+				<div class="main-rolling-game-tab mt10">
+					<ul>
+						<li class="main-rolling-game-show01">
+							<a href="#" class="" onclick="javascript:fn_mainSlideReload('2');">	
+							</a>
+						</li>
+						<li class="main-rolling-game-show02">
+							<a href="#" class="" onclick="javascript:fn_mainSlideReload('3');">
+							</a>
+						</li>
+						<li id="poSlide" class="main-rolling-game-show03">
+							<a href="#" class="current active" onclick="javascript:fn_PoList('2026','3');">
+							</a> 
+						</li>
+					</ul>
+				</div>
+			</div>
+			
+			<div class="main-rolling-game-center flL">
+				<!-- // 리그1 // -->
+				<div id="tab03-1" class="main-rolling-game-area main-rollingTab current ">
+					 <div class="als-container " id="my-als-list">
+						  <div class="als-viewport">
+    						<ul id="listId" class="als-wrapper main-rolling-game-box">
+    							<li class="als-item " data-index="0" title="서울E vs 광주&#10;COUPANGPLAY(생)&#013;ENA SPORTS(생)">
+								      <input type="hidden" name="mainMeetYear" id ="mainMeetYear_0" value="2026"/>
+								      <input type="hidden" name="mainMeetSeq" id ="mainMeetSeq_0" value="3"/>
+								      <input type="hidden" name="mainGameId" id ="mainGameId_0" value="1"/>
+								      <input type="hidden" name="homeTeam" id ="homeTeam_0" value="K31"/>
+								      <input type="hidden" name="awayTeam" id ="awayTeam_0" value="K22"/>
+								      <input type="hidden" name="gameFinishFg" id ="gameFinishFg_0" value="Y"/>
+								      
+								      <div class="main-rolling-game-topTxt">
+										2026/12/09</div>
+									<div class="main-rolling-game-score">
+									<div class="main-rolling-game-score-box">
+										<img src="/images/portal/img-emble-k31-sm.png" class="img-emble-reSize-36" title="서울E">
+									</div>
+									<div class="main-rolling-game-score-box mr20 ml20">
+										<span>1:1</span>									
+											</div>
+									<div class="main-rolling-game-score-box">
+										<img src="/images/portal/img-emble-k22-sm.png" class="img-emble-reSize-36" title="광주">
+									</div>
+									</div>
+									<div class="main-rolling-game-middleTxt">
+										목동 종합</div>
+									<div class="main-rolling-game-bottomTxt">
+										19:00</div>
+									</li>
+									<li class="als-item " data-index="1" title="광주 vs 서울E&#10;COUPANGPLAY(생)&#013;JTBC SPORTS(생)&#013;KBS2(생)">
+								      <input type="hidden" name="mainMeetYear" id ="mainMeetYear_1" value="2026"/>
+								      <input type="hidden" name="mainMeetSeq" id ="mainMeetSeq_1" value="3"/>
+								      <input type="hidden" name="mainGameId" id ="mainGameId_1" value="2"/>
+								      <input type="hidden" name="homeTeam" id ="homeTeam_1" value="K22"/>
+								      <input type="hidden" name="awayTeam" id ="awayTeam_1" value="K31"/>
+								      <input type="hidden" name="gameFinishFg" id ="gameFinishFg_1" value="Y"/>
+								      
+								      <div class="main-rolling-game-topTxt">
+										2026/12/12</div>
+									<div class="main-rolling-game-score">
+									<div class="main-rolling-game-score-box">
+										<img src="/images/portal/img-emble-k22-sm.png" class="img-emble-reSize-36" title="광주">
+									</div>
+									<div class="main-rolling-game-score-box mr20 ml20">
+										<span>2:1</span>									
+											</div>
+									<div class="main-rolling-game-score-box">
+										<img src="/images/portal/img-emble-k31-sm.png" class="img-emble-reSize-36" title="서울E">
+									</div>
+									</div>
+									<div class="main-rolling-game-middleTxt">
+										광주 월드컵</div>
+									<div class="main-rolling-game-bottomTxt">
+										14:00</div>
+									</li>
+									<!-- style="display:none" -->
+									<li class="als-item " data-index="" style="display:none" >
+										<div class="main-rolling-game-topTxt">
+									</div>
+									<div class="main-rolling-game-score">
+									<div class="main-rolling-game-score-box">
+										
+									</div>
+									<div class="main-rolling-game-score-box mr20 ml20">
+										<span></span>									
+									</div>
+									<div class="main-rolling-game-score-box">
+										
+									</div>
+									</div>
+									<div class="main-rolling-game-middleTxt">
+										
+									</div>
+									<div class="main-rolling-game-bottomTxt">
+										
+									</div>
+									</li>
+									<!-- style="display:none" -->
+									<li class="als-item " data-index="" style="display:none" >
+										<div class="main-rolling-game-topTxt">
+									</div>
+									<div class="main-rolling-game-score">
+									<div class="main-rolling-game-score-box">
+										
+									</div>
+									<div class="main-rolling-game-score-box mr20 ml20">
+										<span></span>									
+									</div>
+									<div class="main-rolling-game-score-box">
+										
+									</div>
+									</div>
+									<div class="main-rolling-game-middleTxt">
+										
+									</div>
+									<div class="main-rolling-game-bottomTxt">
+										
+									</div>
+									</li>
+									<!-- style="display:none" -->
+									<li class="als-item " data-index="" style="display:none" >
+										<div class="main-rolling-game-topTxt">
+									</div>
+									<div class="main-rolling-game-score">
+									<div class="main-rolling-game-score-box">
+										
+									</div>
+									<div class="main-rolling-game-score-box mr20 ml20">
+										<span></span>									
+									</div>
+									<div class="main-rolling-game-score-box">
+										
+									</div>
+									</div>
+									<div class="main-rolling-game-middleTxt">
+										
+									</div>
+									<div class="main-rolling-game-bottomTxt">
+										
+									</div>
+									</li>
+									<!-- style="display:none" -->
+									<li class="als-item " data-index="" style="display:none" >
+										<div class="main-rolling-game-topTxt">
+									</div>
+									<div class="main-rolling-game-score">
+									<div class="main-rolling-game-score-box">
+										
+									</div>
+									<div class="main-rolling-game-score-box mr20 ml20">
+										<span></span>									
+									</div>
+									<div class="main-rolling-game-score-box">
+										
+									</div>
+									</div>
+									<div class="main-rolling-game-middleTxt">
+										
+									</div>
+									<div class="main-rolling-game-bottomTxt">
+										
+									</div>
+									</li>
+									</ul> 
+  						</div>
+
+  						  <div class="main-rolling-game-right flR">
+  						 	<div class="main-rolling-game-btn">
+  								<span class="als-prev main-rolling-game-btnLeft" onclick="minusRound()"><img src="/images/portal/icon-main-rolling-left.png" alt="prev" title="previous" /></span>
+  								<span class="als-next main-rolling-game-btnRight" onclick="plusRound()"><img src="/images/portal/icon-main-rolling-right.png" alt="next" title="next"/></span> <!-- "next" button -->
+  							</div>
+  						 </div>
+					</div> 
+				</div>
+			</div>
+			<!--  <div class="main-rolling-game-right flL">
+				<div class="main-rolling-game-btn">
+					<span class="main-rolling-game-btnLeft">
+						<img src="/images/portal/icon-main-rolling-left.png">
+					</span>
+					<span class="main-rolling-game-btnRight">
+						<img src="/images/portal/icon-main-rolling-right.png">
+					</span>
+				</div>
+			</div> -->
+		</div>
+	</div><!-- // TOP 비쥬얼 이미지 // -->	
+	<div class="main-soccer-position-bg">
+		<div class="col-width">
+			<div class="main-soccer-position-top">
+				
+				<div id="divScoreInfo">
+</div>
+			</div>
+			<div class="" id="divMatchPlayerPosInfo">
+<!-- 축구장 시작 -->
+<!-- 축구장 끝-->			
+			</div>
+		</div>
+		<div class="image-bgWhite-main">
+		</div>
+	</div>
+	
+	<!-- // TOP 비쥬얼 이미지 숨겼을 경우// -->
+	<div class="headbgimage-main">
+		<div class="main-img-bg01">
+			<div class="image-bgWhite">
+			</div>
+		</div>
+	</div>
+	
+	<!-- // 메인 컨텐츠 // -->
+	<div class="mainHeigth02">
+		
+		
+		<DIV id="leagueRankLayer" class="">
+		<!-- Main 리그Rank Start -->
+		
+			<script type="text/javascript" src="/js/common.js"></script>
+<script type="text/javascript">
+	$(function(){
+		
+	});
+	
+	$(document).ready(function(){
+		
+	});
+	
+	/* 리그순위표 Div Handler */
+	function fn_leagueRankHandler(teamId) {
+		$("#selectTeamId").val(teamId);
+		fn_searchLeagueRank();
+	}
+	
+	/* 조회 Function */
+	function fn_searchLeagueRank(){
+		var serialize = $("#searchLeagueRank").serialize();
+				
+		gfn_transaction({
+			url : "/main/schedule/leagueRank.do",
+			dataType:"html",
+			type:"POST",
+			async:false,
+			data:serialize,
+			success:function(data){
+				$("#leagueRankLayer").html(data);
+				//document.getElementById("contentsLayer").innerHTML = data;
+			}
+		});
+	}
+	
+	function fn_mainReload(leagueId){
+		this.location = "/mainFrame.do?leagueId="+leagueId;
+	}
+		
+</script>
+<form id="searchLeagueRank" name="searchLeagueRank" action="/main.do;jsessionid=492103F683CEA51DAAC5887271B74520" method="post"><input id="selectLeagueId" name="selectLeagueId" type="hidden" value=""/><input id="selectTeamId" name="selectTeamId" type="hidden" value=""/></form><div class="col-width height-100p">
+			<span class="mainHeigth02-01"><img src="/images/portal/main02-01.png"></span>
+			<div class="main-box-content-left">
+				<div class="main-box-sub01 flL mr10">
+					<div class="main-box-sub-title">
+						<h3>팀순위표</h3>
+						<ul class="main-tab-league">
+							<li class="" data-tab="tab02-1" onclick="javascript:fn_mainReload('2');">
+								K리그 1
+							</li>
+							<li class="" data-tab="tab02-2" onclick="javascript:fn_mainReload('3');">
+								K리그 2
+							</li>
+							<li onclick="javascript:parent.fn_realTimeRank('');"><span class="fs13 bold gray flR icon-more-arrow">실시간</span></li>
+						</ul>
+					</div>
+					<table class="main-team-table">
+						<thead>
+							<tr>
+								<td width="5px"></td>
+								<td width="30px">순위</td>
+								<td width="auto">구단</td>
+								<td width="35px">경기</td>
+								<td width="35px">승점</td>
+								<td width="35px">승</td>
+								<td width="35px">무</td>
+								<td width="35px">패</td>
+								<td width="35px">득점</td>
+								<td width="35px">실점</td>
+								<td width="35px">득실</td>
+								<td width="5px"></td>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td></td>
+								<td colspan="10" align="center">데이터가 존재하지 않습니다.</td>
+								<td></td>
+							</tr>
+								</tbody>
+					</table>
+				</div>
+				<div class="main-box-sub02 flL mr10">
+					<span class="main-emblem-position">
+						<img src="/images/portal/img-emble-.png" class="img-emble-reSize-120" alt="">
+					</span>
+					<div class="main-box-user-left">
+						<div class="main-box-userInfoleft cursorPointer" onclick="javascript:fn_playerInfo('', '');">
+							<img src="/common/playerPhotoById.do?playerId=&recYn=Y" onerror="this.src='/images/portal/img-main-user-noprofil.png'">
+						</div>
+						<div class="main-box-userBottomleft" title="득점:  - 경기당:  - 출전경기수: ">
+							<span class="main-box-user-txt border-bottom-ccc">팀 득점 1위</span>
+							<span class="main-box-user-txt02"></span>
+							<span class="main-box-user-txt02"> /  / </span>
+						</div>
+					</div>
+					<div class="main-box-user-right">
+						<div class="main-box-userInforight cursorPointer" onclick="javascript:fn_playerInfo('', '');">
+							<img src="/common/playerPhotoById.do?playerId=&recYn=Y" onerror="this.src='/images/portal/img-main-user-noprofil.png'">
+						</div>
+						<div class="main-box-userBottomright" title="도움:  - 경기당:  - 출전경기수: ">
+							<span class="main-box-user-txt border-bottom-ccc">팀 도움 1위</span>
+							<span class="main-box-user-txt02"></span>
+							<span class="main-box-user-txt02"> /  / </span>
+						</div>
+					</div>
+					<div class="main-box-shuting">
+						<div class="main-box-shuting-subLine">
+								<div class="main-box-shuting-subLine03" title="득점/경기">
+									<span class="main-position-goal"><img src="/images/portal/img-shuting-goal.png"></span>
+									<span class="main-box-shuting-txt05">위</span>
+									<span class="main-box-shuting-txt03"></span>
+									<span class="main-box-shuting-color02">득점</span>
+								</div>
+							</div>
+							<div class="main-box-shuting-suboutLine">
+								<div class="main-box-shuting-subLine02" title="점유율/경기">
+									<span class="main-box-shuting-txt05">위</span>
+									<span class="main-box-shuting-txt01"></span>
+									<span class="main-box-shuting-txtSmall">%</span>
+									<span class="main-box-shuting-color02">점유율</span>
+								</div>
+							</div>
+							<div class="main-box-shuting-suboutLine">
+								<div class="main-box-shuting-subLine02" title="패스/경기(성공)">
+									<span class="main-box-shuting-txt05">위</span>
+									<span class="main-box-shuting-txt02"></span>
+									<span class="main-box-shuting-color02">패스</span>
+								</div>
+							</div>
+							<div class="main-box-shuting-suboutLine">
+								<div class="main-box-shuting-subLine02" title="슈팅/경기">
+									<span class="main-box-shuting-txt05">위</span>
+									<span class="main-box-shuting-txt02"></span>
+									<span class="main-box-shuting-color02">슈팅</span>
+								</div>
+							</div>
+							<div class="main-box-shuting-suboutLine">
+								<div class="main-box-shuting-subLine02" title="태클/경기(성공)">
+									<span class="main-box-shuting-txt05">위</span>
+									<span class="main-box-shuting-txt02"></span>
+									<span class="main-box-shuting-color02">태클</span>
+								</div>
+							</div>
+							<div class="main-box-shuting-suboutLine-last">
+								<div class="main-box-shuting-subLine02" title="드리블/경기(성공)">
+									<span class="main-box-shuting-txt05">위</span>
+									<span class="main-box-shuting-txt02"></span>
+									<span class="main-box-shuting-color02">드리블</span>
+								</div>
+							</div>
+					</div>
+				</div>
+				<div class="main-box-sub03 flL">
+					<div class="main-box-sub-title">
+						<h3>최근 6경기 승무패</h3>
+					</div>
+					<table class="main-team-table">
+						<thead>
+							<tr>
+								<td width="5px"></td>
+								<td width="30px">순위</td>
+								<td width="70px">구단</td>
+								<td colspan="6" width="auto">최근 6경기 승무패</td>
+								<td width="30px">승점</td>
+								<td width="5px"></td>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td></td>
+								<td colspan="9" align="center">데이터가 존재하지 않습니다.</td>
+								<td></td>
+							</tr>
+								</tbody>
+					</table>
+				</div>
+			</div>
+			<div class="main-box-content-right mb20">
+				<div class="main-box-sub-title">
+					<h3>득점순위</h3>
+				</div>
+				<div class="main-userbox-sub">
+					</div>
+				<table class="main-userFirst-table">
+					<thead>
+						<tr>
+							<td width="5px"></td>
+							<td width="35px">순위</td>
+							<td width="auto">선수</td>
+							<td width="35px">구단</td>
+							<td width="35px">득점</td>
+							<td width="auto">경기당</td>
+							<td width="5px"></td>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td></td>
+							<td colspan="5" align="center">데이터가 존재하지 않습니다.</td>
+							<td></td>
+						</tr>
+							</tbody>
+				</table>
+			</div>
+			<div class="main-box-content-right">
+				<div class="main-box-sub-title">
+					<h3>도움순위</h3>
+				</div>
+				<div class="main-userbox-sub">
+					</div>
+				<table class="main-userFirst-table bg-user-blue">
+					<thead>
+						<tr>
+							<td width="5px"></td>
+							<td width="35px">순위</td>
+							<td width="auto">선수</td>
+							<td width="35px">구단</td>
+							<td width="35px">도움</td>
+							<td width="auto">경기당</td>
+							<td width="5px"></td>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td></td>
+							<td colspan="5" align="center">데이터가 존재하지 않습니다.</td>
+							<td></td>
+						</tr>
+							</tbody>
+				</table>
+			</div>
+		</div><!-- Main 리그Rank End -->
+		</DIV>
+
+		
+	</div>
+	
+	<!-- // 컨텐츠 영상 // -->
+	<div class="mainHeigth03" style="display:none">
+		<div class="mainHeigth03-01">
+			<div class="col-width">
+				<div class="main-middle-left">
+					<div id="titleRoundBest_tmp" class="main-middle-title">
+						<h3>K리그1 라운드 베스트11</h3>
+					</div>
+					<DIV id="roundBestLayer_tmp" class="search-area">
+					<!-- Main Round Best 11 Start -->
+						<script type="text/javascript" src="/js/common.js"></script>
+<script type="text/javascript">
+	$(function(){
+		
+	});
+	
+	$(document).ready(function(){
+		
+	});
+	
+	/* 라운드베스트 Div Handler */
+	function fn_bestRoundHandler_tmp(playerId) {
+		var objPlayer = {
+				selectLeagueId : "2",
+				selectPlayerId : playerId
+		};
+		
+		fn_searchBestPlayerInfo_tmp(objPlayer);
+	}
+	
+	/* 조회 Function */
+	function fn_searchBestPlayerInfo_tmp(objPlayer){
+		var serialize = $("#searchBestPlayerInfo_tmp").serialize();
+				
+		gfn_transaction({
+			url : "/main/schedule/roundBest.do",
+			dataType:"html",
+			type:"POST",
+			async:false,
+			data:objPlayer,
+			success:function(data){
+				$("#roundBestLayer_tmp").html(data);
+				//document.getElementById("contentsLayer").innerHTML = data;
+			}
+		});
+	}
+	
+	var _cntRoundBest = "11";
+	if(_cntRoundBest != 0) {
+		$("#titleRoundBest_tmp").html("<h3>K리그1 38 라운드 베스트11</h3>");
+	}
+</script>
+					<div class="main-middle-best11-user">
+						<div class="main-middle-sub">
+							<div class="main-middle-userInfo cursorPointer flL ml10 mr10" onclick="javascript:fn_playerInfo('K10', '20190172');">
+								<img src="/common/playerPhotoById.do?playerId=20190172&recYn=Y" onerror="this.src='/images/portal/img-main-user-noprofil.png'">
+							</div>
+							<div class="main-middle-logo">
+								<img src="/images/portal/img-emble-k10-smx28.png" class="img-emble-reSize-28">
+								<ul class="flR">
+									<li class="main-middle-txt01">
+										대전</li>
+									<li class="main-middle-txt02">
+										엄원상</li>
+								</ul>
+							</div>
+						</div>
+						
+						<table class="main-middle-table">
+							<tbody>
+								<tr class="main-middle-bgcolor">
+									<td width="30%" class="color-eee">출전시간</td>
+									<td width="20%">99</td>
+									<td width="30%" class="color-eee">평점</td>
+									<td width="20%">8.2</td>
+								</tr>
+								<tr>
+									<td class="color-eee">득점</td>
+									<td>1</td>
+									<td class="color-eee">도움</td>
+									<td>1</td>
+								</tr>
+								<tr class="main-middle-bgcolor">
+									<td class="color-eee">슈팅</td>
+									<td>1</td>
+									<td class="color-eee">유효슈팅</td>
+									<td>1</td>
+								</tr>
+								<tr>
+									<td class="color-eee">총패스시도</td>
+									<td>35</td>
+									<td class="color-eee">패스성공률</td>
+									<td>
+										80.0</td>
+								</tr>
+								<tr class="main-middle-bgcolor">
+									<td class="color-eee"><span class="main-middle-yellow">*</span>평점</td>
+									<td>6.8</td>
+									<td class="color-eee"><span class="main-middle-yellow">*</span>MOM</td>
+									<td>1</td>
+								</tr>
+								<tr>
+									<td class="color-eee"><span class="main-middle-yellow">*</span>BEST11</td>
+									<td>3</td>
+									<td class="color-eee"><span class="main-middle-yellow">*</span>득점/도움</td>
+									<td>3/2</td>
+								</tr>
+							</tbody>	
+						</table>
+							<div class="main-middle-table-text">
+							<p>
+								<span class="main-middle-yellow">*</span>시즌 누적데이터
+							</p>
+						</div>					
+					</div>
+					<div class="main-middle-best11">
+						<div class="main-middle-best11-position">
+							<div class="main-middle-best11-bg">
+								<div class="main-box-position">
+									<div class="main-box-position-k01">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler_tmp(20120148);"><img src="/images/portal/img-emble-k10-smx28.png"></span>
+										<span class="main-box-position-txt">이창근</span>
+									</div>
+										<div class="main-box-position-k02">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler_tmp(20140143);"><img src="/images/portal/img-emble-k05-smx28.png"></span>
+										<span class="main-box-position-txt">김영빈</span>
+									</div>
+										<div class="main-box-position-k03">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler_tmp(20200099);"><img src="/images/portal/img-emble-k35-smx28.png"></span>
+										<span class="main-box-position-txt">허율</span>
+									</div>
+										<div class="main-box-position-k04">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler_tmp(20140041);"><img src="/images/portal/img-emble-k10-smx28.png"></span>
+										<span class="main-box-position-txt">이명재</span>
+									</div>
+										<div class="main-box-position-k05">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler_tmp(20240278);"><img src="/images/portal/img-emble-k35-smx28.png"></span>
+										<span class="main-box-position-txt">강주혁</span>
+									</div>
+										<div class="main-box-position-k06">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler_tmp(20240078);"><img src="/images/portal/img-emble-k27-smx28.png"></span>
+										<span class="main-box-position-txt">마테우스</span>
+									</div>
+										<div class="main-box-position-k07">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler_tmp(20210136);"><img src="/images/portal/img-emble-k35-smx28.png"></span>
+										<span class="main-box-position-txt">이강현</span>
+									</div>
+										<div class="main-box-position-k08">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler_tmp(20260228);"><img src="/images/portal/img-emble-k04-smx28.png"></span>
+										<span class="main-box-position-txt">네게바</span>
+									</div>
+										<div class="main-box-position-k09">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler_tmp(20190172);"><img src="/images/portal/img-emble-k10-smx28.png"></span>
+										<span class="main-box-position-txt">엄원상</span>
+										<span class="main-box-position-img"><img src="/images/portal/icon-main-blit-01.png"></span>
+									</div>
+										<div class="main-box-position-k10">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler_tmp(20200164);"><img src="/images/portal/img-emble-k04-smx28.png"></span>
+										<span class="main-box-position-txt">이건희</span>
+									</div>
+										<div class="main-box-position-k11">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler_tmp(20210124);"><img src="/images/portal/img-emble-k05-smx28.png"></span>
+										<span class="main-box-position-txt">전병관</span>
+									</div>
+										</div>
+							</div>
+						</div>
+					</div>
+<!-- Main Round Best 11 End -->
+					</DIV>
+				</div>
+				<div class="main-middle-center">	
+					<div class="main-middle-bg"></div>
+				</div>
+				<div class="main-middle-right">	
+					<div id="titleRoundBest" class="main-middle-title02">
+						<h3>K리그2 라운드 베스트11</h3>
+					</div>
+					<DIV id="roundBestLayer" class="search-area">
+					<!-- Main Round Best 11 Start -->
+						<script type="text/javascript" src="/js/common.js"></script>
+<script type="text/javascript">
+	$(function(){
+		
+	});
+	
+	$(document).ready(function(){
+		
+	});
+	
+	/* 라운드베스트 Div Handler */
+	function fn_bestRoundHandler(playerId) {
+		$("#selectPlayerId").val(playerId);
+		fn_searchBestPlayerInfo();
+	}
+	
+	/* 조회 Function */
+	function fn_searchBestPlayerInfo(){
+		var serialize = $("#searchBestPlayerInfo").serialize();
+				
+		gfn_transaction({
+			url : "/main/schedule/roundBest.do",
+			dataType:"html",
+			type:"POST",
+			async:false,
+			data:serialize,
+			success:function(data){
+				$("#roundBestLayer").html(data);
+				//document.getElementById("contentsLayer").innerHTML = data;
+			}
+		});
+	}
+	
+	var _cntRoundBest = "11";
+	if(_cntRoundBest != 0) {
+		$("#titleRoundBest").html("<h3>K리그2 34 라운드 베스트11</h3>");
+	}
+</script>
+<form id="searchBestPlayerInfo" name="searchBestPlayerInfo" action="/main.do;jsessionid=492103F683CEA51DAAC5887271B74520" method="post"><input id="selectLeagueId" name="selectLeagueId" type="hidden" value="3" value="3"/><input id="selectPlayerId" name="selectPlayerId" type="hidden" value="20120011" value="20120011"/></form><div class="main-middle-best11-user">
+						<div class="main-middle-sub">
+							<!-- TODO::임시수정 -->
+							<div class="main-middle-userInfo cursorPointer flL ml10 mr10">
+								<img src="/common/playerPhotoById.do?playerId=20120011&recYn=Y" onerror="this.src='/images/portal/img-main-user-noprofil.png'">
+							</div>
+							<div class="main-middle-logo">
+								<img src="/images/portal/img-emble-k31-smx28.png" class="img-emble-reSize-28">
+								<ul class="flR">
+									<li class="main-middle-txt01">
+										서울 이랜드</li>
+									<li class="main-middle-txt02">
+										김현</li>
+								</ul>
+							</div>
+						</div>
+						
+						<table class="main-middle-table">
+							<tbody>
+								<tr class="main-middle-bgcolor">
+									<td width="30%" class="color-eee">출전시간</td>
+									<td width="20%">98</td>
+									<td width="30%" class="color-eee">평점</td>
+									<td width="20%">8.0</td>
+								</tr>
+								<tr>
+									<td class="color-eee">득점</td>
+									<td>2</td>
+									<td class="color-eee">도움</td>
+									<td>0</td>
+								</tr>
+								<tr class="main-middle-bgcolor">
+									<td class="color-eee">슈팅</td>
+									<td>5</td>
+									<td class="color-eee">유효슈팅</td>
+									<td>2</td>
+								</tr>
+								<tr>
+									<td class="color-eee">총패스시도</td>
+									<td>17</td>
+									<td class="color-eee">패스성공률</td>
+									<td>
+										88.2</td>
+								</tr>
+								<tr class="main-middle-bgcolor">
+									<td class="color-eee"><span class="main-middle-yellow">*</span>평점</td>
+									<td>6.7</td>
+									<td class="color-eee"><span class="main-middle-yellow">*</span>MOM</td>
+									<td>1</td>
+								</tr>
+								<tr>
+									<td class="color-eee"><span class="main-middle-yellow">*</span>BEST11</td>
+									<td>1</td>
+									<td class="color-eee"><span class="main-middle-yellow">*</span>득점/도움</td>
+									<td>4/1</td>
+								</tr>
+							</tbody>	
+						</table>
+							<div class="main-middle-table-text">
+							<p>
+								<span class="main-middle-yellow">*</span>시즌 누적데이터
+							</p>
+						</div>					
+					</div>
+					<div class="main-middle-best11">
+						<div class="main-middle-best11-position">
+							<div class="main-middle-best11-bg">
+								<div class="main-box-position">
+									<div class="main-box-position-k01">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler(20260140);"><img src="/images/portal/img-emble-k39-smx28.png"></span>
+										<span class="main-box-position-txt">박의정</span>
+									</div>
+										<div class="main-box-position-k02">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler(20250199);"><img src="/images/portal/img-emble-k31-smx28.png"></span>
+										<span class="main-box-position-txt">손혁찬</span>
+									</div>
+										<div class="main-box-position-k03">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler(20240196);"><img src="/images/portal/img-emble-k08-smx28.png"></span>
+										<span class="main-box-position-txt">베니시오</span>
+									</div>
+										<div class="main-box-position-k04">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler(20160128);"><img src="/images/portal/img-emble-k39-smx28.png"></span>
+										<span class="main-box-position-txt">이래준</span>
+									</div>
+										<div class="main-box-position-k05">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler(20250222);"><img src="/images/portal/img-emble-k17-smx28.png"></span>
+										<span class="main-box-position-txt">세라핌</span>
+									</div>
+										<div class="main-box-position-k06">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler(20260098);"><img src="/images/portal/img-emble-k29-smx28.png"></span>
+										<span class="main-box-position-txt">프리조</span>
+									</div>
+										<div class="main-box-position-k07">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler(20140040);"><img src="/images/portal/img-emble-k37-smx28.png"></span>
+										<span class="main-box-position-txt">김선민</span>
+									</div>
+										<div class="main-box-position-k08">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler(20260393);"><img src="/images/portal/img-emble-k08-smx28.png"></span>
+										<span class="main-box-position-txt">김지혁</span>
+									</div>
+										<div class="main-box-position-k09">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler(20260394);"><img src="/images/portal/img-emble-k08-smx28.png"></span>
+										<span class="main-box-position-txt">전민규</span>
+									</div>
+										<div class="main-box-position-k10">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler(20120011);"><img src="/images/portal/img-emble-k31-smx28.png"></span>
+										<span class="main-box-position-txt">김현</span>
+										<span class="main-box-position-img"><img src="/images/portal/icon-main-blit-01.png"></span>
+									</div>
+										<div class="main-box-position-k11">
+									<span class="main-box-position-one" onclick="javascript:fn_bestRoundHandler(20220086);"><img src="/images/portal/img-emble-k39-smx28.png"></span>
+										<span class="main-box-position-txt">플라나</span>
+									</div>
+										</div>
+							</div>
+						</div>
+					</div>
+<!-- Main Round Best 11 End -->
+					</DIV>
+				</div>
+			</div>
+		</div>
+	</div>  
+	
+	<!-- // 컨텐츠 하단 // -->
+	<div class="mainHeigth04">
+		<div class="col-width height-100p">
+			<div class="main-box-content-bottom mr30 mt30">
+				<div class="main-box-sub-title">
+					<h3>출전 정지 명단<span class="main-box-subsm-txt"> 기준</span></h3>
+					<span class="fs13 bold gray flR icon-more-arrow"><a href="javascript:fn_banPlayerPage();">더보기</a></span>
+				</div>
+				<table class="main-board-table02">
+					<thead>
+						<tr>
+							<td width="20%">구단</td>
+							<td width="35%" class="taL pl10">선수명</td>							
+							<td width="45%" class="taL">정지경기</td>							
+						</tr>
+					</thead>
+				</table>
+				<div class="main-box-scroll-height">
+					<table id ="target-BanPlayer-table" class="main-board-table02">
+					<tbody>
+					</tbody>
+				</table>
+			</div>
+			</div>
+			<div class="main-box-content-bottom mr30 mt30">
+				<div class="main-box-sub-title">
+					<h3>라운드별 관중추이</h3>
+					<span class="fs13 bold gray flR icon-more-arrow"><a href="javascript:fn_crowdListPage();">더보기</a></span>
+				</div>
+				<div class="main-box-sub-graph">
+					<div class="main-box-sub-graphtxt" style="position:absolute;">
+						<p>K League 3</p>
+					</div>
+					<div id="crowdChart" class="main-box-graph">
+					</div>
+					<div style="text-align: center; position: relative; bottom:15px; ">
+						<span class="main-box-subsm-txt" >총 누적관중수 : 명</span>
+						<span class="main-box-subsm-txt" style="z-index: 5">평균 관중수 : 명</span>
+					</div>
+				</div>
+		
+				</div>
+			<div class="main-box-content-bottom mt30">
+				<div class="main-box-sub-title">
+					<h3>방송중계</h3>
+					<!-- <a href="#"><span class="fs13 bold gray flR icon-more-arrow">더보기</a></span> -->
+					<span class="fs13 bold gray flR icon-more-arrow"><a href="javascript:fn_broadcast();">더보기</a></span>
+				</div>
+				<table class="main-board-table">
+					<thead>
+						<tr>
+							<td width="23%" class="taL pl10">경기일</td>
+							<td width="25%" class="taL pl10">구단</td>
+							<td width="auto" class="taL pl10">방송중계</td>
+						</tr>
+					</thead>
+				</table>	
+				<div class="main-box-scroll-height">
+				<table class="main-board-table">
+					<tbody>
+						<tr>
+							<td></td>
+							<td colspan="3" align="center">데이터가 존재하지 않습니다.</td>
+							<td></td>
+						</tr>
+							</tbody>
+				</table>
+				</div>
+			</div>
+		</div>
+	</div>
+<!-- // footer 레이아웃 // -->
+
+	<!-- // 푸터 탭 //-->
+	<script type="text/javascript">
+	$(document).ready(function(){
+		$('ul.main-tab-team li').click(function(){
+			var tab_id = $(this).attr('data-tab');
+
+			$('ul.main-tab-team li').removeClass('active');
+			$('.tab-emblem').removeClass('current');
+
+			$(this).addClass('active');
+			$("#"+tab_id).addClass('current');
+		 });
+		  
+	  	//Check to see if the window is top if not then display button
+	  	$(window).scroll(function(){
+	  		if ($(this).scrollTop() > 0) {
+	  			$('.scrollToTop').fadeIn();
+	  		} else {
+	  			$('.scrollToTop').fadeOut();
+	  		}
+	  	});
+
+	  	//Click event to scroll to top
+	  	$('.scrollToTop').click(function(){
+	  		$('html, body').animate({scrollTop : 0},500);
+	  		return false;
+	  	});
+	});
+	
+	function openPopup(url) {
+        // 팝업창 옵션 설정
+        const popupOptions = "width=1200,height=770,scrollbars=yes,resizable=yes";
+        window.open(url, "PopupWindow", popupOptions);
+    }
+	</script>
+	<div class="bottom-area">
+		<div class="footer-area col-width pt50">
+		<div class="main-notice-txt">
+				<span class="main-notice-txt-title"><img src="/images/portal/img-main-cin.png" class="pr10">K리그 데이터 포털 사용에 대한 안내</span>
+				<p>
+					<!-- - 2018년도 일부 부가기록의 경우 K리그2는 21라운드부터 제공됩니다. 일부 연도별 누계 데이터가 데이터 항목의 상이함으로 표출되지 않을 수 있습니다.<br> -->
+					- 데이터 포탈 사이트에서 제공하고 있는 경기 <span style="color: red;">부가기록 데이터</span>는 경기데이터 공급업체에서 제공한 기록 입니다. <span style="color: red;">(공급업체 : Bepro11)</span><br>
+					- 공식기록은 경기장에서 실시간으로 수집한 기록이고 부가기록은 영상기반으로 데이터를 수집한 것 입니다.<br>
+					- 부가기록은 실시간 업데이트됩니다.<br>
+					- <span style="color: red;">공식기록과 부가기록의 경우 차이가 발생할 수 있습니다.</span><br>
+					- 연도별 부가기록의 경우 기록 제공 업체의 변경에 따라 일부 기록 항목이 표출되지 않을 수 있습니다.<br>
+					<!-- - 데이터 포털 개선 작업으로 인해 2019 시즌 부가데이터 표출은 개막 후 2주 정도 소요될 예정입니다.<br> -->
+				</p>
+			</div>
+			<div class="main-team-linkArea">
+				<ul class="main-tab-team">
+					<li class="current active" data-tab="tab02-1">
+						K리그 1
+					</li>
+					<li class=""  data-tab="tab02-2">
+						K리그 2
+					</li>
+				</ul>
+			</div>
+			<div id="tab02-1" class="tab-emblem current">
+				<ul>
+					<li class="pl0"><a href="#"><img src="/images/portal/img-emble-k05-sm.png" class="img-emble-reSize-60" alt="전북" onclick="javascript:fn_teamInfo('1', 'K05');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k10-sm.png" class="img-emble-reSize-60" alt="대전" onclick="javascript:fn_teamInfo('1', 'K10');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k35-sm.png" class="img-emble-reSize-60" alt="김천상무" onclick="javascript:fn_teamInfo('1', 'K35');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k03-sm.png" class="img-emble-reSize-60" alt="포항" onclick="javascript:fn_teamInfo('1', 'K03');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k21-sm.png" class="img-emble-reSize-60" alt="강원" onclick="javascript:fn_teamInfo('1', 'K21');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k09-sm.png" class="img-emble-reSize-60" alt="서울" onclick="javascript:fn_teamInfo('1', 'K09');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k22-sm.png" class="img-emble-reSize-60" alt="광주" onclick="javascript:fn_teamInfo('1', 'K22');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k27-sm.png" class="img-emble-reSize-60" alt="안양" onclick="javascript:fn_teamInfo('1', 'K27');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k01-sm.png" class="img-emble-reSize-60" alt="울산" onclick="javascript:fn_teamInfo('1', 'K01');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k04-sm.png" class="img-emble-reSize-60" alt="제주SK" onclick="javascript:fn_teamInfo('1', 'K04');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k18-sm.png" class="img-emble-reSize-60" alt="인천" onclick="javascript:fn_teamInfo('2', 'K18');"></a></li>
+					<li class="pr0"><a href="#"><img src="/images/portal/img-emble-k26-sm.png" class="img-emble-reSize-60" alt="부천" onclick="javascript:fn_teamInfo('2', 'K26');"></a></li>
+				</ul>
+			</div>
+			<div id="tab02-2" class="tab-emblem wid77px" style="width: 100% !important; max-width: none !important; overflow: visible !important;">
+				<ul style="display: flex; justify-content: center; flex-wrap: nowrap; width: 100%; max-width: 1140px; margin: 0 auto; list-style: none; padding: 0;">
+					<style>
+						/* K리그 2 전용: 엠블럼 크기는 키우고 간격은 줄임 */
+						#tab02-2 li { 
+							width: 65px !important;    /* 개별 항목 너비 확보 */
+							padding: 0 4px !important;  /* 기존 9px에서 4px로 간격 축소 */
+							float: none !important; 
+							display: inline-block; 
+						}
+						#tab02-2 .img-emble-reSize-60 { 
+							width: 60px !important;    /* 엠블럼 크기를 다시 60px로 복구 */
+							height: auto !important; 
+						}
+					</style>
+					<li><a href="#"><img src="/images/portal/img-emble-k29-sm.png" class="img-emble-reSize-60" alt="수원FC" onclick="javascript:fn_teamInfo('1', 'K29');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k17-sm.png" class="img-emble-reSize-60" alt="대구" onclick="javascript:fn_teamInfo('1', 'K17');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k02-sm.png" class="img-emble-reSize-60" alt="수원" onclick="javascript:fn_teamInfo('2', 'K02');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k31-sm.png" class="img-emble-reSize-60" alt="서울E" onclick="javascript:fn_teamInfo('2', 'K31');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k08-sm.png" class="img-emble-reSize-60" alt="성남" onclick="javascript:fn_teamInfo('2', 'K08');"></a></li>    
+					<li><a href="#"><img src="/images/portal/img-emble-k07-sm.png" class="img-emble-reSize-60" alt="전남" onclick="javascript:fn_teamInfo('2', 'K07');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k36-sm.png" class="img-emble-reSize-60" alt="김포FC" onclick="javascript:fn_teamInfo('2', 'K36');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k06-sm.png" class="img-emble-reSize-60" alt="부산" onclick="javascript:fn_teamInfo('2', 'K06');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k34-sm.png" class="img-emble-reSize-60" alt="충남아산" onclick="javascript:fn_teamInfo('2', 'K34');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k39-sm.png" class="img-emble-reSize-60" alt="화성" onclick="javascript:fn_teamInfo('2', 'K39');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k20-sm.png" class="img-emble-reSize-60" alt="경남" onclick="javascript:fn_teamInfo('2', 'K20');"></a></li>    
+					<li><a href="#"><img src="/images/portal/img-emble-k37-sm.png" class="img-emble-reSize-60" alt="충북청주" onclick="javascript:fn_teamInfo('2', 'K37');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k38-sm.png" class="img-emble-reSize-60" alt="천안" onclick="javascript:fn_teamInfo('2', 'K38');"></a></li>
+					<li><a href="#"><img src="/images/portal/img-emble-k32-sm.png" class="img-emble-reSize-60" alt="안산" onclick="javascript:fn_teamInfo('2', 'K32');"></a></li>            
+					<li><a href="#"><img src="/images/portal/img-emble-k40-sm.png" class="img-emble-reSize-60" alt="파주" onclick="javascript:fn_teamInfo('2', 'K40');"></a></li>    
+					<li><a href="#"><img src="/images/portal/img-emble-k41-sm.png" class="img-emble-reSize-60" alt="김해" onclick="javascript:fn_teamInfo('2', 'K41');"></a></li>    
+					<li><a href="#"><img src="/images/portal/img-emble-k42-sm.png" class="img-emble-reSize-60" alt="용인" onclick="javascript:fn_teamInfo('2', 'K42');"></a></li>                        
+				</ul>
+			</div>
+			<!-- 
+			<div class="footer-spocer">
+				<a href="http://pr.kebhana.com/contents/kor/index.jsp" target="_blank"><img src="/images/portal/img-spon-hanabank.png" width="150"></a>
+				<a href="http://www.adidas.co.kr/" target="_blank"><img src="/images/portal/img-spon-adidas_blk.png" width="150"></a>
+				<a href="http://www.oilbank.co.kr/" target="_blank"><img src="/images/portal/img-spon-oilbank.png" width="150"></a>
+				<a href="http://www.easports.com/" target="_blank"><img src="/images/portal/img-spon-easports.png" width="50"></a>
+				<a href="http://mall.lottechilsung.co.kr/index.html" target="_blank"><img src="/images/portal/img-spon-getorade.png" width="150"></a>
+				<a href="http://www.interpark.com/malls/index.html" target="_blank"><img src="/images/portal/img-spon-interpark.png" width="150"></a>
+			</div>
+			 -->
+			<div class="footer">
+				<div class="footer-logo">
+					<img src="/images/portal/img-footer-logo.png" alt="로고">
+				</div>
+				<div class="footer-sns">
+					<a href="https://www.facebook.com/withKLEAGUE" target="_blank"><img src="/images/portal/img-footer-facebook.png" alt="페이스북"></a>
+					<a href="https://www.instagram.com/kleague/" target="_blank"><img src="/images/portal/img-footer-instagram.png" alt="인스타그램"></a>
+					<!-- <a href="#" onclick="window.open('https://www.facebook.com/withKLEAGUE','window_name','width=430,height=500,location=no,status=no,scrollbars=yes');return false;" target="_blank"><img src="/images/portal/img-footer-twitt.png" alt="트위터"></a> -->
+					<a href="https://www.youtube.com/user/withkleague" target="_blank"><img src="/images/portal/img-footer-youtob.png" alt="유투브"></a>
+					<a href="https://post.naver.com/withkleague" target="_blank"><img src="/images/portal/img-footer-naver.png" alt="네이버 포스트"></a>
+				</div>
+				<div class="footer-familysite">
+					<p>FAMILY SITE</p>
+					<a href="http://www.fifa.com/worldcup/" target="_blank"><img src="/images/portal/img-footer-family01.png" alt="fifa"></a>
+					<a href="http://www.the-afc.com/" target="_blank"><img src="/images/portal/img-footer-family02.png" alt="afc"></a>
+					<a href="http://www.kfa.or.kr" target="_blank"><img src="/images/portal/img-footer-family03.png" alt="협회"></a>
+				</div>
+				<div class="cocyright">
+					<p>한국프로축구연맹(이하 ‘연맹’이라 한다)에서 운영하는 본 K리그 포털 서비스(이하 ‘서비스’라고 한다)에서 제공하는 모든 기록 및 자료, 데이터들은 보도 목적을 제외하고는 연맹의 사전 허가 없이 복사, 저장, 배포, 판매할 수 없습니다. 기사 작성 혹은 보도 목적으로 사용할 경우 모든 정보는 재가공하여 활용되어야 합니다. 이를 위반할 경우 손해배상의 대상 또는 민형사상의 법적인 책임을 물을 수 있습니다.</p>
+					<br/>
+					<br/>
+					<div class="left">
+					<p>46, Gyeonghuigung-gil, Jongno-gu, Seoul, 110-062 Rep. of KOREA<br>
+						Copyright K League. All rights reserved.
+					</p>
+					</div>
+					<div class="right">
+					<p><a href="javascript:void(0);" onclick="openPopup('/user/service/userTermsNicePopUp.do');" >이용약관</a> | <a href="javascript:void(0);" onclick="openPopup('/user/service/userPrivacyPolicy.do');" >개인정보 처리방침</a>
+					</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	
+	
+	<!-- top 버튼 -->
+	<div class="top-btn-scroll">
+		<a href="#" class="scrollToTop">
+			<span class="top-btn-scroll-position">TOP</span>
+		</a>
+	</div>
+	
+	<!-- Loading Image -->
+	<div id="loading_goal" class="loading-goal hidden">
+		<div class="loading-goal-box">
+			<img src="/images/portal/loading-goal.gif">
+			<p>Loading...</p>
+		</div>
+	</div>
+</div>
+</body>
+</html>
