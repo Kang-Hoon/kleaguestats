@@ -1,0 +1,17 @@
+name: kleague-portal-menu
+on:
+  push:
+    branches: [collector-kleague]
+    paths: ['.github/workflows/kleague-portal-menu.yml', 'tools/probe/portal_menu.py']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 tools/probe/portal_menu.py
+          cd out; git init -q -b raw; git config user.name Kang-Hoon; git config user.email khlee3179@gmail.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A; git commit -q -m menu; git push -f origin raw:kleague-raw-portal-menu
