@@ -38,6 +38,7 @@
       model = R.buildModel(raw);
       try { teamList = mode === 'real' ? await fetchCSV('data/teams.csv') : []; } catch (e) { teamList = []; }
       try { coaches = mode === 'real' ? await fetchCSV('data/match_coaches.csv') : []; } catch (e) { coaches = []; }
+      try { (await fetchCSV('data/team_history.csv')).forEach(r => { teamHist[r.team_code] = r.history; }); } catch (e) { teamHist = {}; }
       try { bench = mode === 'real' ? await fetchCSV('data/bench.csv') : []; } catch (e) { bench = []; }
       try { fixtures = mode === 'real' ? await fetchCSV('data/fixtures.csv') : []; } catch (e) { fixtures = []; }
     } catch (err) {
@@ -98,6 +99,7 @@
     let nav = 'home', html;
     if (path === '/records') { nav = 'records'; html = viewRecords(params); }
     else if (path === '/players') { nav = 'players'; html = viewPlayers(params); }
+    else if (path === '/career') { nav = 'records'; html = viewCareer(params); }
     else if (path === '/teams') { nav = 'teams'; html = viewTeams(params); }
     else if (path.indexOf('/team/') === 0) { nav = 'teams'; html = viewTeam(decodeURIComponent(path.slice(6)), params); }
     else if (path.indexOf('/coach/') === 0) { nav = 'teams'; html = viewCoach(decodeURIComponent(path.slice(7))); }
@@ -305,6 +307,7 @@
         '<li><span class="n">' + x[1].toLocaleString('ko-KR') + '</span><span class="l">' + x[0] + '</span></li>').join('') + '</ul>' +
       '<div class="links">' +
       '<a class="link" href="' + href('/records', { league }) + '"><span>리그 기록 전체 보기<small>통산·특이·경기 기록</small></span><span>›</span></a>' +
+      '<a class="link" href="#/career"><span>역대 통산 (1983~)<small>득점·도움·출장 · 리그컵·슈퍼컵은 따로 · 골키퍼는 별도</small></span><span>›</span></a>' +
       '<a class="link" href="#/teams"><span>구단별 기록실<small>구단을 골라 그 팀의 기록만 보기</small></span><span>›</span></a></div>';
   }
   function viewRecords(p) {
@@ -427,6 +430,10 @@
     }).join('');
     return rows ? '<div class="h2">리그별 최다 득점·도움</div><div class="lgrecs">' + rows + '</div>' : '';
   }
+  function historyLine(team) {
+    const t = teamList.find(x => x.name === team); const h = t && teamHist[t.team_code];
+    return h ? '<p class="hist">' + esc(h) + '</p>' : '';
+  }
   function viewTeam(team, p) {
     const known = model.matches.some(m => m.home_team === team || m.away_team === team);
     if (!known) return '<a class="crumb" href="#/teams">← 구단 목록</a><h1>찾을 수 없는 구단이에요</h1><p class="lead">구단 이름이 데이터에 없어요.</p>';
@@ -446,9 +453,87 @@
       .map(x => '<a class="chip" style="--c:' + (LEAGUE_COLOR[x.league] || 'var(--chalk)') + '"' + (x.league === lg ? ' aria-current="true"' : '') +
         ' href="' + href('/team/' + encodeURIComponent(team), { league: x.league === 'all' ? '' : x.league, tab }) + '"><i></i>' + esc(x.label) + '</a>').join('') + '</div>';
     return '<a class="crumb" href="' + href('/teams', { league: crumbLg }) + '">← ' + esc(crumbLg || '구단') + ' 구단 목록</a><h1>' + esc(team) + '</h1>' +
-      '<p class="lead">' + lead + ' · ' + r.n + '경기 ' + r.w + '승 ' + r.d + '무 ' + r.l + '패 · 득점 ' + r.gf + ' 실점 ' + r.ga + '</p>' + chips +
+      historyLine(team) + '<p class="lead">' + lead + ' · ' + r.n + '경기 ' + r.w + '승 ' + r.d + '무 ' + r.l + '패 · 득점 ' + r.gf + ' 실점 ' + r.ga + '</p>' + chips +
       coverage(team, season, lg) + teamSummary(q) + (lg === 'all' && tl.length > 1 ? leagueRecords(team, tl, season) : '') + managersSection(team, season, lg) + seasonSelect(season, mySeasons) + tabs('/team/' + encodeURIComponent(team), extra, tab) +
       foldBar() + q.lists.filter(l => l.group === tab).map(l => listHTML(l, true)).join('');
+  }
+
+  // ---------- 역대 통산 (1983~, 시즌 합계 층) ----------
+  // 2012년까지는 포털의 시즌·대회별 합계(경기별 기록 없음), 2013년부터는 경기 단위 데이터로 계산한 값을 이어 붙인다.
+  // 리그컵·슈퍼컵은 통산에 합치지 않고 따로 보여 준다. 골키퍼는 출장·실점·클린시트로 따로 본다.
+  let career = null, careerLoading = false, teamHist = {};
+  const CAREER_COMPS = [['league', 'K리그 통산'], ['K리그1', 'K리그1'], ['K리그2', 'K리그2'], ['플레이오프', '플레이오프'], ['리그컵', '리그컵'], ['슈퍼컵', '슈퍼컵']];
+  const CAREER_MET = [['goals', '득점'], ['assists', '도움'], ['apps', '출장'], ['gk', '골키퍼']];
+  async function loadCareer() {
+    if (careerLoading) return; careerLoading = true;
+    try {
+      const [pl, se] = await Promise.all([fetchCSV('data/pre2013_players.csv'), fetchCSV('data/pre2013_seasons.csv')]);
+      const tname = new Map(teamList.map(t => [t.team_code, t.name])), kname = new Map();
+      model.players.forEach(pp => { if (pp.kleague_id) kname.set(pp.kleague_id, pp.name); });
+      const P = new Map(); pl.forEach(r => P.set(r.portal_id, { id: r.portal_id, name: kname.get(r.portal_id) || r.name, birth: r.birth_date, pos: r.position, c: {}, last: 0, team: '', gk: {} }));
+      const add = (o, k, a, g, s) => { const x = o[k] || (o[k] = [0, 0, 0]); x[0] += a; x[1] += g; x[2] += s; };
+      se.forEach(r => {
+        const p = P.get(r.portal_id); if (!p) return;
+        const n = v => (v === '' ? 0 : +v), yr = +r.season;
+        if (yr >= p.last) { p.last = yr; p.team = tname.get(r.team_code) || r.portal_team; }
+        if (p.pos === 'GK') add(p.gk, r.competition, n(r.apps), n(r.conceded), n(r.clean_sheets));
+        else if (yr <= 2012) add(p.c, r.competition, n(r.apps), n(r.goals), n(r.assists));
+      });
+      // 2013년 이후 (필드 선수): 경기 단위 데이터. 같은 사람은 kleague_id(=포털 번호)로 묶는다
+      ['플레이오프', 'K리그2', 'K리그1'].forEach(lg => {      // 마지막에 K리그1 소속이 남도록
+        R.query(model, { league: lg }).table.forEach(t => {
+          const pp = model.players.get(t.pid); if (!pp || !pp.kleague_id) return;
+          let p = P.get(pp.kleague_id);
+          if (!p) { p = { id: pp.kleague_id, name: pp.name, birth: pp.birth_date, pos: pp.position, c: {}, last: 0, team: '', gk: {} }; P.set(p.id, p); }
+          if (p.pos === 'GK') return;
+          add(p.c, lg, t.apps, t.goals, t.assists);
+          if (t.team) { p.team = t.team; p.last = 2013; }
+        });
+      });
+      career = P;
+    } catch (e) { career = new Map(); }
+    careerLoading = false;
+    if (parseHash().path === '/career') route();
+  }
+  function careerRows(comp, met) {
+    const parts = comp === 'league' ? ['K리그1', 'K리그2'] : [comp];
+    const items = [];
+    career.forEach(p => {
+      if (met === 'gk') {
+        if (p.pos !== 'GK') return;
+        let a = 0, c = 0, cs = 0; parts.forEach(k => { const x = p.gk[k]; if (x) { a += x[0]; c += x[1]; cs += x[2]; } });
+        if (a > 0) items.push({ p, v: cs, a, c });
+      } else {
+        if (p.pos === 'GK') return;
+        let a = 0, g = 0, s = 0; parts.forEach(k => { const x = p.c[k]; if (x) { a += x[0]; g += x[1]; s += x[2]; } });
+        const v = met === 'apps' ? a : met === 'goals' ? g : s;
+        if (v > 0) items.push({ p, v, a, g, s });
+      }
+    });
+    items.sort((x, y) => y.v - x.v || y.a - x.a || x.p.name.localeCompare(y.p.name, 'ko'));
+    let rk = 0, prev = null;
+    return items.slice(0, 120).map((it, i) => { if (it.v !== prev) { rk = i + 1; prev = it.v; } return Object.assign(it, { rank: rk }); });
+  }
+  function viewCareer(p) {
+    if (!career) { loadCareer(); return '<a class="crumb" href="#/records">← 기록</a><h1>역대 통산</h1><p class="chnote">1983년부터의 시즌 기록을 불러오고 있어요…</p>'; }
+    const comp = CAREER_COMPS.some(c => c[0] === p.get('comp')) ? p.get('comp') : 'league';
+    const met = CAREER_MET.some(c => c[0] === p.get('met')) ? p.get('met') : 'goals';
+    const seg = (items, key, cur) => '<nav class="seg cmp">' + items.map(c => '<a href="' + href('/career', Object.assign({ comp, met }, { [key]: c[0] })) + '"' + (c[0] === cur ? ' aria-current="true"' : '') + '>' + c[1] + '</a>').join('') + '</nav>';
+    const rows = careerRows(comp, met).map(it => ({
+      rank: it.rank, name: it.p.name, team: it.p.team, pid: it.p.id,
+      value: it.v + (met === 'goals' ? '골' : met === 'assists' ? '개' : met === 'apps' ? '경기' : '경기 무실점'),
+      sub: met === 'gk' ? it.a + '경기 출장 · ' + it.c + '실점' : it.a + '경기 출장' + (met === 'goals' ? ' · 도움 ' + it.s : met === 'assists' ? ' · 득점 ' + it.g : ' · 득점 ' + it.g + ' · 도움 ' + it.s),
+    }));
+    const title = (comp === 'league' ? 'K리그' : comp) + ' 통산 ' + (CAREER_MET.find(c => c[0] === met) || [])[1];
+    const cup = comp === '리그컵' || comp === '슈퍼컵';
+    return '<a class="crumb" href="#/records">← 기록</a><h1>역대 통산</h1>' +
+      '<p class="lead">1983년부터 · 2012년까지는 시즌 합계, 2013년부터는 경기 기록 기준</p>' +
+      seg(CAREER_COMPS, 'comp', comp) + seg(CAREER_MET, 'met', met) +
+      listHTML({ id: 'career', title, rows, empty: '이 조건의 기록이 없어요' }) +
+      '<p class="note">2012년까지는 한국프로축구연맹 데이터포털의 시즌별 합계를 옮긴 값이라 경기별 기록(득점 시각·나이 기록 등)은 없어요. ' +
+      (cup ? '리그컵·슈퍼컵은 K리그 통산에 합치지 않고 따로 보여 줘요. ' : '') +
+      (met === 'gk' ? '골키퍼는 포털 표가 출장·실점·무실점이라 따로 보여 주고, 전 시즌 포털 값을 그대로 써요. ' : '골키퍼는 \'골키퍼\' 탭에서 따로 봐요. ') +
+      '옛 구단은 같은 구단으로 이어진 경우(예: 일화→성남, 유공→제주)만 현재 구단과 연결했어요.</p>';
   }
   function viewData() {
     const c = model.counts, m = model.missing;
