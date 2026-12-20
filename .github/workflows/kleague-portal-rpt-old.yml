@@ -24,4 +24,4 @@ jobs:
           rm out/raw.json
           cd out; git init -q -b raw; git config user.name Kang-Hoon; git config user.email khlee3179@gmail.com
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          git add -A; git commit -q -m "enc"; git push -f origin raw:kleague-raw-rpt-all-${{ matrix.year }}
+          git add -A; git commit -q -m "enc"; git push -f origin raw:kleague-raw-rpt-old-${{ matrix.year }}
