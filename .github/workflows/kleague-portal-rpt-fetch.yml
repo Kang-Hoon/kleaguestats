@@ -20,7 +20,7 @@ jobs:
         run: |
           mkdir out
           python3 tools/probe/portal_rpt_fetch.py ${{ matrix.part[0] }} ${{ matrix.part[1] }} 대전 out/raw.json
-          age -r  -o out/rpt.age out/raw.json
+          age -r $(cat tools/probe/rpt_recipient.txt) -o out/rpt.age out/raw.json
           rm out/raw.json
           cd out; git init -q -b raw; git config user.name Kang-Hoon; git config user.email khlee3179@gmail.com
           git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
