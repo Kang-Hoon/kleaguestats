@@ -14,7 +14,7 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 SRC = 'https://portal.kleague.com/common/result/result0051popup.do'
 ALIAS = {'성남일화': '성남', '천안일화': '천안', '광주 FC': '광주', '광주상무': '광주상무'}
 POS = {'GK': 'GK', 'DF': 'DF', 'MF': 'MF', 'FW': 'FW'}
-REG_ROUNDS = {2007: 26, 2008: 26, 2009: 30, 2010: 30, 2011: 30}   # 2012는 스플릿 44라운드 모두 정규리그
+REG_ROUNDS = {1998: 18, 1999: 27, 2000: 27, 2004: 26, 2005: 26, 2006: 26, 2007: 26, 2008: 26, 2009: 30, 2010: 30, 2011: 30}   # 2012는 스플릿 44라운드 모두 정규리그
 ORD = {'START': 0, 'SUB_OUT': 1, 'SUB_IN': 2}
 
 
@@ -91,8 +91,10 @@ def main():
         if not hc or not ac or hc not in code2name or ac not in code2name: errs.append(f"{m['label']}: 팀 연결 실패 {hi['Team_Name']}/{ai['Team_Name']}"); continue
         hn, an = code2name[hc], code2name[ac]
         mn = m['meetName']
-        cup = m['meetSeq'] != '1'   # 포털은 각 해의 첫 대회(meetSeq 1)가 정규리그, 나머지는 리그컵류
-        po = (not cup) and int(m['roundId']) > REG_ROUNDS.get(yr, 999)   # 정규리그 라운드 수를 넘는 경기 = 플레이오프
+        mn = m['meetName']
+        champ = '챔피언' in mn                       # 1984~1996 챔피언 결정전 = 플레이오프
+        cup = m['meetSeq'] != '1' and not champ        # 포털은 각 해의 첫 대회(meetSeq 1)가 정규리그, 나머지는 리그컵류
+        po = champ or ((not cup) and int(m['roundId']) > REG_ROUNDS.get(yr, 999))   # 정규리그 라운드 수를 넘는 경기 = 플레이오프
         tier, league = ('LC', '리그컵') if cup else (('PO', '플레이오프') if po else ('K1', 'K리그1'))
         date = mi['Game_Date'].replace('/', '-')
         mid = f"{tier}-{yr}-{date[5:7]}{date[8:10]}-{hc}-{ac}"
@@ -105,16 +107,13 @@ def main():
         # --- 선수 ---
         sides = {}
         for side, info, tc in (('H', hi, hc), ('A', ai, ac)):
-            st, sb = [], []
+            rows = []
             for r in d['playerList']:
                 pos = r.get(side + '_Position_Name') or ''; name = r.get(side + '_Player_Name')
                 if not name or pos == '계': continue
                 ch = r.get('Home_Change' if side == 'H' else 'Away_Change') or ''
-                row = dict(no=int(r[side + '_Back_No'] or 0), name=name.strip(), pos=pos, ch=ch)
-                (sb if pos == '대기' else st).append(row)
-            if len(st) == 10:   # 포털에 선발 한 명이 '대기'로 잘못 적힌 경우: 선발이 10명이고 나간 선수 표기(N)가 붙은 대기 선수가 한 명뿐일 때만 선발로 고친다
-                cands = [x for x in sb if '(' in x['ch']]
-                if len(cands) == 1: sb.remove(cands[0]); st.append(cands[0]); log.append(f"{m['label']} {yr}: 선발이 '대기'로 잘못 적힌 {cands[0]['name']}을 선발로 고침")
+                rows.append(dict(no=int(r[side + '_Back_No'] or 0), name=name.strip(), pos=pos, ch=ch))
+            st, sb = rows[:11], rows[11:]     # 기록부는 선발 11명 → 대기 순서. 포털의 '대기' 표기가 틀린 경기가 있어 위치로 가른다
             sides[side] = dict(st=st, sb=sb, team=code2name[tc], code=tc)
             if len(st) != 11: errs.append(f"{mid}: {sides[side]['team']} 선발 {len(st)}명")
         scored = {}  # 이름 -> 포털번호 (득점 기록에서)
@@ -125,7 +124,7 @@ def main():
         def resolve(side, row):
             S = sides[side]; code = S['code']; nm = row['name']
             ids = cand.get((code, yr, nm), set())
-            base = re.sub(r'(?<=[가-힣])[0-9C]+$', '', nm)   # 기록부의 동명이인 구분 표기(최현1, 에벨톤C)는 포털 이름에 없음
+            base = re.sub(r'\(.*\)$', '', re.sub(r'(?<=[가-힣])[0-9C]+$', '', nm)).strip()   # 동명이인 표기·괄호 표기(신의손(샤리체프))   # 기록부의 동명이인 구분 표기(최현1, 에벨톤C)는 포털 이름에 없음
             if not ids and base != nm:
                 ids = cand.get((code, yr, base), set())
                 if len(ids) == 1: nm = base
@@ -136,7 +135,7 @@ def main():
             if not kid: log.append(f"{mid}: {S['team']} {row['no']}번 {nm} 포털 선수 번호 못 찾음({len(ids)}건) → 번호 없이 등록")
             key = (kid or nm, S['team'], yy, str(row['no'])); r = byk.get(key)
             if not r:
-                base = f"{code}-{yy}-{row['no']:02d}"; i = base; suf = iter('bcdefghij')
+                base = f"{code}-{yy}-{row['no']:02d}"; i = base; suf = iter(list('bcdefghijklmnopqrstuvwxyz') + [a + b for a in 'abcdefghijklmnopqrstuvwxyz' for b in 'abcdefghijklmnopqrstuvwxyz'])
                 while i in used: i = base + next(suf)
                 used.add(i)
                 r = dict(player_id=i, name=nm, birth_date=(pp[kid]['birth_date'] if kid else ''), position='', team=S['team'], shirt_no=str(row['no']), source=SRC, kleague_id=kid)
@@ -144,38 +143,37 @@ def main():
             return r['player_id']
         for side in ('H', 'A'):
             S = sides[side]
-            for row in S['st']: pidmap[(side, row['no'], 'S')] = resolve(side, row)
+            for row in S['st']: pidmap[(side, row['no'], 'S', row['name'])] = resolve(side, row)
             for row in S['sb']:
-                if row['ch']: pidmap[(side, row['no'], 'B')] = resolve(side, row)
-        def pid_of(side, no):
-            return pidmap.get((side, no, 'S')) or pidmap.get((side, no, 'B'))
-        byname = {}
-        for side in ('H', 'A'):
+                if row['ch']: pidmap[(side, row['no'], 'B', row['name'])] = resolve(side, row)
+        def pid_of(side, no):   # 같은 팀에 같은 배번이 겹치는 구기록이 있어, 하나로 정해질 때만 돌려준다
             for kind in ('S', 'B'):
-                for (sd, no, k), p in pidmap.items():
-                    if sd == side and k == kind:
-                        nmx = next((x['name'] for x in sides[side]['st' if k == 'S' else 'sb'] if x['no'] == no), None)
-                        byname.setdefault((side, nmx), p)
+                c = [p for (sd, n_, k, _), p in pidmap.items() if sd == side and n_ == no and k == kind]
+                if len(c) == 1: return c[0]
+            return None
+        byname = {}
+        for (sd, n_, k, nmx), p in pidmap.items(): byname.setdefault((sd, nmx), p)
         for side in ('H', 'A'):
-            for row in sides[side]['st']: posvote[pidmap[(side, row['no'], 'S')]][POS.get(row['pos'], row['pos'])] += 1
+            for row in sides[side]['st']:
+                if row['pos'] in POS: posvote[pidmap[(side, row['no'], 'S', row['name'])]][POS[row['pos']]] += 1
         ev = []
         def add(minute_, typ, pid, rel=None, team=None, note=''):
             ev.append(dict(minute=minute_[0], extra_minute=minute_[1] or '', type=typ, player_id=pid, team=team, related_player_id=rel or '', note=note))
         for side in ('H', 'A'):
             S = sides[side]
-            for row in S['st']: add((0, 0), 'START', pidmap[(side, row['no'], 'S')], team=S['team'])
+            for row in S['st']: add((0, 0), 'START', pidmap[(side, row['no'], 'S', row['name'])], team=S['team'])
             # 교체: 선발의 '나감' 칸 + 대기 선수의 '들어옴' 칸
             for row in S['st']:
                 if not row['ch']: continue
                 for h_, t_, o_ in tok(row['ch']):
                     if o_ is None: unpaired.add(mid); continue
-                    if not pid_of(side, o_): errs.append(f"{mid}: {S['team']} {row['name']} 교체 상대 배번 {o_} 못 찾음"); continue
-                    add(tmin(h_, t_), 'SUB_OUT', pidmap[(side, row['no'], 'S')], pid_of(side, o_), S['team'])
+                    if not pid_of(side, o_): unpaired.add(mid); log.append(f"{mid}: {S['team']} {row['name']} 교체 상대 배번 {o_} 이 없거나 겹쳐서 짝을 못 지음"); continue
+                    add(tmin(h_, t_), 'SUB_OUT', pidmap[(side, row['no'], 'S', row['name'])], pid_of(side, o_), S['team'])
             for row in S['sb']:
                 if not row['ch']: continue
                 for h_, t_, o_ in tok(row['ch']):
-                    if o_ is None: add(tmin(h_, t_), 'SUB_IN', pidmap[(side, row['no'], 'B')], None, S['team'])   # 투입 기록(상대는 나감 칸에서 짝지음)
-                    else: add(tmin(h_, t_), 'SUB_OUT', pidmap[(side, row['no'], 'B')], pid_of(side, o_), S['team'])
+                    if o_ is None: add(tmin(h_, t_), 'SUB_IN', pidmap[(side, row['no'], 'B', row['name'])], None, S['team'])   # 투입 기록(상대는 나감 칸에서 짝지음)
+                    else: add(tmin(h_, t_), 'SUB_OUT', pidmap[(side, row['no'], 'B', row['name'])], pid_of(side, o_), S['team'])
         # SUB_IN 의 상대(related)는 같은 시각·같은 팀의 SUB_OUT 으로 채운다
         outs = [e for e in ev if e['type'] == 'SUB_OUT']
         for e in ev:
@@ -208,12 +206,15 @@ def main():
         ev.sort(key=lambda x: (x['minute'], x['extra_minute'] or 0, ORD.get(x['type'], 3)))
         hs = sum(int(hi[k] or 0) for k in ('Half_b_Point', 'Half_a_Point', 'extend_b_Point', 'extend_a_Point'))
         as_ = sum(int(ai[k] or 0) for k in ('Half_b_Point', 'Half_a_Point', 'extend_b_Point', 'extend_a_Point'))
+        short = []
         for tn, sc in ((sides['H']['team'], hs), (sides['A']['team'], as_)):
             n = sum(1 for x in ev if x['team'] == tn and x['type'] in ('GOAL', 'OWN_GOAL'))
-            if n != sc: errs.append(f'{mid}: {tn} 득점 이벤트 {n} ≠ 점수 {sc}')
+            if n > sc: errs.append(f'{mid}: {tn} 득점 이벤트 {n} > 점수 {sc}')
+            elif n < sc: short.append(f'{tn} 득점 기록 {n}/{sc}')   # 포털 원자료에 득점 기록이 모자란 경기: 지어내지 않고 메모만 남긴다
         note = []
         old = [n_ for n_, t_ in ((hi['Team_Name'], sides['H']['team']), (ai['Team_Name'], sides['A']['team'])) if n_ not in t_]
         if old: note.append('당시 팀 이름 ' + ' / '.join(old))
+        if short: note.append('득점 기록이 점수보다 적음(포털 원자료 기준): ' + ', '.join(short))
         if any(e['minute'] > 90 for e in ev) or d['homeInfo'].get('extend_b_Point') or d['homeInfo'].get('extend_a_Point') or d['awayInfo'].get('extend_b_Point') or d['awayInfo'].get('extend_a_Point'): note.append('연장전 포함')
         if d['psoYn'] == 'Y': note.append(f"승부차기 {hi.get('tk_point')}-{ai.get('tk_point')} (승부차기 득점은 이벤트로 기록하지 않음)")
         if mn and cup: note.append(mn)

@@ -21,7 +21,7 @@ if len(pids) != len(P): errs.append('player_id 중복')
 mids = {m['match_id']: m for m in M}
 if len(mids) != len(M): errs.append('match_id 중복')
 for p in P:
-    m = re.match(r'^([A-Z]{3})-(\d{2})-(\d+)([b-j]?)$', p['player_id'])
+    m = re.match(r'^([A-Z]{3})-(\d{2})-(\d+)([b-z]{0,2})$', p['player_id'])
     if not m or m[1] not in codes: errs.append(f"player_id 형식/팀코드: {p['player_id']}")
     elif byname.get(p['team']) != m[1]: errs.append(f"{p['player_id']}: 소속 팀 {p['team']} 와 코드 불일치")
     elif not p.get('kleague_id') and int(m[3]) != int(p['shirt_no']): errs.append(f"{p['player_id']}: 등번호 {p['shirt_no']} 와 ID 불일치")
