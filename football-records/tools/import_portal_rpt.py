@@ -11,7 +11,7 @@ import csv, json, os, re, sys
 from collections import Counter, defaultdict
 
 D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
-SRC = 'https://portal.kleague.com/common/result/result0051popup.do'
+SRC = 'K리그 데이터포털 기록부 (공식기록 > 경기일정 및 결과 > 해당 연도 경기)'   # 기록부는 POST 로만 열려 주소 링크가 안 되므로 글로 적는다
 ALIAS = {'성남일화': '성남', '천안일화': '천안', '광주 FC': '광주', '광주상무': '광주상무'}
 POS = {'GK': 'GK', 'DF': 'DF', 'MF': 'MF', 'FW': 'FW'}
 REG_ROUNDS = {1998: 18, 1999: 27, 2000: 27, 2004: 26, 2005: 26, 2006: 26, 2007: 26, 2008: 26, 2009: 30, 2010: 30, 2011: 30}   # 2012는 스플릿 44라운드 모두 정규리그
