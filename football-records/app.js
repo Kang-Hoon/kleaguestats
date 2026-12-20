@@ -308,7 +308,8 @@
       '<div class="links">' +
       '<a class="link" href="' + href('/records', { league }) + '"><span>리그 기록 전체 보기<small>통산·특이·경기 기록</small></span><span>›</span></a>' +
       '<a class="link" href="#/career"><span>역대 통산 (1983~)<small>득점·도움·출장 · 리그컵·슈퍼컵은 따로 · 골키퍼는 별도</small></span><span>›</span></a>' +
-      '<a class="link" href="#/teams"><span>구단별 기록실<small>구단을 골라 그 팀의 기록만 보기</small></span><span>›</span></a></div>';
+      '<a class="link" href="#/teams"><span>구단별 기록실<small>구단을 골라 그 팀의 기록만 보기</small></span><span>›</span></a></div>' +
+      '<p class="note">비영리 팬 프로젝트예요. 기록은 한국프로축구연맹 K리그 데이터포털 등에서 가져왔고 출처를 표시해요. 광고·유료 기능 없이 운영하며, 권리자의 삭제·수정 요청이 있으면 바로 따를게요.</p>';
   }
   function viewRecords(p) {
     const league = p.get('league') || 'all';
