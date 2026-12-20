@@ -1,0 +1,17 @@
+name: kleague-portal-rpt
+on:
+  push:
+    branches: [collector-kleague]
+    paths: ['.github/workflows/kleague-portal-rpt.yml', 'tools/probe/portal_rpt.py']
+permissions:
+  contents: write
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/probe/portal_rpt.py
+      - run: |
+          cd out; git init -q -b raw; git config user.name Kang-Hoon; git config user.email khlee3179@gmail.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A; git commit -q -m rpt; git push -f origin raw:kleague-raw-portal-rpt-probe
