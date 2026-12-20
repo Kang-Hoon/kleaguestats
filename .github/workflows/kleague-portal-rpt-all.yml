@@ -1,0 +1,27 @@
+name: kleague-portal-rpt-all
+on:
+  push:
+    branches: [collector-kleague]
+    paths: ['.github/workflows/kleague-portal-rpt-all.yml', 'tools/probe/rpt_all_run.txt']
+permissions:
+  contents: write
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        year: [2007, 2008, 2009, 2010, 2011, 2012]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y age >/dev/null
+      - name: 수집 후 공개 암호키로 암호화 (원본은 저장소에 남기지 않음)
+        run: |
+          mkdir out
+          python3 tools/probe/portal_rpt_fetch.py ${{ matrix.year }} ${{ matrix.year }} ALL out/raw.json
+          age -r $(cat tools/probe/rpt_recipient.txt) -o out/rpt.age out/raw.json
+          rm out/raw.json
+          cd out; git init -q -b raw; git config user.name Kang-Hoon; git config user.email khlee3179@gmail.com
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git add -A; git commit -q -m "enc"; git push -f origin raw:kleague-raw-rpt-all-${{ matrix.year }}
