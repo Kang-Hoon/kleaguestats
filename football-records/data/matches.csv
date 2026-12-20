@@ -6543,3 +6543,585 @@ K1-2026-1206-GAN-SEO,2026,K리그1,38,2026-12-06,강릉하이원아레나,강원
 K1-2026-1206-JEO-INC,2026,K리그1,38,2026-12-06,전주 월드컵 경기장,전북 현대 모터스,인천 유나이티드 FC,2,1,,https://www.kleague.com/match.do?year=2026&meetSeq=1&gameId=228&leagueId=1&startTabNum=1,5,7,
 PO-2026-1209-SEL-GWA,2026,플레이오프,1,2026-12-09,목동 종합 운동장,서울 이랜드 FC,광주 FC,1,1,,https://www.kleague.com/match.do?year=2026&meetSeq=3&gameId=1&leagueId=3&startTabNum=1,3,4,
 PO-2026-1212-GWA-SEL,2026,플레이오프,2,2026-12-12,광주 월드컵 경기장,광주 FC,서울 이랜드 FC,2,1,,https://www.kleague.com/match.do?year=2026&meetSeq=3&gameId=2&leagueId=3&startTabNum=1,1,6,연장전 포함
+LC-1997-0322-DAE-ULS,1997,리그컵,1,1997-03-22,대전 한밭 종합,대전 하나 시티즌,울산 HD FC,2,4,15231,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 97 아디다스컵
+LC-1997-0326-DAE-SSB,1997,리그컵,2,1997-03-26,대전 한밭 종합,대전 하나 시티즌,수원 삼성 블루윙즈,1,1,894,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 97 아디다스컵
+LC-1997-0329-JEJ-DAE,1997,리그컵,3,1997-03-29,목동 종합,제주 SK FC,대전 하나 시티즌,2,1,13540,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함; 97 아디다스컵
+LC-1997-0402-DAE-SNG,1997,리그컵,4,1997-04-02,대전 한밭 종합,대전 하나 시티즌,성남 FC,1,3,1057,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 천안일화; 연장전 포함; 97 아디다스컵
+LC-1997-0406-DAE-SEO,1997,리그컵,5,1997-04-06,대전 한밭 종합,대전 하나 시티즌,FC 서울,2,2,5374,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함; 97 아디다스컵
+LC-1997-0409-JNM-DAE,1997,리그컵,6,1997-04-09,광양 전용,전남 드래곤즈,대전 하나 시티즌,0,0,10218,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 97 아디다스컵
+LC-1997-0412-DAE-JEO,1997,리그컵,7,1997-04-12,대전 한밭 종합,대전 하나 시티즌,전북 현대 모터스,2,0,1725,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 97 아디다스컵
+LC-1997-0416-BUS-DAE,1997,리그컵,8,1997-04-16,마산,부산 아이파크,대전 하나 시티즌,1,0,2562,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 97 아디다스컵
+LC-1997-0419-POH-DAE,1997,리그컵,9,1997-04-19,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,1,1,3850,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 97 아디다스컵
+K1-1997-0426-SEO-DAE,1997,K리그1,1,1997-04-26,안양 종합,FC 서울,대전 하나 시티즌,0,0,18000,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-1997-0503-DAE-JEJ,1997,K리그1,2,1997-05-03,대전 한밭 종합,대전 하나 시티즌,제주 SK FC,2,0,5117,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+LC-1997-0507-DAE-SSB,1997,리그컵,1,1997-05-07,대전 한밭 종합,대전 하나 시티즌,수원 삼성 블루윙즈,0,3,346,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 97 프로스펙스컵
+K1-1997-0511-DAE-BUS,1997,K리그1,3,1997-05-11,대전 한밭 종합,대전 하나 시티즌,부산 아이파크,0,3,2112,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1997-0517-JEO-DAE,1997,K리그1,4,1997-05-17,익산,전북 현대 모터스,대전 하나 시티즌,0,0,2187,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1997-0524-JNM-DAE,1997,K리그1,5,1997-05-24,광양 전용,전남 드래곤즈,대전 하나 시티즌,1,1,11145,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-1997-0604-DAE-SNG,1997,리그컵,3,1997-06-04,대전 한밭 종합,대전 하나 시티즌,성남 FC,0,1,1417,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 천안일화; 연장전 포함; 97 프로스펙스컵
+K1-1997-0622-DAE-ULS,1997,K리그1,6,1997-06-22,대전 한밭 종합,대전 하나 시티즌,울산 HD FC,2,2,1106,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-1997-0625-BUS-DAE,1997,리그컵,4,1997-06-25,남해,부산 아이파크,대전 하나 시티즌,1,0,11523,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 97 프로스펙스컵
+K1-1997-0628-POH-DAE,1997,K리그1,7,1997-06-28,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,2,1,3757,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-1997-0709-DAE-JEJ,1997,리그컵,5,1997-07-09,대전 한밭 종합,대전 하나 시티즌,제주 SK FC,2,2,1126,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함; 97 프로스펙스컵
+K1-1997-0713-DAE-SSB,1997,K리그1,8,1997-07-13,대전 한밭 종합,대전 하나 시티즌,수원 삼성 블루윙즈,2,3,2380,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1997-0719-SNG-DAE,1997,K리그1,9,1997-07-19,천안 종합,성남 FC,대전 하나 시티즌,4,4,1425,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 천안일화; 연장전 포함
+LC-1997-0723-JEJ-DAE,1997,리그컵,6,1997-07-23,목동 종합,제주 SK FC,대전 하나 시티즌,3,2,1982,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함; 97 프로스펙스컵
+K1-1997-0727-SSB-DAE,1997,K리그1,11,1997-07-27,수원 종합,수원 삼성 블루윙즈,대전 하나 시티즌,1,0,6773,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-1997-0813-DAE-BUS,1997,리그컵,7,1997-08-13,대전 한밭 종합,대전 하나 시티즌,부산 아이파크,1,2,675,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 97 프로스펙스컵
+K1-1997-0817-DAE-SNG,1997,K리그1,10,1997-08-17,대전 한밭 종합,대전 하나 시티즌,성남 FC,1,1,3185,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 천안일화; 연장전 포함
+LC-1997-0827-SNG-DAE,1997,리그컵,8,1997-08-27,천안 종합,성남 FC,대전 하나 시티즌,1,0,785,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 천안일화; 연장전 포함; 97 프로스펙스컵
+K1-1997-0831-DAE-POH,1997,K리그1,12,1997-08-31,대전 한밭 종합,대전 하나 시티즌,포항 스틸러스,0,1,1502,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1997-0907-ULS-DAE,1997,K리그1,13,1997-09-07,울산 공설,울산 HD FC,대전 하나 시티즌,2,1,1954,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1997-0920-DAE-JNM,1997,K리그1,14,1997-09-20,대전 한밭 종합,대전 하나 시티즌,전남 드래곤즈,0,1,1640,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-1997-0924-SSB-DAE,1997,리그컵,10,1997-09-24,수원 종합,수원 삼성 블루윙즈,대전 하나 시티즌,1,0,4973,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 97 프로스펙스컵
+K1-1997-0927-DAE-JEO,1997,K리그1,15,1997-09-27,대전 한밭 종합,대전 하나 시티즌,전북 현대 모터스,0,0,1125,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1997-1012-BUS-DAE,1997,K리그1,16,1997-10-12,부산 구덕,부산 아이파크,대전 하나 시티즌,2,1,4832,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1997-1019-JEJ-DAE,1997,K리그1,17,1997-10-19,목동 종합,제주 SK FC,대전 하나 시티즌,0,3,1573,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-1997-1025-DAE-SEO,1997,K리그1,18,1997-10-25,대전 한밭 종합,대전 하나 시티즌,FC 서울,3,2,1218,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+LC-1998-0321-DAE-SEO,1998,리그컵,1,1998-03-21,대전 한밭 종합,대전 하나 시티즌,FC 서울,1,0,7144,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함; 98 아디다스코리아컵
+LC-1998-0328-SSB-DAE,1998,리그컵,3,1998-03-28,수원 종합,수원 삼성 블루윙즈,대전 하나 시티즌,0,0,6338,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 승부차기 4-1 (승부차기 득점은 이벤트로 기록하지 않음); 98 아디다스코리아컵
+LC-1998-0331-DAE-ULS,1998,리그컵,4,1998-03-31,대전 한밭 종합,대전 하나 시티즌,울산 HD FC,1,4,4221,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 98 아디다스코리아컵
+LC-1998-0405-ULS-DAE,1998,리그컵,5,1998-04-05,울산 공설,울산 HD FC,대전 하나 시티즌,2,0,14982,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 98 아디다스코리아컵
+LC-1998-0408-BUS-DAE,1998,리그컵,6,1998-04-08,남해,부산 아이파크,대전 하나 시티즌,3,2,6134,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 98 아디다스코리아컵
+LC-1998-0411-DAE-BUS,1998,리그컵,7,1998-04-11,대전 한밭 종합,대전 하나 시티즌,부산 아이파크,1,4,2412,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 98 아디다스코리아컵
+LC-1998-0418-DAE-SSB,1998,리그컵,8,1998-04-18,대전 한밭 종합,대전 하나 시티즌,수원 삼성 블루윙즈,2,1,1570,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 98 아디다스코리아컵
+LC-1998-0425-SEO-DAE,1998,리그컵,10,1998-04-25,청주 종합,FC 서울,대전 하나 시티즌,0,1,13128,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함; 98 아디다스코리아컵
+LC-1998-0510-ULS-DAE,1998,리그컵,1,1998-05-10,울산 공설,울산 HD FC,대전 하나 시티즌,3,2,6156,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 필립모리스컵
+LC-1998-0513-DAE-JEJ,1998,리그컵,2,1998-05-13,대전 한밭 종합,대전 하나 시티즌,제주 SK FC,1,0,2083,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함; 필립모리스컵
+LC-1998-0517-SNG-DAE,1998,리그컵,3,1998-05-17,천안 종합,성남 FC,대전 하나 시티즌,2,1,12403,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 천안일화; 연장전 포함; 필립모리스컵
+LC-1998-0520-JNM-DAE,1998,리그컵,4,1998-05-20,광양 전용,전남 드래곤즈,대전 하나 시티즌,0,1,6879,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 필립모리스컵
+LC-1998-0523-DAE-POH,1998,리그컵,5,1998-05-23,대전 한밭 종합,대전 하나 시티즌,포항 스틸러스,1,2,1942,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 필립모리스컵
+LC-1998-0526-JEO-DAE,1998,리그컵,6,1998-05-26,전주종합,전북 현대 모터스,대전 하나 시티즌,0,2,827,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 필립모리스컵
+LC-1998-0530-DAE-SEO,1998,리그컵,7,1998-05-30,보령,대전 하나 시티즌,FC 서울,0,1,6217,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함; 필립모리스컵
+LC-1998-0602-SSB-DAE,1998,리그컵,8,1998-06-02,수원 종합,수원 삼성 블루윙즈,대전 하나 시티즌,4,2,1765,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 필립모리스컵
+LC-1998-0606-DAE-BUS,1998,리그컵,9,1998-06-06,대전 한밭 종합,대전 하나 시티즌,부산 아이파크,0,1,2141,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 필립모리스컵
+K1-1998-0722-SEO-DAE,1998,K리그1,2,1998-07-22,안양 종합,FC 서울,대전 하나 시티즌,1,2,8032,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-1998-0726-BUS-DAE,1998,K리그1,3,1998-07-26,부산 구덕,부산 아이파크,대전 하나 시티즌,3,1,18284,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1998-0801-DAE-POH,1998,K리그1,4,1998-08-01,대전 한밭 종합,대전 하나 시티즌,포항 스틸러스,0,2,18073,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1998-0805-JNM-DAE,1998,K리그1,1,1998-08-05,광양 전용,전남 드래곤즈,대전 하나 시티즌,2,0,14752,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1998-0819-DAE-SSB,1998,K리그1,5,1998-08-19,대전 한밭 종합,대전 하나 시티즌,수원 삼성 블루윙즈,0,3,12723,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1998-0822-DAE-JEO,1998,K리그1,6,1998-08-22,대전 한밭 종합,대전 하나 시티즌,전북 현대 모터스,2,3,9710,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1998-0826-ULS-DAE,1998,K리그1,7,1998-08-26,울산 공설,울산 HD FC,대전 하나 시티즌,4,0,20253,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1998-0829-SNG-DAE,1998,K리그1,8,1998-08-29,천안 종합,성남 FC,대전 하나 시티즌,0,3,4754,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 천안일화; 연장전 포함
+K1-1998-0902-DAE-JEJ,1998,K리그1,9,1998-09-02,대전 한밭 종합,대전 하나 시티즌,제주 SK FC,2,1,8514,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-1998-0905-JEJ-DAE,1998,K리그1,10,1998-09-05,목동 종합,제주 SK FC,대전 하나 시티즌,2,1,5800,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-1998-0909-POH-DAE,1998,K리그1,11,1998-09-09,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,2,0,15825,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1998-0912-DAE-SNG,1998,K리그1,12,1998-09-12,대전 한밭 종합,대전 하나 시티즌,성남 FC,0,0,7422,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 천안일화; 연장전 포함; 승부차기 7-8 (승부차기 득점은 이벤트로 기록하지 않음)
+K1-1998-0919-DAE-ULS,1998,K리그1,13,1998-09-19,대전 한밭 종합,대전 하나 시티즌,울산 HD FC,1,1,11017,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 승부차기 3-2 (승부차기 득점은 이벤트로 기록하지 않음)
+K1-1998-0923-JEO-DAE,1998,K리그1,14,1998-09-23,전주종합,전북 현대 모터스,대전 하나 시티즌,2,1,1688,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1998-0926-SSB-DAE,1998,K리그1,15,1998-09-26,수원 종합,수원 삼성 블루윙즈,대전 하나 시티즌,3,0,21888,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1998-1007-DAE-BUS,1998,K리그1,16,1998-10-07,대전 한밭 종합,대전 하나 시티즌,부산 아이파크,2,3,7257,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1998-1010-DAE-SEO,1998,K리그1,17,1998-10-10,대전 한밭 종합,대전 하나 시티즌,FC 서울,3,2,5711,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-1998-1014-DAE-JNM,1998,K리그1,18,1998-10-14,대전 한밭 종합,대전 하나 시티즌,전남 드래곤즈,2,1,1976,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-1999-0404-DAE-BUS,1999,리그컵,2,1999-04-04,대전 한밭 종합,대전 하나 시티즌,부산 아이파크,1,2,17522,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 99 조별리그
+LC-1999-0407-DAE-POH,1999,리그컵,3,1999-04-07,대전 한밭 종합,대전 하나 시티즌,포항 스틸러스,2,1,3951,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 99 조별리그
+LC-1999-0410-JEJ-DAE,1999,리그컵,4,1999-04-10,목동 종합,제주 SK FC,대전 하나 시티즌,1,0,4724,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함; 99 조별리그
+LC-1999-0414-DAE-SSB,1999,리그컵,5,1999-04-14,대전 한밭 종합,대전 하나 시티즌,수원 삼성 블루윙즈,0,1,5101,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 99 조별리그
+LC-1999-0421-SSB-DAE,1999,리그컵,6,1999-04-21,대전 한밭 종합,수원 삼성 블루윙즈,대전 하나 시티즌,1,0,11968,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 99 조별리그
+LC-1999-0424-DAE-JEJ,1999,리그컵,7,1999-04-24,대전 한밭 종합,대전 하나 시티즌,제주 SK FC,3,1,6494,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함; 99 조별리그
+LC-1999-0505-POH-DAE,1999,리그컵,8,1999-05-05,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,2,0,25322,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 99 조별리그
+LC-1999-0508-BUS-DAE,1999,리그컵,9,1999-05-08,부산 구덕,부산 아이파크,대전 하나 시티즌,1,2,23437,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 99 조별리그
+K1-1999-0530-DAE-SNG,1999,K리그1,1,1999-05-30,대전 한밭 종합,대전 하나 시티즌,성남 FC,1,2,17052,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 천안일화; 연장전 포함
+K1-1999-0602-POH-DAE,1999,K리그1,2,1999-06-02,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,1,2,13149,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-0609-DAE-JEO,1999,K리그1,3,1999-06-09,대전 한밭 종합,대전 하나 시티즌,전북 현대 모터스,1,1,8760,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 승부차기 2-4 (승부차기 득점은 이벤트로 기록하지 않음)
+K1-1999-0623-BUS-DAE,1999,K리그1,4,1999-06-23,속초,부산 아이파크,대전 하나 시티즌,3,2,7540,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-0627-DAE-SSB,1999,K리그1,5,1999-06-27,대전 한밭 종합,대전 하나 시티즌,수원 삼성 블루윙즈,0,1,13656,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-0630-DAE-JEJ,1999,K리그1,6,1999-06-30,동대문,대전 하나 시티즌,제주 SK FC,1,2,3279,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-1999-0703-JNM-DAE,1999,K리그1,7,1999-07-03,광양 전용,전남 드래곤즈,대전 하나 시티즌,3,0,14987,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-0707-DAE-SEO,1999,K리그1,8,1999-07-07,대전 한밭 종합,대전 하나 시티즌,FC 서울,2,0,6287,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-1999-0710-ULS-DAE,1999,K리그1,9,1999-07-10,울산 공설,울산 HD FC,대전 하나 시티즌,3,1,21874,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-0717-DAE-SNG,1999,K리그1,10,1999-07-17,대전 한밭 종합,대전 하나 시티즌,성남 FC,2,3,8118,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 천안일화; 연장전 포함
+K1-1999-0721-POH-DAE,1999,K리그1,11,1999-07-21,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,3,1,17453,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-0724-DAE-JEO,1999,K리그1,12,1999-07-24,대전 한밭 종합,대전 하나 시티즌,전북 현대 모터스,0,1,5035,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-0728-BUS-DAE,1999,K리그1,13,1999-07-28,부산 구덕,부산 아이파크,대전 하나 시티즌,2,4,20166,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-1999-0805-JNM-DAE,1999,리그컵,1,1999-08-05,동대문,전남 드래곤즈,대전 하나 시티즌,1,0,8921,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 99 아디다스컵
+K1-1999-0818-DAE-JEJ,1999,K리그1,15,1999-08-18,대전 한밭 종합,대전 하나 시티즌,제주 SK FC,0,1,5738,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-1999-0821-JNM-DAE,1999,K리그1,16,1999-08-21,광양 전용,전남 드래곤즈,대전 하나 시티즌,2,1,9213,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-0825-DAE-SEO,1999,K리그1,17,1999-08-25,대전 한밭 종합,대전 하나 시티즌,FC 서울,3,2,3551,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-1999-0828-ULS-DAE,1999,K리그1,18,1999-08-28,울산 공설,울산 HD FC,대전 하나 시티즌,2,1,20564,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-0905-DAE-ULS,1999,K리그1,19,1999-09-05,논산,대전 하나 시티즌,울산 HD FC,3,0,22053,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-0908-SEO-DAE,1999,K리그1,20,1999-09-08,안양 종합,FC 서울,대전 하나 시티즌,2,1,6508,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-1999-0911-DAE-JNM,1999,K리그1,21,1999-09-11,대전 한밭 종합,대전 하나 시티즌,전남 드래곤즈,2,1,5916,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-0915-JEJ-DAE,1999,K리그1,22,1999-09-15,목동 종합,제주 SK FC,대전 하나 시티즌,3,4,6823,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-1999-0919-SSB-DAE,1999,K리그1,23,1999-09-19,수원 종합,수원 삼성 블루윙즈,대전 하나 시티즌,3,0,8555,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-0929-DAE-BUS,1999,K리그1,24,1999-09-29,대전 한밭 종합,대전 하나 시티즌,부산 아이파크,1,2,7058,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-1002-JEO-DAE,1999,K리그1,25,1999-10-02,전주종합,전북 현대 모터스,대전 하나 시티즌,2,3,2848,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-1006-DAE-POH,1999,K리그1,26,1999-10-06,대전 한밭 종합,대전 하나 시티즌,포항 스틸러스,1,2,4710,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-1999-1009-SNG-DAE,1999,K리그1,27,1999-10-09,평택,성남 FC,대전 하나 시티즌,2,3,4982,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 천안일화; 연장전 포함
+K1-1999-1013-DAE-SSB,1999,K리그1,14,1999-10-13,대전 한밭 종합,대전 하나 시티즌,수원 삼성 블루윙즈,1,4,1379,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2000-0319-DAE-BUS,2000,리그컵,1,2000-03-19,대전 한밭 종합,대전 하나 시티즌,부산 아이파크,1,3,14098,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 2000 대한화재컵
+LC-2000-0325-JNM-DAE,2000,리그컵,3,2000-03-25,광양 전용,전남 드래곤즈,대전 하나 시티즌,1,1,10154,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 승부차기 5-3 (승부차기 득점은 이벤트로 기록하지 않음); 2000 대한화재컵
+LC-2000-0329-ULS-DAE,2000,리그컵,4,2000-03-29,울산 공설,울산 HD FC,대전 하나 시티즌,0,0,11230,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 승부차기 3-2 (승부차기 득점은 이벤트로 기록하지 않음); 2000 대한화재컵
+LC-2000-0402-DAE-SNG,2000,리그컵,5,2000-04-02,대전 한밭 종합,대전 하나 시티즌,성남 FC,3,0,4943,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함; 2000 대한화재컵
+LC-2000-0409-SNG-DAE,2000,리그컵,7,2000-04-09,성남 종합,성남 FC,대전 하나 시티즌,2,1,7432,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함; 2000 대한화재컵
+LC-2000-0416-DAE-ULS,2000,리그컵,8,2000-04-16,충주,대전 하나 시티즌,울산 HD FC,0,1,10455,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 2000 대한화재컵
+LC-2000-0422-BUS-DAE,2000,리그컵,9,2000-04-22,창원 종합,부산 아이파크,대전 하나 시티즌,0,0,2732,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 승부차기 2-4 (승부차기 득점은 이벤트로 기록하지 않음); 2000 대한화재컵
+LC-2000-0429-DAE-JNM,2000,리그컵,10,2000-04-29,대전 한밭 종합,대전 하나 시티즌,전남 드래곤즈,0,3,2328,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 2000 대한화재컵
+K1-2000-0514-JEO-DAE,2000,K리그1,1,2000-05-14,전주종합,전북 현대 모터스,대전 하나 시티즌,1,2,20950,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0517-SNG-DAE,2000,K리그1,2,2000-05-17,성남 종합,성남 FC,대전 하나 시티즌,1,0,9536,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2000-0521-DAE-BUS,2000,K리그1,3,2000-05-21,대전 한밭 종합,대전 하나 시티즌,부산 아이파크,2,0,11457,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0524-DAE-SEO,2000,K리그1,4,2000-05-24,대전 한밭 종합,대전 하나 시티즌,FC 서울,1,1,4855,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함; 승부차기 5-3 (승부차기 득점은 이벤트로 기록하지 않음)
+K1-2000-0603-JNM-DAE,2000,K리그1,5,2000-06-03,광양 전용,전남 드래곤즈,대전 하나 시티즌,1,2,12214,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0607-DAE-POH,2000,K리그1,6,2000-06-07,대전 한밭 종합,대전 하나 시티즌,포항 스틸러스,0,2,6540,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0610-SSB-DAE,2000,K리그1,7,2000-06-10,수원 종합,수원 삼성 블루윙즈,대전 하나 시티즌,1,2,16838,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0614-JEJ-DAE,2000,K리그1,8,2000-06-14,목동 종합,제주 SK FC,대전 하나 시티즌,1,1,14577,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함; 승부차기 2-4 (승부차기 득점은 이벤트로 기록하지 않음)
+K1-2000-0617-DAE-ULS,2000,K리그1,9,2000-06-17,대전 한밭 종합,대전 하나 시티즌,울산 HD FC,1,1,6425,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 승부차기 3-4 (승부차기 득점은 이벤트로 기록하지 않음)
+K1-2000-0621-DAE-JEO,2000,K리그1,10,2000-06-21,대전 한밭 종합,대전 하나 시티즌,전북 현대 모터스,3,5,4325,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0624-DAE-BUS,2000,K리그1,11,2000-06-24,동대문,대전 하나 시티즌,부산 아이파크,0,2,2529,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0701-SNG-DAE,2000,K리그1,12,2000-07-01,성남 종합,성남 FC,대전 하나 시티즌,3,0,9215,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2000-0705-DAE-SEO,2000,K리그1,13,2000-07-05,대전 한밭 종합,대전 하나 시티즌,FC 서울,1,2,4527,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-2000-0708-JNM-DAE,2000,K리그1,14,2000-07-08,광양 전용,전남 드래곤즈,대전 하나 시티즌,1,0,9825,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0712-DAE-SSB,2000,K리그1,15,2000-07-12,대전 한밭 종합,대전 하나 시티즌,수원 삼성 블루윙즈,1,1,4601,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 승부차기 2-4 (승부차기 득점은 이벤트로 기록하지 않음)
+K1-2000-0715-DAE-POH,2000,K리그1,16,2000-07-15,대전 한밭 종합,대전 하나 시티즌,포항 스틸러스,1,2,3512,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0722-DAE-JEJ,2000,K리그1,17,2000-07-22,대전 한밭 종합,대전 하나 시티즌,제주 SK FC,2,1,4637,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2000-0729-DAE-ULS,2000,K리그1,18,2000-07-29,대전 한밭 종합,대전 하나 시티즌,울산 HD FC,1,0,3811,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0805-ULS-DAE,2000,K리그1,19,2000-08-05,울산 공설,울산 HD FC,대전 하나 시티즌,0,1,6432,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0826-POH-DAE,2000,K리그1,21,2000-08-26,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,1,1,8235,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 승부차기 5-4 (승부차기 득점은 이벤트로 기록하지 않음)
+K1-2000-0830-DAE-SSB,2000,K리그1,22,2000-08-30,대전 한밭 종합,대전 하나 시티즌,수원 삼성 블루윙즈,1,3,8270,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0902-DAE-JNM,2000,K리그1,23,2000-09-02,논산,대전 하나 시티즌,전남 드래곤즈,0,0,10582,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 승부차기 5-3 (승부차기 득점은 이벤트로 기록하지 않음)
+K1-2000-0906-JEO-DAE,2000,K리그1,24,2000-09-06,전주종합,전북 현대 모터스,대전 하나 시티즌,2,1,5400,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-0909-JEJ-DAE,2000,K리그1,20,2000-09-09,목동 종합,제주 SK FC,대전 하나 시티즌,1,0,4203,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2000-0930-BUS-DAE,2000,K리그1,25,2000-09-30,부산 구덕,부산 아이파크,대전 하나 시티즌,2,1,3745,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2000-1004-DAE-SNG,2000,K리그1,26,2000-10-04,대전 한밭 종합,대전 하나 시티즌,성남 FC,1,3,2562,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2000-1011-SEO-DAE,2000,K리그1,27,2000-10-11,안양 종합,FC 서울,대전 하나 시티즌,2,0,5145,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+LC-2000-1015-SEO-DAE,2000,리그컵,1,2000-10-15,동대문,FC 서울,대전 하나 시티즌,1,1,1892,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함; 승부차기 4-3 (승부차기 득점은 이벤트로 기록하지 않음); 2000 아디다스컵
+LC-2001-0325-DAE-ULS,2001,리그컵,1,2001-03-25,대전 한밭 종합,대전 하나 시티즌,울산 HD FC,2,0,13190,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 아디다스컵 2001
+LC-2001-0328-BUS-DAE,2001,리그컵,2,2001-03-28,부산 구덕,부산 아이파크,대전 하나 시티즌,1,0,18733,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 아디다스컵 2001
+LC-2001-0404-DAE-JEJ,2001,리그컵,4,2001-04-04,대전 한밭 종합,대전 하나 시티즌,제주 SK FC,2,1,5576,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함; 아디다스컵 2001
+LC-2001-0408-JEO-DAE,2001,리그컵,5,2001-04-08,전주종합,전북 현대 모터스,대전 하나 시티즌,1,2,7820,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 아디다스컵 2001
+LC-2001-0411-ULS-DAE,2001,리그컵,6,2001-04-11,울산 공설,울산 HD FC,대전 하나 시티즌,0,4,4236,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 아디다스컵 2001
+LC-2001-0415-DAE-BUS,2001,리그컵,7,2001-04-15,김천 종합(구),대전 하나 시티즌,부산 아이파크,2,3,25242,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 아디다스컵 2001
+LC-2001-0429-JEJ-DAE,2001,리그컵,9,2001-04-29,부천 종합,제주 SK FC,대전 하나 시티즌,2,1,23739,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함; 아디다스컵 2001
+LC-2001-0502-DAE-JEO,2001,리그컵,10,2001-05-02,대전 한밭 종합,대전 하나 시티즌,전북 현대 모터스,1,2,17103,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 아디다스컵 2001
+K1-2001-0617-DAE-JEO,2001,K리그1,1,2001-06-17,대전 한밭 종합,대전 하나 시티즌,전북 현대 모터스,4,1,15660,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0620-DAE-SEO,2001,K리그1,2,2001-06-20,대전 한밭 종합,대전 하나 시티즌,FC 서울,2,0,6408,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-2001-0624-SSB-DAE,2001,K리그1,3,2001-06-24,수원 종합,수원 삼성 블루윙즈,대전 하나 시티즌,3,2,4821,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0627-DAE-POH,2001,K리그1,4,2001-06-27,대전 한밭 종합,대전 하나 시티즌,포항 스틸러스,1,3,7350,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0630-ULS-DAE,2001,K리그1,5,2001-06-30,울산 공설,울산 HD FC,대전 하나 시티즌,0,1,7350,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0707-JNM-DAE,2001,K리그1,6,2001-07-07,광양 전용,전남 드래곤즈,대전 하나 시티즌,0,0,14211,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0711-DAE-SNG,2001,K리그1,7,2001-07-11,대전 한밭 종합,대전 하나 시티즌,성남 FC,1,4,5359,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2001-0715-JEJ-DAE,2001,K리그1,8,2001-07-15,부천 종합,제주 SK FC,대전 하나 시티즌,2,0,10749,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2001-0721-BUS-DAE,2001,K리그1,9,2001-07-21,부산 구덕,부산 아이파크,대전 하나 시티즌,1,0,18206,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0725-DAE-JEO,2001,K리그1,10,2001-07-25,대전 한밭 종합,대전 하나 시티즌,전북 현대 모터스,2,1,5754,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0728-SSB-DAE,2001,K리그1,11,2001-07-28,수원 종합,수원 삼성 블루윙즈,대전 하나 시티즌,2,1,11418,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0801-DAE-SEO,2001,K리그1,12,2001-08-01,대전 한밭 종합,대전 하나 시티즌,FC 서울,0,0,5576,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-2001-0818-DAE-POH,2001,K리그1,13,2001-08-18,청주 종합,대전 하나 시티즌,포항 스틸러스,1,1,15250,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0822-ULS-DAE,2001,K리그1,14,2001-08-22,울산 문수,울산 HD FC,대전 하나 시티즌,0,0,14845,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0826-SNG-DAE,2001,K리그1,15,2001-08-26,성남 종합,성남 FC,대전 하나 시티즌,0,0,15010,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2001-0829-DAE-JNM,2001,K리그1,16,2001-08-29,대전 한밭 종합,대전 하나 시티즌,전남 드래곤즈,0,2,6566,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0902-DAE-JEJ,2001,K리그1,17,2001-09-02,보령,대전 하나 시티즌,제주 SK FC,2,2,11569,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2001-0905-BUS-DAE,2001,K리그1,18,2001-09-05,부산 구덕,부산 아이파크,대전 하나 시티즌,1,1,9427,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0909-DAE-BUS,2001,K리그1,19,2001-09-09,대전 한밭 종합,대전 하나 시티즌,부산 아이파크,0,2,5321,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0919-JEJ-DAE,2001,K리그1,20,2001-09-19,부천 종합,제주 SK FC,대전 하나 시티즌,2,1,16145,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2001-0923-DAE-JNM,2001,K리그1,21,2001-09-23,대전 한밭 종합,대전 하나 시티즌,전남 드래곤즈,1,1,4511,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-0926-DAE-SNG,2001,K리그1,22,2001-09-26,대전 한밭 종합,대전 하나 시티즌,성남 FC,0,3,3512,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2001-1013-DAE-ULS,2001,K리그1,23,2001-10-13,대전 한밭 종합,대전 하나 시티즌,울산 HD FC,1,2,1982,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-1017-JEO-DAE,2001,K리그1,24,2001-10-17,전주종합,전북 현대 모터스,대전 하나 시티즌,0,0,4206,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-1021-DAE-SSB,2001,K리그1,25,2001-10-21,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,2,3,12570,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2001-1024-SEO-DAE,2001,K리그1,26,2001-10-24,목동 종합,FC 서울,대전 하나 시티즌,0,0,6778,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-2001-1028-POH-DAE,2001,K리그1,27,2001-10-28,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,0,2,10425,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2002-0317-DAE-BUS,2002,리그컵,1,2002-03-17,대전 한밭 종합,대전 하나 시티즌,부산 아이파크,2,1,14253,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 아디다스컵 2002
+LC-2002-0320-SEO-DAE,2002,리그컵,2,2002-03-20,안양 종합,FC 서울,대전 하나 시티즌,2,0,8550,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함; 아디다스컵 2002
+LC-2002-0327-ULS-DAE,2002,리그컵,4,2002-03-27,울산 공설,울산 HD FC,대전 하나 시티즌,0,1,2248,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 아디다스컵 2002
+LC-2002-0410-DAE-JNM,2002,리그컵,5,2002-04-10,대전 한밭 종합,대전 하나 시티즌,전남 드래곤즈,1,1,2325,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 승부차기 5-6 (승부차기 득점은 이벤트로 기록하지 않음); 아디다스컵 2002
+LC-2002-0414-DAE-ULS,2002,리그컵,6,2002-04-14,김천 종합(구),대전 하나 시티즌,울산 HD FC,0,2,16250,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 아디다스컵 2002
+LC-2002-0420-JNM-DAE,2002,리그컵,7,2002-04-20,광양 전용,전남 드래곤즈,대전 하나 시티즌,0,1,5783,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 아디다스컵 2002
+LC-2002-0424-DAE-SEO,2002,리그컵,8,2002-04-24,대전 한밭 종합,대전 하나 시티즌,FC 서울,1,3,1802,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함; 아디다스컵 2002
+LC-2002-0501-BUS-DAE,2002,리그컵,10,2002-05-01,부산 구덕,부산 아이파크,대전 하나 시티즌,2,0,3315,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 아디다스컵 2002
+K1-2002-0707-JNM-DAE,2002,K리그1,1,2002-07-07,광양 전용,전남 드래곤즈,대전 하나 시티즌,1,0,23122,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-0710-DAE-JEJ,2002,K리그1,2,2002-07-10,대전 월드컵,대전 하나 시티즌,제주 SK FC,0,2,27093,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2002-0714-DAE-SNG,2002,K리그1,3,2002-07-14,대전 월드컵,대전 하나 시티즌,성남 FC,1,1,18450,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2002-0717-SEO-DAE,2002,K리그1,4,2002-07-17,안양 종합,FC 서울,대전 하나 시티즌,1,1,27525,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-2002-0720-ULS-DAE,2002,K리그1,5,2002-07-20,울산 문수,울산 HD FC,대전 하나 시티즌,0,0,23120,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-0724-DAE-POH,2002,K리그1,6,2002-07-24,대전 월드컵,대전 하나 시티즌,포항 스틸러스,1,1,25750,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-0727-BUS-DAE,2002,K리그1,7,2002-07-27,부산 구덕,부산 아이파크,대전 하나 시티즌,3,0,10703,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-0731-DAE-JEO,2002,K리그1,8,2002-07-31,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,1,0,18750,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-0804-DAE-SSB,2002,K리그1,9,2002-08-04,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,0,3,28820,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-0811-JNM-DAE,2002,K리그1,10,2002-08-11,광양 전용,전남 드래곤즈,대전 하나 시티즌,1,1,15936,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-0818-SNG-DAE,2002,K리그1,11,2002-08-18,성남 종합,성남 FC,대전 하나 시티즌,3,1,13748,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2002-0825-DAE-JEJ,2002,K리그1,12,2002-08-25,대전 월드컵,대전 하나 시티즌,제주 SK FC,1,1,20420,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2002-0828-SEO-DAE,2002,K리그1,13,2002-08-28,안양 종합,FC 서울,대전 하나 시티즌,2,0,10052,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-2002-0901-DAE-ULS,2002,K리그1,14,2002-09-01,대전 월드컵,대전 하나 시티즌,울산 HD FC,2,3,18120,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-0904-POH-DAE,2002,K리그1,15,2002-09-04,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,0,0,8977,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-0911-DAE-BUS,2002,K리그1,16,2002-09-11,대전 월드컵,대전 하나 시티즌,부산 아이파크,0,0,8642,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-0915-JEO-DAE,2002,K리그1,17,2002-09-15,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,3,0,5890,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-0918-DAE-SSB,2002,K리그1,18,2002-09-18,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,0,1,8422,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-0925-SSB-DAE,2002,K리그1,19,2002-09-25,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,2,1,14360,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-1016-BUS-DAE,2002,K리그1,21,2002-10-16,부산 구덕,부산 아이파크,대전 하나 시티즌,1,1,2169,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-1019-DAE-JEO,2002,K리그1,20,2002-10-19,천안 종합,대전 하나 시티즌,전북 현대 모터스,1,1,5682,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-1027-DAE-POH,2002,K리그1,22,2002-10-27,대전 월드컵,대전 하나 시티즌,포항 스틸러스,1,2,7232,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-1030-DAE-SNG,2002,K리그1,26,2002-10-30,대전 월드컵,대전 하나 시티즌,성남 FC,1,2,3712,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2002-1102-ULS-DAE,2002,K리그1,23,2002-11-02,울산 문수,울산 HD FC,대전 하나 시티즌,2,1,6892,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2002-1106-DAE-SEO,2002,K리그1,24,2002-11-06,대전 월드컵,대전 하나 시티즌,FC 서울,2,3,4780,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-2002-1110-JEJ-DAE,2002,K리그1,25,2002-11-10,부천 종합,제주 SK FC,대전 하나 시티즌,0,0,4797,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2002-1117-DAE-JNM,2002,K리그1,27,2002-11-17,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,0,1,7158,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0323-SNG-DAE,2003,K리그1,1,2003-03-23,성남 종합,성남 FC,대전 하나 시티즌,1,0,17867,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2003-0326-JEJ-DAE,2003,K리그1,2,2003-03-26,부천 종합,제주 SK FC,대전 하나 시티즌,0,1,3612,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2003-0330-DAE-GIM,2003,K리그1,3,2003-03-30,대전 월드컵,대전 하나 시티즌,김천 상무 FC,2,0,21322,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2003-0402-DAE-POH,2003,K리그1,4,2003-04-02,대전 월드컵,대전 하나 시티즌,포항 스틸러스,2,1,13579,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0413-JEO-DAE,2003,K리그1,5,2003-04-13,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,0,0,12795,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0427-DAE-JNM,2003,K리그1,6,2003-04-27,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,3,2,17151,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0430-SEO-DAE,2003,K리그1,7,2003-04-30,창원 종합,FC 서울,대전 하나 시티즌,0,0,11820,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-2003-0504-DAE-SSB,2003,K리그1,8,2003-05-04,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,2,0,34720,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0510-ULS-DAE,2003,K리그1,10,2003-05-10,울산 문수,울산 HD FC,대전 하나 시티즌,3,0,6524,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0518-DAE-BUS,2003,K리그1,9,2003-05-18,대전 월드컵,대전 하나 시티즌,부산 아이파크,1,0,20425,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0521-DAG-DAE,2003,K리그1,11,2003-05-21,대구 스타디움,대구 FC,대전 하나 시티즌,2,1,8540,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0525-DAE-DAG,2003,K리그1,12,2003-05-25,대전 월드컵,대전 하나 시티즌,대구 FC,2,0,16570,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0614-SSB-DAE,2003,K리그1,13,2003-06-14,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,1,2,17360,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0618-DAE-ULS,2003,K리그1,14,2003-06-18,대전 월드컵,대전 하나 시티즌,울산 HD FC,0,4,43077,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0621-BUS-DAE,2003,K리그1,15,2003-06-21,부산 아시아드,부산 아이파크,대전 하나 시티즌,2,0,2417,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0625-DAE-SEO,2003,K리그1,16,2003-06-25,대전 월드컵,대전 하나 시티즌,FC 서울,1,1,15320,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-2003-0629-JNM-DAE,2003,K리그1,17,2003-06-29,광양 전용,전남 드래곤즈,대전 하나 시티즌,1,0,15421,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0702-DAE-JEO,2003,K리그1,18,2003-07-02,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,2,2,17150,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0705-POH-DAE,2003,K리그1,19,2003-07-05,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,0,0,10890,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0709-DAE-JEJ,2003,K리그1,20,2003-07-09,대전 월드컵,대전 하나 시티즌,제주 SK FC,1,0,7116,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2003-0712-GIM-DAE,2003,K리그1,21,2003-07-12,광주 월드컵,김천 상무 FC,대전 하나 시티즌,1,1,3570,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2003-0727-DAE-SNG,2003,K리그1,22,2003-07-27,대전 월드컵,대전 하나 시티즌,성남 FC,2,3,25420,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2003-0730-DAE-GIM,2003,K리그1,23,2003-07-30,대전 월드컵,대전 하나 시티즌,김천 상무 FC,3,1,15420,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2003-0803-SNG-DAE,2003,K리그1,24,2003-08-03,성남 종합,성남 FC,대전 하나 시티즌,2,0,9462,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2003-0806-JEO-DAE,2003,K리그1,25,2003-08-06,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,1,1,16822,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0810-DAE-POH,2003,K리그1,26,2003-08-10,대전 월드컵,대전 하나 시티즌,포항 스틸러스,0,0,31140,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0820-SEO-DAE,2003,K리그1,27,2003-08-20,안양 종합,FC 서울,대전 하나 시티즌,1,2,19312,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-2003-0824-DAE-JNM,2003,K리그1,28,2003-08-24,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,3,3,23120,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0831-JEJ-DAE,2003,K리그1,29,2003-08-31,부천 종합,제주 SK FC,대전 하나 시티즌,3,1,7125,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2003-0903-SSB-DAE,2003,K리그1,34,2003-09-03,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,1,2,8945,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0907-ULS-DAE,2003,K리그1,30,2003-09-07,울산 문수,울산 HD FC,대전 하나 시티즌,1,0,6945,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0914-DAE-BUS,2003,K리그1,31,2003-09-14,대전 월드컵,대전 하나 시티즌,부산 아이파크,1,0,19065,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0921-DAG-DAE,2003,K리그1,32,2003-09-21,대구 스타디움,대구 FC,대전 하나 시티즌,2,1,12450,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-0924-DAE-SSB,2003,K리그1,33,2003-09-24,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,0,0,13250,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-1001-DAE-DAG,2003,K리그1,35,2003-10-01,대전 월드컵,대전 하나 시티즌,대구 FC,3,2,6750,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-1005-DAE-ULS,2003,K리그1,36,2003-10-05,대전 월드컵,대전 하나 시티즌,울산 HD FC,1,1,17250,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-1008-BUS-DAE,2003,K리그1,37,2003-10-08,부산 아시아드,부산 아이파크,대전 하나 시티즌,1,0,913,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-1012-DAE-SEO,2003,K리그1,38,2003-10-12,대전 월드컵,대전 하나 시티즌,FC 서울,3,0,13792,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 안양LG; 연장전 포함
+K1-2003-1026-JNM-DAE,2003,K리그1,39,2003-10-26,광양 전용,전남 드래곤즈,대전 하나 시티즌,2,1,5198,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-1102-DAE-JEO,2003,K리그1,40,2003-11-02,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,1,0,15214,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-1105-POH-DAE,2003,K리그1,41,2003-11-05,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,3,0,4180,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2003-1109-DAE-JEJ,2003,K리그1,42,2003-11-09,대전 월드컵,대전 하나 시티즌,제주 SK FC,1,0,14122,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2003-1112-GIM-DAE,2003,K리그1,43,2003-11-12,광주 월드컵,김천 상무 FC,대전 하나 시티즌,1,0,15237,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2003-1116-DAE-SNG,2003,K리그1,44,2003-11-16,대전 월드컵,대전 하나 시티즌,성남 FC,3,2,18821,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2004-0403-DAE-POH,2004,K리그1,1,2004-04-03,대전 월드컵,대전 하나 시티즌,포항 스틸러스,0,1,20352,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-0410-SNG-DAE,2004,K리그1,2,2004-04-10,성남 종합,성남 FC,대전 하나 시티즌,2,1,5562,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2004-0417-DAE-DAG,2004,K리그1,3,2004-04-17,대전 월드컵,대전 하나 시티즌,대구 FC,1,1,8753,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-0424-ULS-DAE,2004,K리그1,4,2004-04-24,울산 문수,울산 HD FC,대전 하나 시티즌,0,0,5145,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-0505-DAE-BUS,2004,K리그1,5,2004-05-05,대전 월드컵,대전 하나 시티즌,부산 아이파크,2,0,31126,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-0508-DAE-SEO,2004,K리그1,6,2004-05-08,대전 월드컵,대전 하나 시티즌,FC 서울,0,0,15312,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-0515-DAE-JEJ,2004,K리그1,7,2004-05-15,대전 월드컵,대전 하나 시티즌,제주 SK FC,1,1,11142,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2004-0523-JNM-DAE,2004,K리그1,8,2004-05-23,광양 전용,전남 드래곤즈,대전 하나 시티즌,3,1,13630,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-0526-DAE-GIM,2004,K리그1,9,2004-05-26,대전 월드컵,대전 하나 시티즌,김천 상무 FC,1,1,18128,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2004-0613-INC-DAE,2004,K리그1,11,2004-06-13,인천 종합,인천 유나이티드 FC,대전 하나 시티즌,1,0,7817,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-0620-DAE-SSB,2004,K리그1,12,2004-06-20,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,1,0,15121,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-0627-JEO-DAE,2004,K리그1,13,2004-06-27,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,1,1,15217,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2004-0715-JEO-DAE,2004,리그컵,2,2004-07-15,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,2,0,1042,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2004
+LC-2004-0718-DAE-BUS,2004,리그컵,3,2004-07-18,대전 월드컵,대전 하나 시티즌,부산 아이파크,6,4,17675,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2004
+LC-2004-0722-DAE-JNM,2004,리그컵,4,2004-07-22,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,2,1,11123,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2004
+LC-2004-0725-INC-DAE,2004,리그컵,5,2004-07-25,인천 월드컵 보조,인천 유나이티드 FC,대전 하나 시티즌,1,1,6118,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2004
+LC-2004-0728-SEO-DAE,2004,리그컵,6,2004-07-28,서울 월드컵,FC 서울,대전 하나 시티즌,1,2,3527,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2004
+LC-2004-0801-DAE-POH,2004,리그컵,7,2004-08-01,대전 월드컵,대전 하나 시티즌,포항 스틸러스,1,1,13653,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2004
+LC-2004-0804-SSB-DAE,2004,리그컵,8,2004-08-04,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,0,0,22136,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2004
+LC-2004-0808-DAE-ULS,2004,리그컵,9,2004-08-08,대전 월드컵,대전 하나 시티즌,울산 HD FC,0,0,15172,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2004
+LC-2004-0811-DAE-DAG,2004,리그컵,10,2004-08-11,대전 월드컵,대전 하나 시티즌,대구 FC,2,2,11456,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2004
+LC-2004-0814-JEJ-DAE,2004,리그컵,11,2004-08-14,부천 종합,제주 SK FC,대전 하나 시티즌,0,1,1751,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함; 삼성 하우젠컵 2004
+LC-2004-0818-DAE-GIM,2004,리그컵,12,2004-08-18,대전 월드컵,대전 하나 시티즌,김천 상무 FC,1,0,5684,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함; 삼성 하우젠컵 2004
+LC-2004-0821-SNG-DAE,2004,리그컵,13,2004-08-21,성남 종합,성남 FC,대전 하나 시티즌,1,0,4252,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함; 삼성 하우젠컵 2004
+K1-2004-0829-SSB-DAE,2004,K리그1,14,2004-08-29,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,1,2,18639,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-0901-DAE-INC,2004,K리그1,15,2004-09-01,대전 월드컵,대전 하나 시티즌,인천 유나이티드 FC,0,1,16152,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-0919-GIM-DAE,2004,K리그1,17,2004-09-19,광주 월드컵,김천 상무 FC,대전 하나 시티즌,1,1,3527,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2004-1003-DAE-JNM,2004,K리그1,18,2004-10-03,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,0,2,18354,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-1006-JEJ-DAE,2004,K리그1,19,2004-10-06,부천 종합,제주 SK FC,대전 하나 시티즌,1,0,827,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2004-1016-SEO-DAE,2004,K리그1,20,2004-10-16,서울 월드컵,FC 서울,대전 하나 시티즌,0,1,5164,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-1031-BUS-DAE,2004,K리그1,21,2004-10-31,부산 아시아드,부산 아이파크,대전 하나 시티즌,2,0,3722,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-1103-DAE-ULS,2004,K리그1,22,2004-11-03,대전 월드컵,대전 하나 시티즌,울산 HD FC,1,3,13007,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-1107-DAG-DAE,2004,K리그1,23,2004-11-07,대구 스타디움,대구 FC,대전 하나 시티즌,2,0,10563,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-1110-DAE-SNG,2004,K리그1,24,2004-11-10,대전 월드컵,대전 하나 시티즌,성남 FC,1,1,7247,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2004-1113-POH-DAE,2004,K리그1,25,2004-11-13,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,1,2,9283,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2004-1120-DAE-JEO,2004,K리그1,26,2004-11-20,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,1,0,18327,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2005-0306-JEO-DAE,2005,리그컵,1,2005-03-06,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,0,0,10089,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2005
+LC-2005-0309-DAE-POH,2005,리그컵,2,2005-03-09,대전 월드컵,대전 하나 시티즌,포항 스틸러스,0,1,15125,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2005
+LC-2005-0313-JNM-DAE,2005,리그컵,3,2005-03-13,광양 전용,전남 드래곤즈,대전 하나 시티즌,0,1,3609,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2005
+LC-2005-0316-DAE-DAG,2005,리그컵,4,2005-03-16,대전 월드컵,대전 하나 시티즌,대구 FC,2,0,9057,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2005
+LC-2005-0320-SNG-DAE,2005,리그컵,5,2005-03-20,탄천 종합,성남 FC,대전 하나 시티즌,0,0,8842,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함; 삼성 하우젠컵 2005
+LC-2005-0402-DAE-SSB,2005,리그컵,6,2005-04-02,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,0,0,18256,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2005
+LC-2005-0410-BUS-DAE,2005,리그컵,7,2005-04-10,부산 아시아드,부산 아이파크,대전 하나 시티즌,1,0,891,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2005
+LC-2005-0417-DAE-JEJ,2005,리그컵,8,2005-04-17,대전 월드컵,대전 하나 시티즌,제주 SK FC,1,0,14175,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함; 삼성 하우젠컵 2005
+LC-2005-0424-SEO-DAE,2005,리그컵,9,2005-04-24,서울 월드컵,FC 서울,대전 하나 시티즌,4,3,27354,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2005
+LC-2005-0427-DAE-INC,2005,리그컵,10,2005-04-27,대전 월드컵,대전 하나 시티즌,인천 유나이티드 FC,1,1,8247,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2005
+LC-2005-0505-GIM-DAE,2005,리그컵,12,2005-05-05,광주 월드컵,김천 상무 FC,대전 하나 시티즌,2,0,8827,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함; 삼성 하우젠컵 2005
+LC-2005-0508-DAE-ULS,2005,리그컵,13,2005-05-08,대전 월드컵,대전 하나 시티즌,울산 HD FC,1,2,11273,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2005
+K1-2005-0515-DAE-SSB,2005,K리그1,1,2005-05-15,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,1,1,22732,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-0518-DAG-DAE,2005,K리그1,2,2005-05-18,대구 스타디움,대구 FC,대전 하나 시티즌,0,0,2643,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-0522-DAE-JEJ,2005,K리그1,3,2005-05-22,대전 월드컵,대전 하나 시티즌,제주 SK FC,1,0,11721,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2005-0529-SEO-DAE,2005,K리그1,4,2005-05-29,서울 월드컵,FC 서울,대전 하나 시티즌,2,2,17247,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-0611-JEO-DAE,2005,K리그1,5,2005-06-11,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,1,1,3108,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-0615-DAE-SNG,2005,K리그1,6,2005-06-15,대전 월드컵,대전 하나 시티즌,성남 FC,0,0,9783,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2005-0619-POH-DAE,2005,K리그1,7,2005-06-19,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,1,0,6928,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-0622-DAE-ULS,2005,K리그1,8,2005-06-22,대전 월드컵,대전 하나 시티즌,울산 HD FC,2,1,14257,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-0626-GIM-DAE,2005,K리그1,9,2005-06-26,광주 월드컵,김천 상무 FC,대전 하나 시티즌,2,2,3247,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2005-0629-DAE-JNM,2005,K리그1,10,2005-06-29,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,1,1,13181,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-0706-DAE-INC,2005,K리그1,12,2005-07-06,대전 월드컵,대전 하나 시티즌,인천 유나이티드 FC,0,1,13723,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-0710-BUS-DAE,2005,K리그1,13,2005-07-10,부산 아시아드,부산 아이파크,대전 하나 시티즌,1,1,21774,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-0824-DAE-DAG,2005,K리그1,14,2005-08-24,대전 월드컵,대전 하나 시티즌,대구 FC,2,1,12037,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-0828-SSB-DAE,2005,K리그1,15,2005-08-28,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,0,0,27382,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-0831-DAE-BUS,2005,K리그1,16,2005-08-31,대전 월드컵,대전 하나 시티즌,부산 아이파크,2,1,10175,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-0925-JNM-DAE,2005,K리그1,18,2005-09-25,광양 전용,전남 드래곤즈,대전 하나 시티즌,1,0,4276,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-1002-DAE-GIM,2005,K리그1,19,2005-10-02,대전 월드컵,대전 하나 시티즌,김천 상무 FC,0,1,11852,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2005-1005-ULS-DAE,2005,K리그1,20,2005-10-05,울산 문수,울산 HD FC,대전 하나 시티즌,1,0,8675,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-1016-DAE-POH,2005,K리그1,21,2005-10-16,대전 월드컵,대전 하나 시티즌,포항 스틸러스,0,0,17218,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-1019-SNG-DAE,2005,K리그1,22,2005-10-19,탄천 종합,성남 FC,대전 하나 시티즌,2,0,2342,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2005-1023-DAE-JEO,2005,K리그1,23,2005-10-23,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,2,1,18351,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-1030-INC-DAE,2005,K리그1,24,2005-10-30,인천 월드컵,인천 유나이티드 FC,대전 하나 시티즌,0,1,25352,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-1106-DAE-SEO,2005,K리그1,25,2005-11-06,대전 월드컵,대전 하나 시티즌,FC 서울,0,0,32075,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2005-1109-JEJ-DAE,2005,K리그1,26,2005-11-09,부천 종합,제주 SK FC,대전 하나 시티즌,1,1,3176,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 부천SK; 연장전 포함
+K1-2006-0312-DAE-SNG,2006,K리그1,1,2006-03-12,대전 월드컵,대전 하나 시티즌,성남 FC,0,1,16512,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2006-0315-DAE-BUS,2006,K리그1,2,2006-03-15,대전 월드컵,대전 하나 시티즌,부산 아이파크,1,0,9115,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0318-GYE-DAE,2006,K리그1,3,2006-03-18,창원 종합,경남 FC,대전 하나 시티즌,0,0,1031,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0326-DAE-SSB,2006,K리그1,4,2006-03-26,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,0,0,15357,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0329-JEO-DAE,2006,K리그1,5,2006-03-29,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,1,1,3452,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0402-DAE-SEO,2006,K리그1,6,2006-04-02,대전 월드컵,대전 하나 시티즌,FC 서울,0,0,16025,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0405-JEJ-DAE,2006,K리그1,7,2006-04-05,제주 월드컵,제주 SK FC,대전 하나 시티즌,0,1,3724,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0409-DAE-INC,2006,K리그1,8,2006-04-09,대전 월드컵,대전 하나 시티즌,인천 유나이티드 FC,1,0,8547,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0415-POH-DAE,2006,K리그1,9,2006-04-15,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,5,4,1664,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0423-DAG-DAE,2006,K리그1,10,2006-04-23,대구 스타디움,대구 FC,대전 하나 시티즌,1,1,6855,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0430-DAE-ULS,2006,K리그1,11,2006-04-30,대전 월드컵,대전 하나 시티즌,울산 HD FC,0,0,9057,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0505-GIM-DAE,2006,K리그1,12,2006-05-05,광주 월드컵,김천 상무 FC,대전 하나 시티즌,2,2,12347,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2006-0510-DAE-JNM,2006,K리그1,13,2006-05-10,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,2,0,6184,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2006-0514-GYE-DAE,2006,리그컵,1,2006-05-14,창원 종합,경남 FC,대전 하나 시티즌,1,2,6954,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2006
+LC-2006-0517-GIM-DAE,2006,리그컵,2,2006-05-17,광주 월드컵,김천 상무 FC,대전 하나 시티즌,0,0,3537,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함; 삼성 하우젠컵 2006
+LC-2006-0520-DAE-JEJ,2006,리그컵,3,2006-05-20,대전 월드컵,대전 하나 시티즌,제주 SK FC,0,1,13251,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2006
+LC-2006-0524-DAE-SEO,2006,리그컵,4,2006-05-24,대전 월드컵,대전 하나 시티즌,FC 서울,0,1,6317,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2006
+LC-2006-0527-DAG-DAE,2006,리그컵,5,2006-05-27,대구 스타디움,대구 FC,대전 하나 시티즌,0,0,3173,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2006
+LC-2006-0531-POH-DAE,2006,리그컵,6,2006-05-31,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,2,2,1214,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2006
+LC-2006-0603-DAE-SNG,2006,리그컵,7,2006-06-03,대전 월드컵,대전 하나 시티즌,성남 FC,0,0,17553,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함; 삼성 하우젠컵 2006
+LC-2006-0606-JEO-DAE,2006,리그컵,8,2006-06-06,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,0,2,23480,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2006
+LC-2006-0715-DAE-ULS,2006,리그컵,9,2006-07-15,대전 월드컵,대전 하나 시티즌,울산 HD FC,2,2,6037,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2006
+LC-2006-0719-INC-DAE,2006,리그컵,10,2006-07-19,인천 월드컵,인천 유나이티드 FC,대전 하나 시티즌,0,1,4936,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2006
+LC-2006-0722-DAE-SSB,2006,리그컵,11,2006-07-22,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,0,0,13276,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2006
+LC-2006-0726-JNM-DAE,2006,리그컵,12,2006-07-26,광양 전용,전남 드래곤즈,대전 하나 시티즌,0,2,2780,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2006
+LC-2006-0729-DAE-BUS,2006,리그컵,13,2006-07-29,대전 월드컵,대전 하나 시티즌,부산 아이파크,4,2,5317,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2006
+K1-2006-0823-SNG-DAE,2006,K리그1,14,2006-08-23,탄천 종합,성남 FC,대전 하나 시티즌,4,0,4987,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2006-0826-BUS-DAE,2006,K리그1,15,2006-08-26,부산 아시아드,부산 아이파크,대전 하나 시티즌,4,2,10473,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0830-DAE-GYE,2006,K리그1,16,2006-08-30,대전 월드컵,대전 하나 시티즌,경남 FC,3,1,8317,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0909-SSB-DAE,2006,K리그1,17,2006-09-09,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,1,1,28763,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0916-DAE-JEO,2006,K리그1,18,2006-09-16,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,0,1,8538,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0924-SEO-DAE,2006,K리그1,19,2006-09-24,서울 월드컵,FC 서울,대전 하나 시티즌,1,1,18257,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-0930-DAE-JEJ,2006,K리그1,20,2006-09-30,대전 월드컵,대전 하나 시티즌,제주 SK FC,0,1,5487,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-1003-INC-DAE,2006,K리그1,21,2006-10-03,인천 월드컵,인천 유나이티드 FC,대전 하나 시티즌,1,0,11523,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-1015-DAE-POH,2006,K리그1,22,2006-10-15,대전 월드컵,대전 하나 시티즌,포항 스틸러스,2,1,6853,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-1022-DAE-DAG,2006,K리그1,23,2006-10-22,대전 월드컵,대전 하나 시티즌,대구 FC,0,1,4784,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-1025-ULS-DAE,2006,K리그1,24,2006-10-25,울산 문수,울산 HD FC,대전 하나 시티즌,3,1,2433,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2006-1029-DAE-GIM,2006,K리그1,25,2006-10-29,대전 월드컵,대전 하나 시티즌,김천 상무 FC,3,1,8817,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2006-1105-JNM-DAE,2006,K리그1,26,2006-11-05,광양 전용,전남 드래곤즈,대전 하나 시티즌,2,2,4723,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-0304-SSB-DAE,2007,K리그1,1,2007-03-04,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,2,1,25612,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-0311-DAE-ULS,2007,K리그1,2,2007-03-11,대전 월드컵,대전 하나 시티즌,울산 HD FC,1,3,13747,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2007-0314-SSB-DAE,2007,리그컵,1,2007-03-14,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,4,0,15673,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 컵대회
+K1-2007-0317-POH-DAE,2007,K리그1,3,2007-03-17,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,1,1,10042,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2007-0321-DAE-GYE,2007,리그컵,2,2007-03-21,대전 월드컵,대전 하나 시티즌,경남 FC,1,1,3003,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 컵대회
+K1-2007-0401-DAE-GYE,2007,K리그1,4,2007-04-01,대전 월드컵,대전 하나 시티즌,경남 FC,0,0,5423,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2007-0404-BUS-DAE,2007,리그컵,3,2007-04-04,부산 아시아드,부산 아이파크,대전 하나 시티즌,1,0,1094,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 컵대회
+K1-2007-0407-INC-DAE,2007,K리그1,5,2007-04-07,인천 월드컵,인천 유나이티드 FC,대전 하나 시티즌,3,2,15687,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2007-0411-DAE-SEO,2007,리그컵,4,2007-04-11,대전 월드컵,대전 하나 시티즌,FC 서울,1,1,6327,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 컵대회
+K1-2007-0415-JEO-DAE,2007,K리그1,6,2007-04-15,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,0,2,9317,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2007-0418-DAE-GIM,2007,리그컵,5,2007-04-18,대전 월드컵,대전 하나 시티즌,김천 상무 FC,1,0,4002,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함; 컵대회
+K1-2007-0422-DAE-BUS,2007,K리그1,7,2007-04-22,대전 월드컵,대전 하나 시티즌,부산 아이파크,2,2,10122,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2007-0425-DAE-SSB,2007,리그컵,6,2007-04-25,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,1,1,12409,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 컵대회
+K1-2007-0429-SNG-DAE,2007,K리그1,8,2007-04-29,탄천 종합,성남 FC,대전 하나 시티즌,0,0,4872,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+LC-2007-0502-GYE-DAE,2007,리그컵,7,2007-05-02,마산,경남 FC,대전 하나 시티즌,1,1,3426,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 컵대회
+K1-2007-0505-DAE-SEO,2007,K리그1,9,2007-05-05,대전 월드컵,대전 하나 시티즌,FC 서울,0,0,28074,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2007-0509-DAE-BUS,2007,리그컵,8,2007-05-09,대전 월드컵,대전 하나 시티즌,부산 아이파크,1,0,8136,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 컵대회
+K1-2007-0513-DAG-DAE,2007,K리그1,10,2007-05-13,대구 스타디움,대구 FC,대전 하나 시티즌,1,1,35746,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2007-0516-SEO-DAE,2007,리그컵,9,2007-05-16,서울 월드컵,FC 서울,대전 하나 시티즌,1,0,5950,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 컵대회
+K1-2007-0519-DAE-JNM,2007,K리그1,11,2007-05-19,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,1,1,10062,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2007-0523-GIM-DAE,2007,리그컵,10,2007-05-23,광주 월드컵,김천 상무 FC,대전 하나 시티즌,0,0,2872,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함; 컵대회
+K1-2007-0527-DAE-JEJ,2007,K리그1,12,2007-05-27,대전 월드컵,대전 하나 시티즌,제주 SK FC,1,0,13523,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-0616-GIM-DAE,2007,K리그1,13,2007-06-16,보성 공설,김천 상무 FC,대전 하나 시티즌,1,0,8587,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2007-0808-ULS-DAE,2007,K리그1,15,2007-08-08,울산 문수,울산 HD FC,대전 하나 시티즌,2,1,8437,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-0812-DAE-POH,2007,K리그1,16,2007-08-12,대전 월드컵,대전 하나 시티즌,포항 스틸러스,3,0,13097,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-0815-GYE-DAE,2007,K리그1,17,2007-08-15,창원 종합,경남 FC,대전 하나 시티즌,1,2,8124,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-0819-DAE-INC,2007,K리그1,18,2007-08-19,대전 월드컵,대전 하나 시티즌,인천 유나이티드 FC,0,1,18101,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-0826-DAE-JEO,2007,K리그1,19,2007-08-26,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,2,0,19212,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-0829-BUS-DAE,2007,K리그1,20,2007-08-29,부산 아시아드,부산 아이파크,대전 하나 시티즌,1,0,4816,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-0902-DAE-SNG,2007,K리그1,21,2007-09-02,대전 월드컵,대전 하나 시티즌,성남 FC,1,2,18184,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2007-0915-SEO-DAE,2007,K리그1,22,2007-09-15,서울 월드컵,FC 서울,대전 하나 시티즌,2,1,14632,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-0922-DAE-DAG,2007,K리그1,23,2007-09-22,대전 월드컵,대전 하나 시티즌,대구 FC,4,1,10022,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-0930-JNM-DAE,2007,K리그1,24,2007-09-30,광양 전용,전남 드래곤즈,대전 하나 시티즌,1,2,12687,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-1006-JEJ-DAE,2007,K리그1,25,2007-10-06,제주 월드컵,제주 SK FC,대전 하나 시티즌,2,3,1781,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2007-1010-DAE-GIM,2007,K리그1,26,2007-10-10,대전 월드컵,대전 하나 시티즌,김천 상무 FC,2,0,16347,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2007-1014-DAE-SSB,2007,K리그1,14,2007-10-14,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,1,0,38724,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+PO-2007-1021-ULS-DAE,2007,플레이오프,27,2007-10-21,울산 문수,울산 HD FC,대전 하나 시티즌,2,0,23836,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-0309-SSB-DAE,2008,K리그1,1,2008-03-09,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,2,0,30132,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-0315-DAE-JEJ,2008,K리그1,2,2008-03-15,대전 월드컵,대전 하나 시티즌,제주 SK FC,0,2,18076,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2008-0319-DAE-JEO,2008,리그컵,1,2008-03-19,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,2,1,7452,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2008
+K1-2008-0329-JNM-DAE,2008,K리그1,3,2008-03-29,광양 전용,전남 드래곤즈,대전 하나 시티즌,1,1,7980,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-0406-DAE-INC,2008,K리그1,4,2008-04-06,대전 월드컵,대전 하나 시티즌,인천 유나이티드 FC,0,0,11762,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-0413-POH-DAE,2008,K리그1,5,2008-04-13,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,0,0,9641,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2008-0416-GIM-DAE,2008,리그컵,3,2008-04-16,광주 월드컵,김천 상무 FC,대전 하나 시티즌,0,1,2855,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함; 삼성 하우젠컵 2008
+K1-2008-0419-SNG-DAE,2008,K리그1,6,2008-04-19,탄천 종합,성남 FC,대전 하나 시티즌,3,0,4324,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2008-0426-DAE-JEO,2008,K리그1,7,2008-04-26,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,2,0,6725,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2008-0430-DAE-ULS,2008,리그컵,4,2008-04-30,대전 월드컵,대전 하나 시티즌,울산 HD FC,0,1,5723,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2008
+K1-2008-0504-DAE-GYE,2008,K리그1,8,2008-05-04,대전 월드컵,대전 하나 시티즌,경남 FC,1,2,21345,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-0511-BUS-DAE,2008,K리그1,9,2008-05-11,부산 구덕,부산 아이파크,대전 하나 시티즌,1,2,8751,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2008-0514-DAE-DAG,2008,리그컵,5,2008-05-14,대전 월드컵,대전 하나 시티즌,대구 FC,4,1,3732,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2008
+K1-2008-0518-DAE-SEO,2008,K리그1,10,2008-05-18,대전 월드컵,대전 하나 시티즌,FC 서울,1,1,13726,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-0524-DAE-ULS,2008,K리그1,11,2008-05-24,대전 월드컵,대전 하나 시티즌,울산 HD FC,2,2,28375,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2008-0625-JEO-DAE,2008,리그컵,6,2008-06-25,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,1,1,7402,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2008
+K1-2008-0628-DAG-DAE,2008,K리그1,12,2008-06-28,대구 시민,대구 FC,대전 하나 시티즌,1,1,1231,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2008-0702-DAE-SNG,2008,리그컵,7,2008-07-02,대전 월드컵,대전 하나 시티즌,성남 FC,1,2,2135,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함; 삼성 하우젠컵 2008
+K1-2008-0706-GIM-DAE,2008,K리그1,13,2008-07-06,광주 월드컵,김천 상무 FC,대전 하나 시티즌,0,0,5942,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2008-0713-DAE-SSB,2008,K리그1,14,2008-07-13,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,1,0,26117,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-0720-JEJ-DAE,2008,K리그1,15,2008-07-20,제주 월드컵,제주 SK FC,대전 하나 시티즌,0,0,5676,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2008-0723-SNG-DAE,2008,리그컵,2,2008-07-23,탄천 종합,성남 FC,대전 하나 시티즌,2,0,4232,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함; 삼성 하우젠컵 2008
+K1-2008-0823-DAE-JNM,2008,K리그1,16,2008-08-23,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,0,1,4352,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2008-0827-DAG-DAE,2008,리그컵,10,2008-08-27,대구 시민,대구 FC,대전 하나 시티즌,3,1,8131,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2008
+K1-2008-0830-INC-DAE,2008,K리그1,17,2008-08-30,인천 월드컵,인천 유나이티드 FC,대전 하나 시티즌,2,1,13796,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-0913-DAE-SNG,2008,K리그1,19,2008-09-13,대전 월드컵,대전 하나 시티즌,성남 FC,1,2,4387,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+LC-2008-0917-DAE-GIM,2008,리그컵,8,2008-09-17,대전 월드컵,대전 하나 시티즌,김천 상무 FC,3,1,18256,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함; 삼성 하우젠컵 2008
+K1-2008-0921-JEO-DAE,2008,K리그1,20,2008-09-21,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,3,1,8477,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2008-0924-ULS-DAE,2008,리그컵,9,2008-09-24,울산 문수,울산 HD FC,대전 하나 시티즌,2,2,5128,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 삼성 하우젠컵 2008
+K1-2008-0927-GYE-DAE,2008,K리그1,21,2008-09-27,양산 종합,경남 FC,대전 하나 시티즌,2,2,15819,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-1004-DAE-BUS,2008,K리그1,22,2008-10-04,대전 월드컵,대전 하나 시티즌,부산 아이파크,2,2,4121,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-1019-SEO-DAE,2008,K리그1,23,2008-10-19,서울 월드컵,FC 서울,대전 하나 시티즌,1,0,17591,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-1025-ULS-DAE,2008,K리그1,24,2008-10-25,울산 문수,울산 HD FC,대전 하나 시티즌,4,0,6846,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-1029-DAE-POH,2008,K리그1,18,2008-10-29,대전 월드컵,대전 하나 시티즌,포항 스틸러스,0,3,15824,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-1101-DAE-DAG,2008,K리그1,25,2008-11-01,대전 월드컵,대전 하나 시티즌,대구 FC,0,0,16907,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2008-1109-DAE-GIM,2008,K리그1,26,2008-11-09,대전 월드컵,대전 하나 시티즌,김천 상무 FC,0,0,17175,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2009-0308-GIM-DAE,2009,K리그1,1,2009-03-08,광주 월드컵,김천 상무 FC,대전 하나 시티즌,3,0,25762,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2009-0314-DAE-SSB,2009,K리그1,2,2009-03-14,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,0,0,12861,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0322-GYE-DAE,2009,K리그1,3,2009-03-22,창원 종합,경남 FC,대전 하나 시티즌,1,1,8437,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2009-0325-INC-DAE,2009,리그컵,1,2009-03-25,인천 월드컵,인천 유나이티드 FC,대전 하나 시티즌,1,0,2615,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 피스컵 코리아 2009
+K1-2009-0404-DAE-DAG,2009,K리그1,4,2009-04-04,대전 월드컵,대전 하나 시티즌,대구 FC,2,0,4724,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2009-0408-DAE-JNM,2009,리그컵,2,2009-04-08,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,2,1,3302,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 피스컵 코리아 2009
+K1-2009-0412-ULS-DAE,2009,K리그1,5,2009-04-12,울산 문수,울산 HD FC,대전 하나 시티즌,1,1,3864,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0418-DAE-SNG,2009,K리그1,6,2009-04-18,대전 월드컵,대전 하나 시티즌,성남 FC,1,2,3535,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+LC-2009-0422-GAN-DAE,2009,리그컵,3,2009-04-22,강릉하이원아레나,강원 FC,대전 하나 시티즌,3,0,6733,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 피스컵 코리아 2009
+K1-2009-0426-JEO-DAE,2009,K리그1,7,2009-04-26,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,4,2,11944,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0501-DAE-POH,2009,K리그1,8,2009-05-01,대전 월드컵,대전 하나 시티즌,포항 스틸러스,0,0,4549,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2009-0505-DAE-DAG,2009,리그컵,4,2009-05-05,대전 월드컵,대전 하나 시티즌,대구 FC,2,0,12335,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 피스컵 코리아 2009
+K1-2009-0517-JEJ-DAE,2009,K리그1,10,2009-05-17,제주 월드컵,제주 SK FC,대전 하나 시티즌,1,0,3529,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0524-DAE-SEO,2009,K리그1,11,2009-05-24,대전 월드컵,대전 하나 시티즌,FC 서울,0,2,16561,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2009-0527-DAE-SNG,2009,리그컵,5,2009-05-27,대전 월드컵,대전 하나 시티즌,성남 FC,0,2,10458,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함; 피스컵 코리아 2009
+K1-2009-0620-DAE-BUS,2009,K리그1,12,2009-06-20,대전 월드컵,대전 하나 시티즌,부산 아이파크,3,2,4986,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0627-DAE-INC,2009,K리그1,13,2009-06-27,대전 월드컵,대전 하나 시티즌,인천 유나이티드 FC,1,1,15665,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0704-DAE-JNM,2009,K리그1,14,2009-07-04,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,1,0,4893,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0712-DAE-GAN,2009,K리그1,15,2009-07-12,대전 월드컵,대전 하나 시티즌,강원 FC,2,2,4805,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0718-SSB-DAE,2009,K리그1,16,2009-07-18,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,1,0,13094,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0726-DAE-GYE,2009,K리그1,17,2009-07-26,대전 월드컵,대전 하나 시티즌,경남 FC,0,0,8365,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0801-DAG-DAE,2009,K리그1,18,2009-08-01,대구 스타디움,대구 FC,대전 하나 시티즌,2,2,10059,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0815-DAE-ULS,2009,K리그1,19,2009-08-15,대전 월드컵,대전 하나 시티즌,울산 HD FC,1,0,9027,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0823-SNG-DAE,2009,K리그1,20,2009-08-23,성남 종합,성남 FC,대전 하나 시티즌,1,2,5513,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2009-0830-DAE-JEO,2009,K리그1,21,2009-08-30,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,0,2,8685,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0906-POH-DAE,2009,K리그1,22,2009-09-06,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,2,2,10729,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0919-DAE-JEJ,2009,K리그1,24,2009-09-19,대전 월드컵,대전 하나 시티즌,제주 SK FC,1,0,6422,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-0927-SEO-DAE,2009,K리그1,25,2009-09-27,서울 월드컵,FC 서울,대전 하나 시티즌,3,0,14109,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-1003-BUS-DAE,2009,K리그1,26,2009-10-03,부산 아시아드,부산 아이파크,대전 하나 시티즌,2,1,4112,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-1011-INC-DAE,2009,K리그1,27,2009-10-11,인천 월드컵,인천 유나이티드 FC,대전 하나 시티즌,2,1,4785,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-1017-JNM-DAE,2009,K리그1,28,2009-10-17,광양 전용,전남 드래곤즈,대전 하나 시티즌,2,0,12128,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-1024-GAN-DAE,2009,K리그1,29,2009-10-24,강릉하이원아레나,강원 FC,대전 하나 시티즌,1,2,10724,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2009-1101-DAE-GIM,2009,K리그1,30,2009-11-01,대전 월드컵,대전 하나 시티즌,김천 상무 FC,3,1,15261,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2010-0227-DAE-SEO,2010,K리그1,1,2010-02-27,대전 월드컵,대전 하나 시티즌,FC 서울,2,5,15664,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0307-DAE-GYE,2010,K리그1,2,2010-03-07,대전 월드컵,대전 하나 시티즌,경남 FC,0,3,3449,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0313-GAN-DAE,2010,K리그1,3,2010-03-13,춘천 송암,강원 FC,대전 하나 시티즌,2,2,5289,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0321-JEJ-DAE,2010,K리그1,4,2010-03-21,제주 월드컵,제주 SK FC,대전 하나 시티즌,2,0,2158,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0328-DAE-DAG,2010,K리그1,5,2010-03-28,대전 월드컵,대전 하나 시티즌,대구 FC,1,2,3331,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0403-GIM-DAE,2010,K리그1,6,2010-04-03,광주 월드컵,김천 상무 FC,대전 하나 시티즌,1,1,1532,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2010-0417-DAE-JNM,2010,K리그1,8,2010-04-17,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,1,0,4190,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0424-POH-DAE,2010,K리그1,9,2010-04-24,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,0,1,8792,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0501-DAE-INC,2010,K리그1,10,2010-05-01,대전 월드컵,대전 하나 시티즌,인천 유나이티드 FC,0,2,33521,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0505-SSB-DAE,2010,K리그1,11,2010-05-05,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,0,0,38352,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0509-BUS-DAE,2010,K리그1,12,2010-05-09,부산 아시아드,부산 아이파크,대전 하나 시티즌,1,1,3280,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2010-0522-DAE-BUS,2010,리그컵,1,2010-05-22,대전 월드컵,대전 하나 시티즌,부산 아이파크,1,4,3914,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 포스코컵 2010
+LC-2010-0526-POH-DAE,2010,리그컵,2,2010-05-26,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,1,1,5562,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 포스코컵 2010
+LC-2010-0530-DAG-DAE,2010,리그컵,3,2010-05-30,대구 시민,대구 FC,대전 하나 시티즌,3,2,2162,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 포스코컵 2010
+LC-2010-0602-DAE-INC,2010,리그컵,4,2010-06-02,대전 월드컵,대전 하나 시티즌,인천 유나이티드 FC,3,2,6223,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 포스코컵 2010
+K1-2010-0717-DAE-JEO,2010,K리그1,13,2010-07-17,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,0,4,15336,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0724-DAE-SNG,2010,K리그1,14,2010-07-24,대전 월드컵,대전 하나 시티즌,성남 FC,0,1,3836,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2010-0731-ULS-DAE,2010,K리그1,15,2010-07-31,울산 문수,울산 HD FC,대전 하나 시티즌,2,0,2022,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0807-DAG-DAE,2010,K리그1,16,2010-08-07,대구 시민,대구 FC,대전 하나 시티즌,1,3,3711,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0814-DAE-GAN,2010,K리그1,17,2010-08-14,대전 월드컵,대전 하나 시티즌,강원 FC,1,2,5035,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0822-JEO-DAE,2010,K리그1,18,2010-08-22,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,3,2,14366,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0828-DAE-JEJ,2010,K리그1,19,2010-08-28,대전 월드컵,대전 하나 시티즌,제주 SK FC,1,3,8453,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0904-JNM-DAE,2010,K리그1,20,2010-09-04,광양 전용,전남 드래곤즈,대전 하나 시티즌,3,0,9871,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0911-DAE-BUS,2010,K리그1,21,2010-09-11,대전 월드컵,대전 하나 시티즌,부산 아이파크,2,0,3153,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-0919-DAE-GIM,2010,K리그1,22,2010-09-19,대전 월드컵,대전 하나 시티즌,김천 상무 FC,3,0,4788,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 광주상무; 연장전 포함
+K1-2010-1002-DAE-ULS,2010,K리그1,24,2010-10-02,대전 월드컵,대전 하나 시티즌,울산 HD FC,1,5,5057,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-1009-INC-DAE,2010,K리그1,25,2010-10-09,인천 월드컵,인천 유나이티드 FC,대전 하나 시티즌,3,3,4251,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-1015-SNG-DAE,2010,K리그1,26,2010-10-15,탄천 종합,성남 FC,대전 하나 시티즌,0,0,2849,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2010-1027-DAE-POH,2010,K리그1,27,2010-10-27,대전 월드컵,대전 하나 시티즌,포항 스틸러스,0,1,2138,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-1031-GYE-DAE,2010,K리그1,28,2010-10-31,창원 축구센터,경남 FC,대전 하나 시티즌,1,0,8125,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-1103-DAE-SSB,2010,K리그1,29,2010-11-03,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,1,1,12131,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2010-1107-SEO-DAE,2010,K리그1,30,2010-11-07,서울 월드컵,FC 서울,대전 하나 시티즌,2,1,40982,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0306-ULS-DAE,2011,K리그1,1,2011-03-06,울산 문수,울산 HD FC,대전 하나 시티즌,1,2,34758,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0312-DAE-SEO,2011,K리그1,2,2011-03-12,대전 월드컵,대전 하나 시티즌,FC 서울,1,1,32340,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2011-0316-INC-DAE,2011,리그컵,1,2011-03-16,인천 월드컵,인천 유나이티드 FC,대전 하나 시티즌,3,0,4256,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 러시앤캐시컵 2011
+K1-2011-0320-DAE-GYE,2011,K리그1,3,2011-03-20,대전 월드컵,대전 하나 시티즌,경남 FC,2,0,8209,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0403-GAN-DAE,2011,K리그1,4,2011-04-03,강릉하이원아레나,강원 FC,대전 하나 시티즌,0,3,12317,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2011-0406-DAE-POH,2011,리그컵,2,2011-04-06,대전 월드컵,대전 하나 시티즌,포항 스틸러스,0,3,4785,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 러시앤캐시컵 2011
+K1-2011-0410-DAE-JEJ,2011,K리그1,5,2011-04-10,대전 월드컵,대전 하나 시티즌,제주 SK FC,0,0,16788,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0416-SJS-DAE,2011,K리그1,6,2011-04-16,상주 시민,상주 상무,대전 하나 시티즌,0,0,7624,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2011-0420-SNG-DAE,2011,리그컵,3,2011-04-20,탄천 종합,성남 FC,대전 하나 시티즌,1,0,1534,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함; 러시앤캐시컵 2011
+K1-2011-0424-DAE-BUS,2011,K리그1,7,2011-04-24,대전 월드컵,대전 하나 시티즌,부산 아이파크,1,3,14895,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0501-GWA-DAE,2011,K리그1,8,2011-05-01,광주 월드컵,광주 FC,대전 하나 시티즌,2,1,2351,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2011-0505-GYE-DAE,2011,리그컵,4,2011-05-05,창원 축구센터,경남 FC,대전 하나 시티즌,3,0,11826,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 러시앤캐시컵 2011
+K1-2011-0508-DAE-INC,2011,K리그1,9,2011-05-08,대전 월드컵,대전 하나 시티즌,인천 유나이티드 FC,1,2,13178,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+LC-2011-0511-DAE-DAG,2011,리그컵,5,2011-05-11,대전 월드컵,대전 하나 시티즌,대구 FC,1,1,1775,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함; 러시앤캐시컵 2011
+K1-2011-0514-JNM-DAE,2011,K리그1,10,2011-05-14,광양 전용,전남 드래곤즈,대전 하나 시티즌,2,0,4149,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0522-DAE-POH,2011,K리그1,11,2011-05-22,대전 월드컵,대전 하나 시티즌,포항 스틸러스,0,0,31423,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0529-DAE-JEO,2011,K리그1,12,2011-05-29,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,2,3,12241,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0611-DAG-DAE,2011,K리그1,13,2011-06-11,대구 시민,대구 FC,대전 하나 시티즌,1,1,2037,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0618-SNG-DAE,2011,K리그1,14,2011-06-18,탄천 종합,성남 FC,대전 하나 시티즌,2,1,8712,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2011-0625-DAE-SSB,2011,K리그1,15,2011-06-25,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,1,3,4771,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0702-DAE-JNM,2011,K리그1,16,2011-07-02,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,4,4,6761,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0709-POH-DAE,2011,K리그1,17,2011-07-09,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,7,0,5473,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0716-GYE-DAE,2011,K리그1,18,2011-07-16,창원 축구센터,경남 FC,대전 하나 시티즌,7,1,11256,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0723-DAE-GAN,2011,K리그1,19,2011-07-23,대전 월드컵,대전 하나 시티즌,강원 FC,1,0,14382,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0806-SSB-DAE,2011,K리그1,20,2011-08-06,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,4,0,24451,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0813-JEJ-DAE,2011,K리그1,21,2011-08-13,제주 월드컵,제주 SK FC,대전 하나 시티즌,3,3,10597,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0820-DAE-ULS,2011,K리그1,22,2011-08-20,대전 월드컵,대전 하나 시티즌,울산 HD FC,1,0,9230,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0827-INC-DAE,2011,K리그1,23,2011-08-27,인천 월드컵,인천 유나이티드 FC,대전 하나 시티즌,2,0,4619,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0911-BUS-DAE,2011,K리그1,24,2011-09-11,부산 아시아드,부산 아이파크,대전 하나 시티즌,1,0,3124,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0917-DAE-DAG,2011,K리그1,25,2011-09-17,대전 월드컵,대전 하나 시티즌,대구 FC,2,2,12952,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-0924-SEO-DAE,2011,K리그1,26,2011-09-24,서울 월드컵,FC 서울,대전 하나 시티즌,4,1,30286,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-1001-DAE-SNG,2011,K리그1,27,2011-10-01,대전 월드컵,대전 하나 시티즌,성남 FC,0,2,10351,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2011-1016-DAE-SJS,2011,K리그1,28,2011-10-16,대전 월드컵,대전 하나 시티즌,상주 상무,1,3,8591,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-1022-JEO-DAE,2011,K리그1,29,2011-10-22,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,0,0,13721,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2011-1030-DAE-GWA,2011,K리그1,30,2011-10-30,대전 월드컵,대전 하나 시티즌,광주 FC,1,0,17441,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0304-GYE-DAE,2012,K리그1,1,2012-03-04,창원 축구센터,경남 FC,대전 하나 시티즌,3,0,4344,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0311-DAE-JEO,2012,K리그1,2,2012-03-11,대전 월드컵,대전 하나 시티즌,전북 현대 모터스,0,1,10160,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0318-SEO-DAE,2012,K리그1,3,2012-03-18,서울 월드컵,FC 서울,대전 하나 시티즌,2,0,20622,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0324-INC-DAE,2012,K리그1,4,2012-03-24,인천 전용,인천 유나이티드 FC,대전 하나 시티즌,2,1,2053,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0401-DAE-JEJ,2012,K리그1,5,2012-04-01,대전 월드컵,대전 하나 시티즌,제주 SK FC,0,3,2448,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0407-DAE-BUS,2012,K리그1,6,2012-04-07,대전 월드컵,대전 하나 시티즌,부산 아이파크,0,1,1842,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0411-SJS-DAE,2012,K리그1,7,2012-04-11,상주 시민,상주 상무,대전 하나 시티즌,1,2,1627,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0414-DAE-SNG,2012,K리그1,8,2012-04-14,대전 월드컵,대전 하나 시티즌,성남 FC,0,1,2488,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2012-0422-JNM-DAE,2012,K리그1,9,2012-04-22,광양 전용,전남 드래곤즈,대전 하나 시티즌,3,1,3387,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0428-ULS-DAE,2012,K리그1,10,2012-04-28,울산 문수,울산 HD FC,대전 하나 시티즌,2,0,3538,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0505-DAE-SSB,2012,K리그1,11,2012-05-05,대전 월드컵,대전 하나 시티즌,수원 삼성 블루윙즈,2,1,8031,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0511-POH-DAE,2012,K리그1,12,2012-05-11,포항 스틸야드,포항 스틸러스,대전 하나 시티즌,0,0,6557,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0519-DAG-DAE,2012,K리그1,13,2012-05-19,대구 스타디움,대구 FC,대전 하나 시티즌,1,1,7053,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0528-DAE-GWA,2012,K리그1,14,2012-05-28,대전 월드컵,대전 하나 시티즌,광주 FC,2,1,5112,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0614-GAN-DAE,2012,K리그1,15,2012-06-14,춘천 송암,강원 FC,대전 하나 시티즌,0,2,2400,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0617-DAE-JNM,2012,K리그1,16,2012-06-17,대전 월드컵,대전 하나 시티즌,전남 드래곤즈,0,1,6287,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0623-SNG-DAE,2012,K리그1,17,2012-06-23,탄천 종합,성남 FC,대전 하나 시티즌,0,3,2306,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2012-0627-DAE-DAG,2012,K리그1,18,2012-06-27,대전 월드컵,대전 하나 시티즌,대구 FC,2,2,6422,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0630-BUS-DAE,2012,K리그1,19,2012-06-30,부산 아시아드,부산 아이파크,대전 하나 시티즌,3,1,2917,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0711-DAE-GAN,2012,K리그1,20,2012-07-11,대전 월드컵,대전 하나 시티즌,강원 FC,0,3,6161,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0715-JEJ-DAE,2012,K리그1,21,2012-07-15,제주 월드컵,제주 SK FC,대전 하나 시티즌,4,1,5483,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0721-DAE-SJS,2012,K리그1,22,2012-07-21,대전 월드컵,대전 하나 시티즌,상주 상무,2,2,3424,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0725-DAE-SEO,2012,K리그1,23,2012-07-25,대전 월드컵,대전 하나 시티즌,FC 서울,0,2,2860,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0728-DAE-ULS,2012,K리그1,24,2012-07-28,대전 월드컵,대전 하나 시티즌,울산 HD FC,0,0,3981,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0805-JEO-DAE,2012,K리그1,25,2012-08-05,전주 월드컵,전북 현대 모터스,대전 하나 시티즌,0,1,10463,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0809-DAE-INC,2012,K리그1,26,2012-08-09,대전 월드컵,대전 하나 시티즌,인천 유나이티드 FC,0,2,4759,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0812-DAE-GYE,2012,K리그1,27,2012-08-12,대전 월드컵,대전 하나 시티즌,경남 FC,1,1,2128,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0818-GWA-DAE,2012,K리그1,28,2012-08-18,광주 월드컵,광주 FC,대전 하나 시티즌,1,2,2247,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0823-SSB-DAE,2012,K리그1,29,2012-08-23,수원 월드컵,수원 삼성 블루윙즈,대전 하나 시티즌,2,2,10697,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0826-DAE-POH,2012,K리그1,30,2012-08-26,대전 월드컵,대전 하나 시티즌,포항 스틸러스,0,1,4067,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0915-SNG-DAE,2012,K리그1,31,2012-09-15,탄천 종합,성남 FC,대전 하나 시티즌,1,2,1497,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2012-0922-DAE-INC,2012,K리그1,32,2012-09-22,대전 월드컵,대전 하나 시티즌,인천 유나이티드 FC,1,1,4420,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-0927-DAE-JNM,2012,K리그1,33,2012-09-27,대전 한밭 종합,대전 하나 시티즌,전남 드래곤즈,1,0,5187,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-1003-GWA-DAE,2012,K리그1,34,2012-10-03,광주 월드컵,광주 FC,대전 하나 시티즌,1,1,1388,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-1007-DAE-GAN,2012,K리그1,35,2012-10-07,대전 월드컵,대전 하나 시티즌,강원 FC,5,3,3626,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-1028-DAG-DAE,2012,K리그1,37,2012-10-28,대구 스타디움,대구 FC,대전 하나 시티즌,4,1,6492,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-1104-GAN-DAE,2012,K리그1,38,2012-11-04,강릉하이원아레나,강원 FC,대전 하나 시티즌,5,1,1757,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-1111-DAE-SNG,2012,K리그1,39,2012-11-11,대전 월드컵,대전 하나 시티즌,성남 FC,1,1,2889,https://portal.kleague.com/common/result/result0051popup.do,,,당시 팀 이름 성남일화; 연장전 포함
+K1-2012-1118-INC-DAE,2012,K리그1,40,2012-11-18,인천 전용,인천 유나이티드 FC,대전 하나 시티즌,1,0,3236,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-1125-DAE-GWA,2012,K리그1,42,2012-11-25,대전 월드컵,대전 하나 시티즌,광주 FC,1,1,2906,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-1128-JNM-DAE,2012,K리그1,43,2012-11-28,광양 전용,전남 드래곤즈,대전 하나 시티즌,3,1,6094,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함
+K1-2012-1201-DAE-DAG,2012,K리그1,44,2012-12-01,대전 월드컵,대전 하나 시티즌,대구 FC,1,0,2151,https://portal.kleague.com/common/result/result0051popup.do,,,연장전 포함

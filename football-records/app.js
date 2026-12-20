@@ -3,7 +3,7 @@
   const R = window.Records;
   const app = document.getElementById('app');
   const LEAGUES = R.LEAGUE_ORDER;
-  const LEAGUE_COLOR = { 'K리그1': '#E4572E', 'K리그2': '#4C956C', '플레이오프': '#8E6BBF', '코리아컵': '#D9A441', 'K3리그': '#4D80E4', 'K4리그': '#B98CCB', 'WK리그': '#E0B354' };
+  const LEAGUE_COLOR = { 'K리그1': '#E4572E', 'K리그2': '#4C956C', '플레이오프': '#8E6BBF', '리그컵': '#B7794A', '코리아컵': '#D9A441', 'K3리그': '#4D80E4', 'K4리그': '#B98CCB', 'WK리그': '#E0B354' };
   const TAB_GROUPS = [['unusual', '특이 기록'], ['player', '선수 통산'], ['match', '경기 기록']];
   const SHOW_ROWS = 8;
   // 리그별 정규 경기 수(팀당). 아는 리그만 적고, 모르면 데이터에 있는 경기 수를 그대로 씀
@@ -481,7 +481,7 @@
       });
       // 2013년 이후 (필드 선수): 경기 단위 데이터. 같은 사람은 kleague_id(=포털 번호)로 묶는다
       ['플레이오프', 'K리그2', 'K리그1'].forEach(lg => {      // 마지막에 K리그1 소속이 남도록
-        R.query(model, { league: lg }).table.forEach(t => {
+        R.query(model, { league: lg, season: 'modern' }).table.forEach(t => {
           const pp = model.players.get(t.pid); if (!pp || !pp.kleague_id) return;
           let p = P.get(pp.kleague_id);
           if (!p) { p = { id: pp.kleague_id, name: pp.name, birth: pp.birth_date, pos: pp.position, c: {}, last: 0, team: '', gk: {} }; P.set(p.id, p); }
