@@ -14,6 +14,7 @@ D = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 SRC = 'https://portal.kleague.com/common/result/result0051popup.do'
 ALIAS = {'성남일화': '성남', '천안일화': '천안', '광주 FC': '광주', '광주상무': '광주상무'}
 POS = {'GK': 'GK', 'DF': 'DF', 'MF': 'MF', 'FW': 'FW'}
+REG_ROUNDS = {2007: 26, 2008: 26, 2009: 30, 2010: 30, 2011: 30}   # 2012는 스플릿 44라운드 모두 정규리그
 ORD = {'START': 0, 'SUB_OUT': 1, 'SUB_IN': 2}
 
 
@@ -73,6 +74,7 @@ def main():
     cand = defaultdict(set)   # (team_code, season, name) -> portal ids
     for r in csv.DictReader(open(os.path.join(D, 'pre2013_seasons.csv'), encoding='utf-8-sig')):
         if r['team_code']: cand[(r['team_code'], int(r['season']), pp[r['portal_id']]['name'])].add(r['portal_id'])
+        if r['team_code'] == 'GIM' and int(r['season']) <= 2012: cand[('SJS', int(r['season']), pp[r['portal_id']]['name'])].add(r['portal_id'])   # 2011~2012 상주 상무
     have = {m['match_id'] for m in mrows}; used = {r['player_id'] for r in rrows}
     byk = {}   # (kleague_id 또는 이름, team, yy, shirt) -> 행
     for r in rrows:
@@ -80,22 +82,26 @@ def main():
         byk[(r['kleague_id'] or r['name'], r['team'], yy, r['shirt_no'])] = r
     n0 = max(int(e['event_id'][1:]) for e in erows)
     log, errs, newm, newe, newr = [], [], [], [], []
-    posvote = defaultdict(Counter); unpaired = set()
+    posvote = defaultdict(Counter); unpaired = set(); nolist = []
     for m in sorted(M, key=lambda x: (x['data']['matchInfo']['Game_Date'], x['gameId'])):
         d = m['data']; mi = d['matchInfo']; yr = int(m['year']); yy = f'{yr % 100:02d}'
         hi, ai = d['homeInfo'], d['awayInfo']
-        if len([r for r in d['playerList'] if r.get('H_Position_Name') not in (None, '', '대기', '계')]) < 11:
-            log.append(f"{m['label']} {m['year']}: 선수 명단이 없는 경기(몰수 처리 등)는 제외"); continue
+        nolineup = len([r for r in d['playerList'] if r.get('H_Player_Name')]) < 11
         hc, ac = team_of(hi['Team_Name'], yr), team_of(ai['Team_Name'], yr)
         if not hc or not ac or hc not in code2name or ac not in code2name: errs.append(f"{m['label']}: 팀 연결 실패 {hi['Team_Name']}/{ai['Team_Name']}"); continue
         hn, an = code2name[hc], code2name[ac]
         mn = m['meetName']
         cup = m['meetSeq'] != '1'   # 포털은 각 해의 첫 대회(meetSeq 1)가 정규리그, 나머지는 리그컵류
-        po = (not cup) and yr == 2007 and int(m['roundId']) > 26
+        po = (not cup) and int(m['roundId']) > REG_ROUNDS.get(yr, 999)   # 정규리그 라운드 수를 넘는 경기 = 플레이오프
         tier, league = ('LC', '리그컵') if cup else (('PO', '플레이오프') if po else ('K1', 'K리그1'))
         date = mi['Game_Date'].replace('/', '-')
         mid = f"{tier}-{yr}-{date[5:7]}{date[8:10]}-{hc}-{ac}"
         if mid in have: log.append(mid + ' 이미 있음'); continue
+        if nolineup:   # 선수 명단이 없는 경기(포털에 점수만 있음): 경기 결과만 넣고 선수·이벤트는 비운다
+            sc = lambda i: sum(int(i[k] or 0) for k in ('Half_b_Point', 'Half_a_Point', 'extend_b_Point', 'extend_a_Point'))
+            newm.append(dict(match_id=mid, season=yr, league=league, round=m['roundId'], date=date, venue=mi['Field_Name'], home_team=hn, away_team=an,
+                             home_score=sc(hi), away_score=sc(ai), attendance='', source=SRC, first_half_extra='', second_half_extra='', note='선수 명단·득점 기록 없음 (포털에 점수만 있음)'))
+            have.add(mid); nolist.append(mid); continue
         # --- 선수 ---
         sides = {}
         for side, info, tc in (('H', hi, hc), ('A', ai, ac)):
@@ -106,6 +112,9 @@ def main():
                 ch = r.get('Home_Change' if side == 'H' else 'Away_Change') or ''
                 row = dict(no=int(r[side + '_Back_No'] or 0), name=name.strip(), pos=pos, ch=ch)
                 (sb if pos == '대기' else st).append(row)
+            if len(st) == 10:   # 포털에 선발 한 명이 '대기'로 잘못 적힌 경우: 선발이 10명이고 나간 선수 표기(N)가 붙은 대기 선수가 한 명뿐일 때만 선발로 고친다
+                cands = [x for x in sb if '(' in x['ch']]
+                if len(cands) == 1: sb.remove(cands[0]); st.append(cands[0]); log.append(f"{m['label']} {yr}: 선발이 '대기'로 잘못 적힌 {cands[0]['name']}을 선발로 고침")
             sides[side] = dict(st=st, sb=sb, team=code2name[tc], code=tc)
             if len(st) != 11: errs.append(f"{mid}: {sides[side]['team']} 선발 {len(st)}명")
         scored = {}  # 이름 -> 포털번호 (득점 기록에서)
@@ -116,6 +125,10 @@ def main():
         def resolve(side, row):
             S = sides[side]; code = S['code']; nm = row['name']
             ids = cand.get((code, yr, nm), set())
+            base = re.sub(r'(?<=[가-힣])[0-9C]+$', '', nm)   # 기록부의 동명이인 구분 표기(최현1, 에벨톤C)는 포털 이름에 없음
+            if not ids and base != nm:
+                ids = cand.get((code, yr, base), set())
+                if len(ids) == 1: nm = base
             if len(ids) > 1:
                 hit = {i for (tn, gn), i in scored.items() if gn == nm and i in ids}
                 ids = hit if len(hit) == 1 else ids
@@ -177,11 +190,11 @@ def main():
             h_ = halfcode(s['Code_Name']); mm = re.match(r'\s*(?:전반|후반)\s*(\d+)분', s['Remark']); t_ = int(mm.group(1)); mt = tmin(h_, t_)
             side = 'H' if team_of(s['Team_S_Name'], yr) == hc else 'A'; other = 'A' if side == 'H' else 'H'
             if s['Self_Goal_YN'] == 'Y':
-                p = byname.get((other, s['G_Name']))
+                p = byname.get((other, (s['G_Name'] or '').strip()))
                 if not p: errs.append(f"{mid}: 자책골 {s['G_Name']} 명단에 없음"); continue
                 add(mt, 'OWN_GOAL', p, None, sides[side]['team'])
             else:
-                p = byname.get((side, s['G_Name'])); a_ = byname.get((side, s.get('A_Name'))) if s.get('Ast_Player_id') else None
+                p = byname.get((side, (s['G_Name'] or '').strip())); a_ = byname.get((side, (s.get('A_Name') or '').strip())) if s.get('Ast_Player_id') else None
                 if not p or (s.get('Ast_Player_id') and not a_): errs.append(f"{mid}: 득점 {s['G_Name']}/{s.get('A_Name')} 명단에 없음"); continue
                 add(mt, 'GOAL', p, a_, sides[side]['team'])
         # 경고·퇴장 (두 번째 경고로 인한 퇴장은 '[경고]' 두 개 뒤 '[퇴장]' 으로 나올 수 있어 퇴장만 기록하고 앞의 경고는 그대로 둠)
@@ -212,6 +225,7 @@ def main():
     for r in rrows:
         v = posvote.get(r['player_id'])
         if v and not r['position']: r['position'] = v.most_common(1)[0][0]
+    print(f'선수 명단 없이 점수만 넣은 경기 {len(nolist)}건')
     print(f'교체 나간 선수 표기가 없는 구기록 경기 {len(unpaired)}건')
     print(f'신규 경기 {len(newm)} · 이벤트 {len(newe)} · 새 선수 행 {len(newr)} (포털 번호 있음 {sum(1 for r in newr if r["kleague_id"])})')
     print('리그별', dict(Counter(x['league'] for x in newm)))
